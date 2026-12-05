@@ -47,10 +47,10 @@ const About = () => (
             transition={{ duration: 0.6 }}
             className="mx-auto max-w-3xl text-center"
           >
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Our story</p>
+            <p className="dt-section-label mb-2">Our story</p>
             <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl">
               We believe great skin<br />
-              <span className="text-gradient-teal italic">shouldn't cost a fortune</span>
+              <span>shouldn't cost a fortune</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-base text-muted-foreground md:text-lg">
               Skinevora was built by beauty enthusiasts who were tired of paying luxury prices
@@ -81,7 +81,7 @@ const About = () => (
       </section>
 
       {/* Values */}
-      <section className="bg-secondary/20 py-16 md:py-24">
+      <section className="py-16 md:py-24">
         <div className="container px-4 md:px-6">
           <div className="mb-12 text-center">
             <h2 className="font-display text-3xl font-semibold tracking-tight">What we stand for</h2>
@@ -116,7 +116,7 @@ const About = () => (
           </p>
           <Link
             to="/browse"
-            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-3.5 text-sm font-semibold text-primary-foreground shadow-gold transition-all hover:bg-primary/90"
+            className="mt-8 inline-flex items-center gap-2 rounded bg-primary px-8 py-3.5 text-sm font-semibold text-primary-foreground shadow-gold transition-all hover:bg-primary/90"
           >
             Browse Dupes
           </Link>

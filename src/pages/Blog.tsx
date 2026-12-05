@@ -96,12 +96,7 @@ const Blog = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/8 px-4 py-1.5">
-                <BookOpen className="h-3.5 w-3.5 text-primary" />
-                <span className="text-xs font-semibold uppercase tracking-[0.15em] text-primary">
-                  Skinevora Journal
-                </span>
-              </div>
+              <p className="dt-section-label mb-2">Skinevora Journal</p>
               <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
                 The Skin Edit
               </h1>

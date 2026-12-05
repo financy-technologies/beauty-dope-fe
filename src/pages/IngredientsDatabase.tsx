@@ -88,11 +88,11 @@ function IngredientCard({ ing, index }: { ing: typeof INGREDIENTS[0]; index: num
           </div>
         </div>
         <div className="flex items-center gap-2 flex-shrink-0">
-          <span className={`hidden sm:inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${RATING_BADGE[ing.rating]}`}>
+          <span className={`hidden sm:inline-flex rounded-full px-2 py-0.5 text-xs font-semibold ${RATING_BADGE[ing.rating]}`}>
             {ing.rating === "good" ? "Beneficial" : "Caution"}
           </span>
           {!ing.fungalAcneSafe && (
-            <Badge variant="outline" className="text-[10px] border-orange-300 text-orange-600 bg-orange-50 hidden sm:flex">FA Risk</Badge>
+            <Badge variant="outline" className="text-xs border-orange-300 text-orange-600 bg-orange-50 hidden sm:flex">FA Risk</Badge>
           )}
           {expanded ? <ChevronUp className="h-4 w-4 text-muted-foreground" /> : <ChevronDown className="h-4 w-4 text-muted-foreground" />}
         </div>
@@ -116,7 +116,7 @@ function IngredientCard({ ing, index }: { ing: typeof INGREDIENTS[0]; index: num
               <p className="text-xs font-semibold text-muted-foreground mb-1.5">Best for</p>
               <div className="flex flex-wrap gap-1">
                 {ing.suitable.map((s) => (
-                  <span key={s} className="rounded-full bg-primary/10 border border-primary/20 px-2 py-0.5 text-[11px] font-medium text-primary">
+                  <span key={s} className="rounded-full bg-primary/10 border border-primary/20 px-2 py-0.5 text-xs font-medium text-primary">
                     {s}
                   </span>
                 ))}
@@ -124,12 +124,12 @@ function IngredientCard({ ing, index }: { ing: typeof INGREDIENTS[0]; index: num
             </div>
             <div className="ml-auto flex gap-2 items-end">
               {!ing.fungalAcneSafe && (
-                <Badge variant="outline" className="text-[10px] border-orange-300 text-orange-600 bg-orange-50">
+                <Badge variant="outline" className="text-xs border-orange-300 text-orange-600 bg-orange-50">
                   Fungal Acne Risk
                 </Badge>
               )}
               {ing.comedogenic && (
-                <Badge variant="outline" className="text-[10px] border-red-300 text-red-600 bg-red-50">
+                <Badge variant="outline" className="text-xs border-red-300 text-red-600 bg-red-50">
                   Comedogenic
                 </Badge>
               )}
@@ -189,16 +189,11 @@ const IngredientsDatabase = () => {
               transition={{ duration: 0.5 }}
               className="mx-auto max-w-3xl text-center"
             >
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/8 px-4 py-1.5">
-                <FlaskConical className="h-3.5 w-3.5 text-primary" />
-                <span className="text-xs font-semibold uppercase tracking-[0.15em] text-primary">
-                  Ingredient Database
-                </span>
-              </div>
+              <p className="dt-section-label mb-2">Ingredient Database</p>
               <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
                 Know what's
                 <br />
-                <span className="text-gradient-teal italic">in your skincare</span>
+                <span>in your skincare</span>
               </h1>
               <p className="mx-auto mt-5 max-w-xl text-base text-muted-foreground">
                 Science-backed explanations for {INGREDIENTS.length}+ common skincare ingredients.
@@ -250,7 +245,7 @@ const IngredientsDatabase = () => {
                   className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
                     activeCategory === cat
                       ? "bg-primary text-white shadow-sm"
-                      : "bg-secondary/60 text-muted-foreground hover:bg-secondary hover:text-foreground"
+                      : "bg-secondary text-muted-foreground hover:bg-secondary hover:text-foreground"
                   }`}
                 >
                   {cat}

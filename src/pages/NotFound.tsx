@@ -44,7 +44,7 @@ const NotFound = () => {
               </Link>
               <Link
                 to="/browse"
-                className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-gold transition-all hover:bg-primary/90"
+                className="inline-flex items-center gap-2 rounded bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground shadow-gold transition-all hover:bg-primary/90"
               >
                 <Search className="h-4 w-4" />
                 Browse Dupes

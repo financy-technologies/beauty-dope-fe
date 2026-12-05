@@ -206,9 +206,9 @@ function DupeCardCompact({ dupe, originalPrice, originalCurrency }: { dupe: Dupe
     Math.abs(dupe.dupeProduct.normalizedPriceInr - originalPrice)
   );
   const labelColors: Record<string, string> = {
-    'exact-match': 'bg-primary text-white',
-    'close-dupe': 'bg-accent text-white',
-    'inspired-by': 'bg-secondary text-secondary-foreground',
+    'exact-match': 'bg-[var(--dt-dupe)] text-white',
+    'close-dupe':  'bg-[var(--dt-dupe-soft)] text-[var(--dt-dupe-deep)]',
+    'inspired-by': 'bg-[var(--dt-dupe-soft)] text-[var(--dt-dupe-deep)]',
   };
   const labelText: Record<string, string> = {
     'exact-match': 'Exact Match', 'close-dupe': 'Close Dupe', 'inspired-by': 'Inspired By',
@@ -230,7 +230,7 @@ function DupeCardCompact({ dupe, originalPrice, originalCurrency }: { dupe: Dupe
         />
         <div className="absolute top-2 left-2 flex flex-col gap-1">
           {dupe.dupeLabel && (
-            <span className={cn('rounded-full text-[10px] font-semibold px-2 py-0.5 shadow-sm', labelColors[dupe.dupeLabel] ?? 'bg-primary text-white')}>
+            <span className={cn('rounded-full text-[10px] font-semibold px-2 py-0.5 shadow-sm', labelColors[dupe.dupeLabel] ?? 'bg-[var(--dt-dupe)] text-white')}>
               {labelText[dupe.dupeLabel] ?? dupe.dupeLabel}
             </span>
           )}
@@ -250,7 +250,7 @@ function DupeCardCompact({ dupe, originalPrice, originalCurrency }: { dupe: Dupe
           <span className="text-base font-bold text-primary">
             {formatPrice(dupe.dupeProduct.price, dupe.dupeProduct.currency, dupe.dupeProduct.normalizedPriceInr)}
           </span>
-          <span className="text-[11px] font-semibold text-accent bg-accent/10 rounded-full px-2 py-0.5">
+          <span className="text-[11px] font-semibold text-[var(--dt-dupe)] bg-accent/10 rounded-full px-2 py-0.5">
             Save {dupe.savingsPercent}%
           </span>
         </div>
@@ -549,7 +549,7 @@ const ProductDetail = () => {
       <main className="flex-1">
 
         {/* ───────────────────────────────── ZONE 1 — HERO ──── */}
-        <section id="hero" className="bg-gradient-to-b from-secondary/20 to-background pt-8 pb-12">
+        <section id="hero" className="bg-background pt-8 pb-12">
           <div className="container px-4 md:px-6">
             {/* Breadcrumb */}
             <div className="flex items-center gap-2 text-sm text-muted-foreground mb-6">

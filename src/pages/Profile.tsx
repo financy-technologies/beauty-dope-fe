@@ -884,7 +884,7 @@ function RewardsTab() {
                           {reward.name}
                         </p>
                         {reward.badgeLabel && (
-                          <Badge className="text-[10px] px-1.5 py-0 rounded-full bg-accent/15 text-accent border-0">
+                          <Badge className="text-[10px] px-1.5 py-0 rounded-full bg-accent/15 text-[var(--dt-dupe)] border-0">
                             {reward.badgeLabel}
                           </Badge>
                         )}
@@ -1073,14 +1073,9 @@ const ProfilePage = () => {
               transition={{ duration: 0.4 }}
               className="mx-auto max-w-2xl"
             >
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/8 px-4 py-1.5">
-                <User className="h-3.5 w-3.5 text-primary" />
-                <span className="text-xs font-semibold uppercase tracking-[0.15em] text-primary">
-                  My Profile
-                </span>
-              </div>
+              <p className="dt-section-label mb-2">My profile</p>
               <h1 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-                Your <span className="text-gradient-teal italic">Skinevora</span> profile
+                Your <span>Skinevora</span> profile
               </h1>
               <p className="mt-3 text-sm text-muted-foreground">
                 Manage your skin profile, earn points for every action, and redeem rewards.

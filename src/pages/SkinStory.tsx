@@ -42,10 +42,10 @@ function OptionButton({
       disabled={disabled}
       className={cn(
         'w-full text-left px-4 py-3.5 rounded-xl border-2 transition-all duration-150 text-sm font-medium',
-        'hover:border-teal-400 hover:bg-teal-50 active:scale-[0.98]',
+        'hover:border-primary/70 hover:bg-secondary active:scale-[0.98]',
         selected
-          ? 'border-teal-500 bg-teal-50 text-teal-700 shadow-sm'
-          : 'border-slate-200 bg-white text-slate-700',
+          ? 'border-primary bg-secondary text-primary shadow-sm'
+          : 'border-border bg-card text-foreground',
         disabled && 'opacity-50 cursor-not-allowed',
       )}
     >
@@ -53,7 +53,7 @@ function OptionButton({
         <span
           className={cn(
             'flex-shrink-0 w-5 h-5 rounded-full border-2 transition-all',
-            selected ? 'border-teal-500 bg-teal-500' : 'border-slate-300',
+            selected ? 'border-primary bg-primary' : 'border-border',
           )}
         >
           {selected && (
@@ -89,10 +89,10 @@ function SectionCard({
       className={cn(
         'relative w-full text-left p-5 rounded-2xl border-2 transition-all duration-200 group',
         isDone
-          ? 'border-teal-300 bg-teal-50'
+          ? 'border-primary/40 bg-secondary'
           : isActive
-          ? 'border-teal-500 bg-white shadow-lg shadow-teal-100'
-          : 'border-slate-200 bg-white hover:border-slate-300 hover:shadow-sm',
+          ? 'border-primary bg-card shadow-lg shadow-primary/10'
+          : 'border-border bg-card hover:border-border hover:shadow-sm',
       )}
     >
       <div className="flex items-start gap-4">
@@ -104,11 +104,11 @@ function SectionCard({
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-0.5">
-            <h3 className="font-semibold text-slate-800 text-base">{section.title}</h3>
-            {isDone && <CheckCircle2 className="w-4 h-4 text-teal-500 flex-shrink-0" />}
+            <h3 className="font-semibold text-foreground text-base">{section.title}</h3>
+            {isDone && <CheckCircle2 className="w-4 h-4 text-primary flex-shrink-0" />}
           </div>
-          <p className="text-xs text-slate-500 mb-2">{section.tagline}</p>
-          <div className="flex items-center gap-3 text-xs text-slate-400">
+          <p className="text-xs text-muted-foreground mb-2">{section.tagline}</p>
+          <div className="flex items-center gap-3 text-xs text-muted-foreground/80">
             <span>{questionCount} questions</span>
             <span>·</span>
             <span>~{section.estimatedMinutes} min</span>
@@ -116,13 +116,13 @@ function SectionCard({
         </div>
         <ArrowRight className={cn(
           'w-4 h-4 flex-shrink-0 mt-1 transition-transform group-hover:translate-x-0.5',
-          isDone ? 'text-teal-400' : 'text-slate-300',
+          isDone ? 'text-primary/60' : 'text-muted-foreground/60',
         )} />
       </div>
 
       {isDone && (
         <div className="absolute top-3 right-3">
-          <Badge className="bg-teal-100 text-teal-700 text-xs border-0 px-2">Done</Badge>
+          <Badge className="bg-secondary text-primary text-xs border-0 px-2">Done</Badge>
         </div>
       )}
     </button>
@@ -146,18 +146,18 @@ function QuizProgressBar({
 }) {
   const pct = totalQuestions > 0 ? Math.round((questionIndex / totalQuestions) * 100) : 0;
   return (
-    <div className="w-full px-4 pt-4 pb-3 bg-white border-b border-slate-100">
+    <div className="w-full px-4 pt-4 pb-3 bg-card border-b border-border">
       <div className="max-w-xl mx-auto">
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
             <span className="text-base">{sectionEmoji}</span>
-            <span className="text-sm font-medium text-slate-600">{sectionTitle}</span>
+            <span className="text-sm font-medium text-muted-foreground">{sectionTitle}</span>
           </div>
-          <span className="text-xs text-slate-400">
+          <span className="text-xs text-muted-foreground/80">
             {questionIndex + 1} / {totalQuestions}
           </span>
         </div>
-        <Progress value={pct} className="h-1.5 bg-slate-100" />
+        <Progress value={pct} className="h-1.5 bg-secondary" />
         {/* Section dots */}
         <div className="flex gap-1.5 mt-2 justify-center">
           {QUIZ_SECTIONS.map((s, i) => (
@@ -165,9 +165,9 @@ function QuizProgressBar({
               key={s.id}
               className={cn(
                 'h-1 rounded-full transition-all',
-                i < sectionIndex ? 'bg-teal-400 w-4' :
-                i === sectionIndex ? 'bg-teal-600 w-6' :
-                'bg-slate-200 w-4',
+                i < sectionIndex ? 'bg-primary/60 w-4' :
+                i === sectionIndex ? 'bg-primary w-6' :
+                'bg-secondary w-4',
               )}
             />
           ))}
@@ -225,11 +225,11 @@ function QuestionCard({
     <div className="flex flex-col h-full">
       {/* Question text */}
       <div className="mb-5">
-        <p className="text-sm font-semibold text-slate-800 leading-relaxed mb-1">
+        <p className="text-sm font-semibold text-foreground leading-relaxed mb-1">
           {question.text}
         </p>
         {question.type === 'multi' && (
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-muted-foreground/80">
             {question.maxSelect
               ? `Select up to ${question.maxSelect}`
               : 'Select all that apply'}
@@ -237,7 +237,7 @@ function QuestionCard({
           </p>
         )}
         {question.why && (
-          <p className="text-xs text-teal-600 mt-1.5 italic">↳ {question.why}</p>
+          <p className="text-xs text-primary mt-1.5 italic">↳ {question.why}</p>
         )}
       </div>
 
@@ -259,11 +259,11 @@ function QuestionCard({
       </div>
 
       {/* Navigation */}
-      <div className="flex items-center justify-between mt-5 pt-4 border-t border-slate-100">
+      <div className="flex items-center justify-between mt-5 pt-4 border-t border-border">
         <button
           onClick={onPrev}
           disabled={isFirst}
-          className="flex items-center gap-1 text-sm text-slate-400 hover:text-slate-600 disabled:opacity-30 transition-colors"
+          className="flex items-center gap-1 text-sm text-muted-foreground/80 hover:text-muted-foreground disabled:opacity-30 transition-colors"
         >
           <ChevronLeft className="w-4 h-4" />
           Back
@@ -274,7 +274,7 @@ function QuestionCard({
             size="sm"
             onClick={onNext}
             disabled={!hasAnswer && !question.optional}
-            className="bg-teal-600 hover:bg-teal-700 text-white gap-1.5"
+            className="bg-primary hover:bg-[hsl(var(--gold-dark))] text-white gap-1.5"
           >
             {isLast ? 'Finish section' : 'Next'}
             <ChevronRight className="w-4 h-4" />
@@ -283,7 +283,7 @@ function QuestionCard({
           question.optional && !hasAnswer && (
             <button
               onClick={onNext}
-              className="text-xs text-slate-400 hover:text-slate-600 underline transition-colors"
+              className="text-xs text-muted-foreground/80 hover:text-muted-foreground underline transition-colors"
             >
               Skip
             </button>
@@ -307,7 +307,7 @@ function InsightChip({ label, value, color }: { label: string; value: string; co
 
 // ─── Section Result Card ──────────────────────────────────────────────────────
 
-function ResultRow({ label, value, color = 'bg-slate-50 text-slate-700' }: { label: string; value: string; color?: string }) {
+function ResultRow({ label, value, color = 'bg-secondary text-foreground' }: { label: string; value: string; color?: string }) {
   return (
     <div className={cn('rounded-xl px-4 py-3 flex items-center justify-between gap-3', color)}>
       <p className="text-xs font-medium text-current opacity-70">{label}</p>
@@ -347,34 +347,34 @@ function SectionResultCard({
       low: 'bg-green-50 text-green-700', moderate: 'bg-yellow-50 text-yellow-700', high: 'bg-red-50 text-red-700',
     };
     return (
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
         {/* Banner */}
-        <div className="bg-gradient-to-r from-rose-50 to-pink-50 px-5 py-4 border-b border-slate-100">
-          <p className="text-xs font-semibold text-rose-400 uppercase tracking-wide mb-0.5">Your Skin Profile</p>
-          <h3 className="text-xl font-bold text-slate-800">
+        <div className="bg-gradient-to-r from-rose-50 to-pink-50 px-5 py-4 border-b border-border">
+          <p className="text-xs font-semibold text-rose-400 mb-0.5">Your Skin Profile</p>
+          <h3 className="text-xl font-bold text-foreground">
             {skinTypeLabel[ins.skinType] ?? ins.skinType} Skin
             {ins.isSensitive ? ' + Sensitive' : ''}
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5 capitalize">
+          <p className="text-xs text-muted-foreground mt-0.5 capitalize">
             {ins.routineMaturity} routine · {ins.skincareMonthlyBudget} budget
           </p>
         </div>
         <div className="p-4 space-y-2">
-          <ResultRow label="Barrier Health"  value={ins.barrierHealth}       color="bg-slate-50 text-slate-700" />
+          <ResultRow label="Barrier Health"  value={ins.barrierHealth}       color="bg-secondary text-foreground" />
           <ResultRow label="Acne Risk"        value={ins.acneRisk}            color={acneColor[ins.acneRisk]} />
-          <ResultRow label="Pigmentation"     value={ins.pigmentationLevel}   color="bg-slate-50 text-slate-700" />
-          <ResultRow label="Sensitivity"      value={ins.sensitivityLevel}    color="bg-slate-50 text-slate-700" />
+          <ResultRow label="Pigmentation"     value={ins.pigmentationLevel}   color="bg-secondary text-foreground" />
+          <ResultRow label="Sensitivity"      value={ins.sensitivityLevel}    color="bg-secondary text-foreground" />
         </div>
         {ins.primaryConcerns.length > 0 && (
           <div className="px-4 pb-4">
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2 flex items-center gap-1.5">
+            <p className="text-xs font-semibold text-muted-foreground/80 mb-2 flex items-center gap-1.5">
               <TrendingUp className="w-3.5 h-3.5" /> Top concerns
             </p>
-            <TagList items={ins.primaryConcerns} color="bg-teal-50 text-teal-700" />
+            <TagList items={ins.primaryConcerns} color="bg-secondary text-primary" />
           </div>
         )}
         {(ins.ingredientsToSeek.length > 0 || ins.ingredientsToAvoid.length > 0) && (
-          <div className="border-t border-slate-100 px-4 py-4 space-y-3">
+          <div className="border-t border-border px-4 py-4 space-y-3">
             {ins.ingredientsToSeek.length > 0 && (
               <div>
                 <p className="text-xs font-semibold text-green-600 mb-1.5 flex items-center gap-1.5">
@@ -411,22 +411,22 @@ function SectionResultCard({
         ? 'Skin repairs itself during deep sleep. Even one extra hour can noticeably improve barrier function and reduce puffiness.'
         : 'Your internal health signals look solid — your skin is likely benefiting from your lifestyle habits.';
     return (
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="bg-gradient-to-r from-emerald-50 to-teal-50 px-5 py-4 border-b border-slate-100">
-          <p className="text-xs font-semibold text-teal-500 uppercase tracking-wide mb-0.5">Internal Health Snapshot</p>
-          <h3 className="text-xl font-bold text-slate-800">Your Biology at a Glance</h3>
+      <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+        <div className="bg-secondary px-5 py-4 border-b border-border">
+          <p className="text-xs font-semibold text-primary mb-0.5">Internal Health Snapshot</p>
+          <h3 className="text-xl font-bold text-foreground">Your Biology at a Glance</h3>
         </div>
         <div className="p-4 space-y-2">
-          <ResultRow label="Stress Level"         value={ins.stressLevel}          color={stressColor[ins.stressLevel] ?? 'bg-slate-50 text-slate-700'} />
-          <ResultRow label="Sleep Quality"         value={ins.sleepQuality}         color="bg-slate-50 text-slate-700" />
-          <ResultRow label="Diet Quality"          value={ins.dietQuality}          color="bg-slate-50 text-slate-700" />
-          <ResultRow label="Internal Inflammation" value={ins.internalInflammation} color={ins.internalInflammation === 'high' ? 'bg-red-50 text-red-700' : 'bg-slate-50 text-slate-700'} />
+          <ResultRow label="Stress Level"         value={ins.stressLevel}          color={stressColor[ins.stressLevel] ?? 'bg-secondary text-foreground'} />
+          <ResultRow label="Sleep Quality"         value={ins.sleepQuality}         color="bg-secondary text-foreground" />
+          <ResultRow label="Diet Quality"          value={ins.dietQuality}          color="bg-secondary text-foreground" />
+          <ResultRow label="Internal Inflammation" value={ins.internalInflammation} color={ins.internalInflammation === 'high' ? 'bg-red-50 text-red-700' : 'bg-secondary text-foreground'} />
         </div>
-        <div className="border-t border-slate-100 px-4 py-4">
-          <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2 flex items-center gap-1.5">
+        <div className="border-t border-border px-4 py-4">
+          <p className="text-xs font-semibold text-muted-foreground/80 mb-2 flex items-center gap-1.5">
             <Zap className="w-3.5 h-3.5" /> What this means for your skin
           </p>
-          <p className="text-sm text-slate-600 leading-relaxed">{tip}</p>
+          <p className="text-sm text-muted-foreground leading-relaxed">{tip}</p>
         </div>
       </div>
     );
@@ -442,29 +442,29 @@ function SectionResultCard({
     };
     if (ins.hairType === 'unknown') {
       return (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 text-center text-slate-400 text-sm">
+        <div className="bg-card rounded-2xl border border-border shadow-sm p-5 text-center text-muted-foreground/80 text-sm">
           Hair section skipped — no hair insights to show.
         </div>
       );
     }
     return (
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="bg-gradient-to-r from-amber-50 to-yellow-50 px-5 py-4 border-b border-slate-100">
-          <p className="text-xs font-semibold text-amber-500 uppercase tracking-wide mb-0.5">Hair Profile</p>
-          <h3 className="text-xl font-bold text-slate-800">
+      <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+        <div className="bg-gradient-to-r from-amber-50 to-yellow-50 px-5 py-4 border-b border-border">
+          <p className="text-xs font-semibold text-amber-500 mb-0.5">Hair Profile</p>
+          <h3 className="text-xl font-bold text-foreground">
             {hairTypeLabel[ins.hairType]} Hair
             {ins.curlPattern ? ` · ${ins.curlPattern.toUpperCase()}` : ''}
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">{ins.haircareMonthlyBudget} haircare budget</p>
+          <p className="text-xs text-muted-foreground mt-0.5">{ins.haircareMonthlyBudget} haircare budget</p>
         </div>
         <div className="p-4 space-y-2">
-          <ResultRow label="Scalp Type"    value={ins.scalpType}    color="bg-slate-50 text-slate-700" />
-          <ResultRow label="Porosity"      value={ins.porosity}     color="bg-slate-50 text-slate-700" />
+          <ResultRow label="Scalp Type"    value={ins.scalpType}    color="bg-secondary text-foreground" />
+          <ResultRow label="Porosity"      value={ins.porosity}     color="bg-secondary text-foreground" />
           <ResultRow label="Damage Level"  value={ins.damageLevel}  color={dmgColor[ins.damageLevel]} />
         </div>
         {ins.primaryHairConcerns.length > 0 && (
-          <div className="border-t border-slate-100 px-4 py-4">
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2 flex items-center gap-1.5">
+          <div className="border-t border-border px-4 py-4">
+            <p className="text-xs font-semibold text-muted-foreground/80 mb-2 flex items-center gap-1.5">
               <TrendingUp className="w-3.5 h-3.5" /> Primary hair concerns
             </p>
             <TagList items={ins.primaryHairConcerns} color="bg-amber-50 text-amber-700" />
@@ -477,7 +477,7 @@ function SectionResultCard({
   if (sectionId === 'makeup') {
     if (ins.undertone === 'unknown') {
       return (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 text-center text-slate-400 text-sm">
+        <div className="bg-card rounded-2xl border border-border shadow-sm p-5 text-center text-muted-foreground/80 text-sm">
           Makeup section skipped — no makeup insights to show.
         </div>
       );
@@ -486,25 +486,25 @@ function SectionResultCard({
       daily: 'Daily', occasional: 'Occasional', rare: 'Rarely', never: 'Never',
     };
     return (
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="bg-gradient-to-r from-purple-50 to-fuchsia-50 px-5 py-4 border-b border-slate-100">
-          <p className="text-xs font-semibold text-purple-500 uppercase tracking-wide mb-0.5">Makeup Profile</p>
-          <h3 className="text-xl font-bold text-slate-800 capitalize">
+      <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+        <div className="bg-accent px-5 py-4 border-b border-border">
+          <p className="text-xs font-semibold text-primary mb-0.5">Makeup Profile</p>
+          <h3 className="text-xl font-bold text-foreground capitalize">
             {ins.undertone} Undertone · {ins.coveragePreference} coverage
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">{ins.makeupMonthlyBudget} budget · {freqLabel[ins.makeupFrequency] ?? ins.makeupFrequency} wear</p>
+          <p className="text-xs text-muted-foreground mt-0.5">{ins.makeupMonthlyBudget} budget · {freqLabel[ins.makeupFrequency] ?? ins.makeupFrequency} wear</p>
         </div>
         <div className="p-4 space-y-2">
-          <ResultRow label="Undertone"         value={ins.undertone}           color="bg-slate-50 text-slate-700" />
-          <ResultRow label="Coverage Preference" value={ins.coveragePreference} color="bg-slate-50 text-slate-700" />
-          <ResultRow label="Wears Makeup"      value={freqLabel[ins.makeupFrequency] ?? ins.makeupFrequency} color="bg-slate-50 text-slate-700" />
-          <ResultRow label="Monthly Budget"    value={ins.makeupMonthlyBudget} color="bg-slate-50 text-slate-700" />
+          <ResultRow label="Undertone"         value={ins.undertone}           color="bg-secondary text-foreground" />
+          <ResultRow label="Coverage Preference" value={ins.coveragePreference} color="bg-secondary text-foreground" />
+          <ResultRow label="Wears Makeup"      value={freqLabel[ins.makeupFrequency] ?? ins.makeupFrequency} color="bg-secondary text-foreground" />
+          <ResultRow label="Monthly Budget"    value={ins.makeupMonthlyBudget} color="bg-secondary text-foreground" />
         </div>
-        <div className="border-t border-slate-100 px-4 py-4">
-          <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2 flex items-center gap-1.5">
+        <div className="border-t border-border px-4 py-4">
+          <p className="text-xs font-semibold text-muted-foreground/80 mb-2 flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5" /> What this means
           </p>
-          <p className="text-sm text-slate-600 leading-relaxed">
+          <p className="text-sm text-muted-foreground leading-relaxed">
             {ins.undertone === 'warm'
               ? 'Warm undertones suit golden, peachy, and coral shades. Look for foundations with yellow or golden bases.'
               : ins.undertone === 'cool'
@@ -553,20 +553,20 @@ function Results({
     <div className="max-w-xl mx-auto px-4 py-8 space-y-6">
       {/* Hero */}
       <div className="text-center">
-        <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-teal-400 to-teal-600 rounded-2xl mb-4 shadow-lg shadow-teal-200">
+        <div className="inline-flex items-center justify-center w-16 h-16 bg-primary rounded-2xl mb-4 shadow-lg shadow-primary/10">
           <Sparkles className="w-8 h-8 text-white" />
         </div>
-        <h1 className="text-2xl font-bold text-slate-800 mb-1">Your Skin Story</h1>
-        <p className="text-slate-500 text-sm">Here's what we learned about you</p>
+        <h1 className="text-2xl font-bold text-foreground mb-1">Your Skin Story</h1>
+        <p className="text-muted-foreground text-sm">Here's what we learned about you</p>
       </div>
 
       {/* Skin Profile Card */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="bg-gradient-to-r from-rose-50 to-pink-50 px-5 py-4 border-b border-slate-100">
+      <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+        <div className="bg-gradient-to-r from-rose-50 to-pink-50 px-5 py-4 border-b border-border">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs text-rose-400 font-medium uppercase tracking-wide mb-0.5">Skin Profile</p>
-              <h2 className="text-xl font-bold text-slate-800">
+              <p className="text-xs text-rose-400 font-medium mb-0.5">Skin Profile</p>
+              <h2 className="text-xl font-bold text-foreground">
                 {skinTypeLabel[insights.skinType] ?? insights.skinType}
                 {insights.isSensitive && ' + Sensitive'}
               </h2>
@@ -576,18 +576,18 @@ function Results({
         </div>
 
         <div className="p-4 grid grid-cols-2 gap-3">
-          <InsightChip label="Barrier Health" value={insights.barrierHealth} color="bg-slate-50 text-slate-700" />
+          <InsightChip label="Barrier Health" value={insights.barrierHealth} color="bg-secondary text-foreground" />
           <InsightChip label="Acne Risk" value={insights.acneRisk} color={acneColor[insights.acneRisk]} />
-          <InsightChip label="Sensitivity" value={insights.sensitivityLevel} color="bg-slate-50 text-slate-700" />
-          <InsightChip label="Pigmentation" value={insights.pigmentationLevel} color="bg-slate-50 text-slate-700" />
+          <InsightChip label="Sensitivity" value={insights.sensitivityLevel} color="bg-secondary text-foreground" />
+          <InsightChip label="Pigmentation" value={insights.pigmentationLevel} color="bg-secondary text-foreground" />
         </div>
 
         {insights.primaryConcerns.length > 0 && (
           <div className="px-4 pb-4">
-            <p className="text-xs text-slate-400 font-medium mb-2">Your top concerns</p>
+            <p className="text-xs text-muted-foreground/80 font-medium mb-2">Your top concerns</p>
             <div className="flex flex-wrap gap-1.5">
               {insights.primaryConcerns.map(c => (
-                <Badge key={c} variant="secondary" className="text-xs bg-teal-50 text-teal-700 border-0">
+                <Badge key={c} variant="secondary" className="text-xs bg-secondary text-primary border-0">
                   {c.replace(/_/g, ' ')}
                 </Badge>
               ))}
@@ -598,8 +598,8 @@ function Results({
 
       {/* Ingredient Intelligence */}
       {(insights.ingredientsToSeek.length > 0 || insights.ingredientsToAvoid.length > 0) && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
-          <h3 className="font-semibold text-slate-800 text-sm">Ingredient Intelligence</h3>
+        <div className="bg-card rounded-2xl border border-border shadow-sm p-4 space-y-3">
+          <h3 className="font-semibold text-foreground text-sm">Ingredient Intelligence</h3>
           {insights.ingredientsToSeek.length > 0 && (
             <div>
               <p className="text-xs text-green-600 font-medium mb-1.5">✓ Look for these</p>
@@ -624,29 +624,29 @@ function Results({
       )}
 
       {/* Biology Snapshot */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="bg-gradient-to-r from-emerald-50 to-teal-50 px-5 py-3 border-b border-slate-100">
+      <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+        <div className="bg-secondary px-5 py-3 border-b border-border">
           <div className="flex items-center gap-2">
             <span className="text-xl">🧬</span>
-            <p className="font-semibold text-slate-700 text-sm">Internal Health Snapshot</p>
+            <p className="font-semibold text-foreground text-sm">Internal Health Snapshot</p>
           </div>
         </div>
         <div className="p-4 grid grid-cols-2 gap-3">
-          <InsightChip label="Stress Level" value={insights.stressLevel} color={stressColor[insights.stressLevel] ?? 'bg-slate-50 text-slate-700'} />
-          <InsightChip label="Sleep Quality" value={insights.sleepQuality} color="bg-slate-50 text-slate-700" />
-          <InsightChip label="Diet Quality" value={insights.dietQuality} color="bg-slate-50 text-slate-700" />
-          <InsightChip label="Inflammation" value={insights.internalInflammation} color={insights.internalInflammation === 'high' ? 'bg-red-50 text-red-700' : 'bg-slate-50 text-slate-700'} />
+          <InsightChip label="Stress Level" value={insights.stressLevel} color={stressColor[insights.stressLevel] ?? 'bg-secondary text-foreground'} />
+          <InsightChip label="Sleep Quality" value={insights.sleepQuality} color="bg-secondary text-foreground" />
+          <InsightChip label="Diet Quality" value={insights.dietQuality} color="bg-secondary text-foreground" />
+          <InsightChip label="Inflammation" value={insights.internalInflammation} color={insights.internalInflammation === 'high' ? 'bg-red-50 text-red-700' : 'bg-secondary text-foreground'} />
         </div>
       </div>
 
       {/* Hair Profile */}
       {insights.hairType !== 'unknown' && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="bg-gradient-to-r from-amber-50 to-yellow-50 px-5 py-3 border-b border-slate-100">
+        <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+          <div className="bg-gradient-to-r from-amber-50 to-yellow-50 px-5 py-3 border-b border-border">
             <div className="flex items-center gap-2">
               <span className="text-xl">💇</span>
               <div>
-                <p className="font-semibold text-slate-700 text-sm">
+                <p className="font-semibold text-foreground text-sm">
                   {hairTypeLabel[insights.hairType]} Hair
                   {insights.curlPattern ? ` · ${insights.curlPattern.toUpperCase()}` : ''}
                 </p>
@@ -654,18 +654,18 @@ function Results({
             </div>
           </div>
           <div className="p-4 grid grid-cols-2 gap-3">
-            <InsightChip label="Scalp Type" value={insights.scalpType} color="bg-slate-50 text-slate-700" />
-            <InsightChip label="Porosity" value={insights.porosity} color="bg-slate-50 text-slate-700" />
+            <InsightChip label="Scalp Type" value={insights.scalpType} color="bg-secondary text-foreground" />
+            <InsightChip label="Porosity" value={insights.porosity} color="bg-secondary text-foreground" />
             <InsightChip label="Damage Level" value={insights.damageLevel} color={
               insights.damageLevel === 'heavy' ? 'bg-red-50 text-red-700' :
               insights.damageLevel === 'moderate' ? 'bg-orange-50 text-orange-700' :
-              'bg-slate-50 text-slate-700'
+              'bg-secondary text-foreground'
             } />
             {insights.primaryHairConcerns.length > 0 && (
-              <div className="bg-slate-50 rounded-xl p-3">
-                <p className="text-xs font-medium text-slate-500 mb-1">Top concerns</p>
+              <div className="bg-secondary rounded-xl p-3">
+                <p className="text-xs font-medium text-muted-foreground mb-1">Top concerns</p>
                 {insights.primaryHairConcerns.map(c => (
-                  <p key={c} className="text-xs text-slate-700 capitalize">{c.replace(/_/g, ' ')}</p>
+                  <p key={c} className="text-xs text-foreground capitalize">{c.replace(/_/g, ' ')}</p>
                 ))}
               </div>
             )}
@@ -675,18 +675,18 @@ function Results({
 
       {/* Makeup Profile */}
       {insights.undertone !== 'unknown' && (
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <div className="bg-gradient-to-r from-purple-50 to-fuchsia-50 px-5 py-3 border-b border-slate-100">
+        <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+          <div className="bg-accent px-5 py-3 border-b border-border">
             <div className="flex items-center gap-2">
               <span className="text-xl">💄</span>
-              <p className="font-semibold text-slate-700 text-sm">Makeup Profile</p>
+              <p className="font-semibold text-foreground text-sm">Makeup Profile</p>
             </div>
           </div>
           <div className="p-4 grid grid-cols-2 gap-3">
-            <InsightChip label="Undertone" value={insights.undertone} color="bg-slate-50 text-slate-700" />
-            <InsightChip label="Coverage" value={insights.coveragePreference} color="bg-slate-50 text-slate-700" />
-            <InsightChip label="Wears Makeup" value={insights.makeupFrequency} color="bg-slate-50 text-slate-700" />
-            <InsightChip label="Budget" value={insights.makeupMonthlyBudget} color="bg-slate-50 text-slate-700" />
+            <InsightChip label="Undertone" value={insights.undertone} color="bg-secondary text-foreground" />
+            <InsightChip label="Coverage" value={insights.coveragePreference} color="bg-secondary text-foreground" />
+            <InsightChip label="Wears Makeup" value={insights.makeupFrequency} color="bg-secondary text-foreground" />
+            <InsightChip label="Budget" value={insights.makeupMonthlyBudget} color="bg-secondary text-foreground" />
           </div>
         </div>
       )}
@@ -695,14 +695,14 @@ function Results({
       <div className="flex flex-col gap-3 pb-4">
         <Button
           onClick={onBrowse}
-          className="w-full bg-teal-600 hover:bg-teal-700 text-white gap-2 h-12 rounded-xl text-base font-medium"
+          className="w-full bg-primary hover:bg-[hsl(var(--gold-dark))] text-white gap-2 h-12 rounded text-base font-medium"
         >
           <Sparkles className="w-4 h-4" />
           Browse products matched for you
         </Button>
         <button
           onClick={onRetake}
-          className="flex items-center justify-center gap-2 text-sm text-slate-400 hover:text-slate-600 transition-colors"
+          className="flex items-center justify-center gap-2 text-sm text-muted-foreground/80 hover:text-muted-foreground transition-colors"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           Retake quiz
@@ -872,7 +872,7 @@ export default function SkinStory() {
         canonical="/skin-story"
         keywords="skin analysis, personalised skincare, skin type analysis, ingredient recommendations"
       />
-      <div className="min-h-screen flex flex-col bg-slate-50">
+      <div className="min-h-screen flex flex-col bg-secondary">
         <Header />
 
         <main className="flex-1 flex flex-col">
@@ -890,13 +890,13 @@ export default function SkinStory() {
               >
                 {/* Hero */}
                 <div className="text-center mb-8">
-                  <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-teal-500 to-teal-600 rounded-2xl mb-4 shadow-lg shadow-teal-200">
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-primary rounded-2xl mb-4 shadow-lg shadow-primary/10">
                     <Sparkles className="w-8 h-8 text-white" />
                   </div>
-                  <h1 className="text-3xl font-bold text-slate-800 mb-2">
+                  <h1 className="text-3xl font-bold text-foreground mb-2">
                     Your Skin Story
                   </h1>
-                  <p className="text-slate-500 text-sm leading-relaxed max-w-sm mx-auto">
+                  <p className="text-muted-foreground text-sm leading-relaxed max-w-sm mx-auto">
                     A deep, personalised analysis of your skin, hair, and body. Takes 15–20 minutes.
                     Worth every second.
                   </p>
@@ -910,15 +910,15 @@ export default function SkinStory() {
 
                 {/* Overall progress */}
                 {doneSections.size > 0 && (
-                  <div className="bg-teal-50 border border-teal-100 rounded-xl p-3 mb-4 flex items-center justify-between">
+                  <div className="bg-secondary border border-primary/15 rounded-xl p-3 mb-4 flex items-center justify-between">
                     <div>
-                      <p className="text-xs font-medium text-teal-700">Progress saved</p>
-                      <p className="text-xs text-teal-500">{doneSections.size} of 4 sections complete</p>
+                      <p className="text-xs font-medium text-primary">Progress saved</p>
+                      <p className="text-xs text-primary">{doneSections.size} of 4 sections complete</p>
                     </div>
                     <Button
                       size="sm"
                       variant="outline"
-                      className="border-teal-300 text-teal-600 text-xs h-7"
+                      className="border-primary/40 text-primary text-xs h-7"
                       onClick={handleViewResults}
                     >
                       View results
@@ -928,15 +928,15 @@ export default function SkinStory() {
 
                 {/* Previous results available (after retake) */}
                 {doneSections.size === 0 && previousResults && (
-                  <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 mb-4 flex items-center justify-between">
+                  <div className="bg-secondary border border-border rounded-xl p-3 mb-4 flex items-center justify-between">
                     <div>
-                      <p className="text-xs font-medium text-slate-700">Previous results available</p>
-                      <p className="text-xs text-slate-500">You can view your last Skin Story results anytime</p>
+                      <p className="text-xs font-medium text-foreground">Previous results available</p>
+                      <p className="text-xs text-muted-foreground">You can view your last Skin Story results anytime</p>
                     </div>
                     <Button
                       size="sm"
                       variant="outline"
-                      className="border-slate-300 text-slate-600 text-xs h-7"
+                      className="border-border text-muted-foreground text-xs h-7"
                       onClick={() => { setInsights(previousResults); setView('results'); }}
                     >
                       View results
@@ -962,7 +962,7 @@ export default function SkinStory() {
                 {doneSections.size === 0 && (
                   <Button
                     onClick={() => startSection(0)}
-                    className="w-full mt-6 bg-teal-600 hover:bg-teal-700 text-white h-12 rounded-xl text-base font-medium gap-2"
+                    className="w-full mt-6 bg-primary hover:bg-[hsl(var(--gold-dark))] text-white h-12 rounded text-base font-medium gap-2"
                   >
                     Begin Your Skin Story
                     <ArrowRight className="w-4 h-4" />
@@ -988,29 +988,29 @@ export default function SkinStory() {
                   {section.emoji}
                 </div>
                 <div className="mb-2">
-                  <Badge className="bg-teal-100 text-teal-700 border-0 text-xs mb-3">
+                  <Badge className="bg-secondary text-primary border-0 text-xs mb-3">
                     Section {currentSectionIndex + 1} of {QUIZ_SECTIONS.length}
                   </Badge>
                 </div>
-                <h2 className="text-2xl font-bold text-slate-800 mb-2">{section.title}</h2>
-                <p className="text-sm text-slate-500 leading-relaxed mb-6 max-w-sm">
+                <h2 className="text-2xl font-bold text-foreground mb-2">{section.title}</h2>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-6 max-w-sm">
                   {section.description}
                 </p>
-                <div className="flex gap-4 text-xs text-slate-400 mb-8">
+                <div className="flex gap-4 text-xs text-muted-foreground/80 mb-8">
                   <span>{visibleQs.length} questions</span>
                   <span>·</span>
                   <span>~{section.estimatedMinutes} minutes</span>
                 </div>
                 <Button
                   onClick={continueToQuiz}
-                  className="bg-teal-600 hover:bg-teal-700 text-white px-8 h-12 rounded-xl text-base font-medium gap-2"
+                  className="bg-primary hover:bg-[hsl(var(--gold-dark))] text-white px-8 h-12 rounded text-base font-medium gap-2"
                 >
                   {doneSections.has(section.id as SectionId) ? 'Redo this section' : "Let's go"}
                   <ArrowRight className="w-4 h-4" />
                 </Button>
                 <button
                   onClick={() => setView('landing')}
-                  className="mt-4 text-sm text-slate-400 hover:text-slate-600 transition-colors"
+                  className="mt-4 text-sm text-muted-foreground/80 hover:text-muted-foreground transition-colors"
                 >
                   ← Back to sections
                 </button>
@@ -1063,7 +1063,7 @@ export default function SkinStory() {
 
                     {isSaving && (
                       <div className="text-center mt-4">
-                        <p className="text-xs text-slate-400 flex items-center justify-center gap-1.5">
+                        <p className="text-xs text-muted-foreground/80 flex items-center justify-center gap-1.5">
                           <Save className="w-3 h-3 animate-pulse" />
                           Saving…
                         </p>
@@ -1100,14 +1100,14 @@ export default function SkinStory() {
                       {section.emoji}
                     </motion.div>
                     <div className="flex items-center justify-center gap-2 mb-1">
-                      <CheckCircle2 className="w-4 h-4 text-teal-500" />
-                      <h2 className="text-xl font-bold text-slate-800">{section.title} — done!</h2>
+                      <CheckCircle2 className="w-4 h-4 text-primary" />
+                      <h2 className="text-xl font-bold text-foreground">{section.title} — done!</h2>
                     </div>
-                    <p className="text-sm text-slate-500">
+                    <p className="text-sm text-muted-foreground">
                       {doneSections.size} of {QUIZ_SECTIONS.length} sections complete
                     </p>
                     {user && (
-                      <Badge className="bg-teal-100 text-teal-700 border-0 mt-2">
+                      <Badge className="bg-secondary text-primary border-0 mt-2">
                         +{doneSections.size === 4 ? 100 : 10} points earned
                       </Badge>
                     )}
@@ -1120,8 +1120,8 @@ export default function SkinStory() {
                   />
 
                   {/* ── Progress tracker ──────────────────────────────────── */}
-                  <div className="bg-white rounded-2xl border border-slate-200 p-4">
-                    <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-3">
+                  <div className="bg-card rounded-2xl border border-border p-4">
+                    <p className="text-xs font-semibold text-muted-foreground/80 mb-3">
                       Your progress
                     </p>
                     <div className="flex gap-2">
@@ -1130,16 +1130,16 @@ export default function SkinStory() {
                           <div className={cn(
                             'w-full aspect-square rounded-xl flex items-center justify-center text-xl mb-1',
                             doneSections.has(s.id as SectionId)
-                              ? 'bg-teal-100'
+                              ? 'bg-secondary'
                               : s.id === section.id
                               ? `bg-gradient-to-br ${s.gradient} opacity-60`
-                              : 'bg-slate-100',
+                              : 'bg-secondary',
                           )}>
                             {doneSections.has(s.id as SectionId)
-                              ? <CheckCircle2 className="w-5 h-5 text-teal-500" />
+                              ? <CheckCircle2 className="w-5 h-5 text-primary" />
                               : s.emoji}
                           </div>
-                          <p className="text-[10px] text-slate-500 leading-tight">{s.title.replace('Your ', '')}</p>
+                          <p className="text-xs text-muted-foreground leading-tight">{s.title.replace('Your ', '')}</p>
                         </div>
                       ))}
                     </div>
@@ -1151,7 +1151,7 @@ export default function SkinStory() {
                       <>
                         <Button
                           onClick={goToNext}
-                          className="w-full bg-teal-600 hover:bg-teal-700 text-white h-12 rounded-xl text-base font-medium gap-2"
+                          className="w-full bg-primary hover:bg-[hsl(var(--gold-dark))] text-white h-12 rounded text-base font-medium gap-2"
                         >
                           Continue to {QUIZ_SECTIONS[currentSectionIndex + 1]?.title ?? 'next section'}
                           <ArrowRight className="w-4 h-4" />
@@ -1167,7 +1167,7 @@ export default function SkinStory() {
                     ) : (
                       <Button
                         onClick={handleViewResults}
-                        className="w-full bg-teal-600 hover:bg-teal-700 text-white h-12 rounded-xl text-base font-medium gap-2"
+                        className="w-full bg-primary hover:bg-[hsl(var(--gold-dark))] text-white h-12 rounded text-base font-medium gap-2"
                       >
                         <Sparkles className="w-4 h-4" />
                         See my complete Skin Story

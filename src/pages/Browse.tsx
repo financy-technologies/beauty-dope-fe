@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
+import { nameWithoutBrand } from "@/components/home/detective/format";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import DupeCard from "@/components/cards/DupeCard";
@@ -51,42 +52,34 @@ function formatPrice(price: number, currency?: string, normalizedInr?: number): 
 // ─── Product card ──────────────────────────────────────────────────────────────
 
 function ProductCard({ product }: { product: ProductItem }) {
+  // Same design as the homepage "most-loved products" cards.
   return (
     <Link
       to={`/product/${product.id}`}
-      className="group flex flex-col overflow-hidden rounded-2xl bg-card border border-border hover:border-primary/30 hover:shadow-elevated transition-all duration-200 hover:-translate-y-1"
+      className="group block min-w-0 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--dt-ink)]"
     >
-      <div className="relative aspect-square overflow-hidden bg-muted">
+      <span className="text-xs font-medium capitalize text-[var(--dt-ink)]/70">{product.subcategory ?? product.category}</span>
+      <span className="relative mt-2 block aspect-square">
         {product.imageUrl ? (
           <img
             src={product.imageUrl}
             alt={product.name}
-            className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+            loading="lazy"
+            width={300}
+            height={300}
+            className="h-full w-full object-contain mix-blend-multiply transition-transform group-hover:-translate-y-1 motion-reduce:transition-none"
             onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder.svg'; }}
           />
         ) : (
-          <div className="h-full w-full flex items-center justify-center">
-            <Package className="h-10 w-10 text-muted-foreground/30" />
-          </div>
+          <span className="grid h-full w-full place-items-center rounded-2xl bg-white/60">
+            <Package aria-hidden="true" className="h-10 w-10 text-[var(--dt-ink)]/30" />
+          </span>
         )}
-        <div className="absolute top-2.5 right-2.5">
-          <span className="rounded-full bg-background/90 backdrop-blur-sm border border-border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide shadow-sm">
-            {product.subcategory ?? product.category}
-          </span>
-        </div>
-        <div className="absolute inset-0 bg-primary/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-          <span className="bg-white text-primary text-sm font-semibold rounded-xl px-4 py-2 shadow-lg flex items-center gap-1.5">
-            View Details <ArrowRight className="h-3.5 w-3.5" />
-          </span>
-        </div>
-      </div>
-      <div className="p-3.5 flex flex-col gap-1">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">{product.brand}</p>
-        <p className="text-sm font-display font-semibold text-foreground leading-snug line-clamp-2 group-hover:text-primary transition-colors">{product.name}</p>
-        <p className="text-base font-bold text-primary mt-1">
-          {formatPrice(product.price, product.currency, product.normalizedPriceInr)}
-        </p>
-      </div>
+        <span className="absolute bottom-1 right-1 rounded-full bg-[var(--dt-dupe)] px-2 py-0.5 text-sm font-bold text-white">✦ Dupes</span>
+      </span>
+      <span className="mt-3 block text-xs font-medium text-[var(--dt-ink)]/70">{product.brand}</span>
+      <span className="mt-0.5 line-clamp-2 text-sm font-medium leading-snug">{nameWithoutBrand(product.brand, product.name)}</span>
+      <span className="mt-2 block text-sm font-bold">{formatPrice(product.price, product.currency, product.normalizedPriceInr)}</span>
     </Link>
   );
 }

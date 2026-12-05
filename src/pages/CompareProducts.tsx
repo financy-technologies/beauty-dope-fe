@@ -135,10 +135,10 @@ function ProductSlot({
   if (product) {
     return (
       <div className="rounded-2xl border border-border bg-card overflow-hidden">
-        <div className="relative bg-secondary/30 px-5 pt-5 pb-4">
+        <div className="relative bg-secondary px-5 pt-5 pb-4">
           <button
             onClick={onRemove}
-            className="absolute top-3 right-3 p-1 rounded-full hover:bg-muted transition-colors"
+            className="absolute top-3 right-3 p-1 rounded-full hover:bg-secondary transition-colors"
             aria-label="Remove product"
           >
             <X className="h-4 w-4 text-muted-foreground" />
@@ -151,13 +151,13 @@ function ProductSlot({
               onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
             />
           ) : (
-            <div className="mx-auto h-28 w-28 rounded-xl bg-muted flex items-center justify-center">
+            <div className="mx-auto h-28 w-28 rounded-xl bg-secondary flex items-center justify-center">
               <span className="text-3xl font-display font-bold text-muted-foreground">
                 {product.brand.charAt(0)}
               </span>
             </div>
           )}
-          <p className="mt-3 text-center text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+          <p className="mt-3 text-center text-xs font-semibold text-muted-foreground">
             {product.brand}
           </p>
           <h3 className="mt-1 text-center font-display text-base font-semibold text-foreground leading-snug">
@@ -186,7 +186,7 @@ function ProductSlot({
   const showDropdown = isDropOpen && inputValue.trim().length >= 2;
 
   return (
-    <div className="rounded-2xl border-2 border-dashed border-border bg-secondary/10 p-5 flex flex-col items-center gap-4">
+    <div className="rounded-2xl border-2 border-dashed border-border bg-secondary p-5 flex flex-col items-center gap-4">
       <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
         <Plus className="h-7 w-7 text-primary" />
       </div>
@@ -255,7 +255,7 @@ function ProductSlot({
                     <button
                       key={p.id}
                       type="button"
-                      className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-secondary/50 transition-colors"
+                      className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-secondary transition-colors"
                       onMouseDown={(e) => e.preventDefault()} // prevent blur before click
                       onClick={() => handleSelect(p)}
                     >
@@ -273,7 +273,7 @@ function ProductSlot({
                         </p>
                       </div>
                       {p.category && (
-                        <span className="text-[10px] rounded-full border border-border px-2 py-0.5 text-muted-foreground flex-shrink-0">
+                        <span className="text-xs rounded-full border border-border px-2 py-0.5 text-muted-foreground flex-shrink-0">
                           {p.category}
                         </span>
                       )}
@@ -359,16 +359,11 @@ const CompareProducts = () => {
               transition={{ duration: 0.5 }}
               className="mx-auto max-w-3xl text-center"
             >
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/8 px-4 py-1.5">
-                <GitCompareArrows className="h-3.5 w-3.5 text-primary" />
-                <span className="text-xs font-semibold uppercase tracking-[0.15em] text-primary">
-                  Compare Products
-                </span>
-              </div>
+              <p className="dt-section-label mb-2">Compare Products</p>
               <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
                 Side-by-side
                 <br />
-                <span className="text-gradient-teal italic">ingredient comparison</span>
+                <span>ingredient comparison</span>
               </h1>
               <p className="mx-auto mt-5 max-w-xl text-base text-muted-foreground">
                 Add up to 4 products and instantly see shared ingredients, unique actives,
@@ -433,7 +428,7 @@ const CompareProducts = () => {
                     <h3 className="text-sm font-semibold text-foreground mb-4">Price Comparison</h3>
                     <div className="grid grid-cols-2 gap-4">
                       {filled.slice(0, 2).map((p, i) => (
-                        <div key={p.id} className={`rounded-xl p-4 text-center ${i === cheaperIdx ? "bg-green-50 border border-green-200" : "bg-secondary/30 border border-border"}`}>
+                        <div key={p.id} className={`rounded-xl p-4 text-center ${i === cheaperIdx ? "bg-green-50 border border-green-200" : "bg-secondary border border-border"}`}>
                           <p className="text-xs text-muted-foreground truncate">{p.brand}</p>
                           <p className="text-sm font-semibold truncate">{p.name}</p>
                           <p className="font-display text-2xl font-bold mt-1 text-primary">
@@ -525,7 +520,7 @@ const CompareProducts = () => {
                                     ? "bg-amber-50 border-amber-200 text-amber-700"
                                     : ing.rating === "avoid"
                                     ? "bg-red-50 border-red-200 text-red-700"
-                                    : "bg-secondary/50 border-border text-muted-foreground"
+                                    : "bg-secondary border-border text-muted-foreground"
                                 }`}
                               >
                                 {ing.raw}
@@ -547,7 +542,7 @@ const CompareProducts = () => {
                               <h3 className="text-sm font-semibold text-foreground truncate">
                                 Only in {label}
                               </h3>
-                              <Badge variant="outline" className="text-[10px] ml-auto flex-shrink-0">
+                              <Badge variant="outline" className="text-xs ml-auto flex-shrink-0">
                                 {items.length}
                               </Badge>
                             </div>
@@ -565,7 +560,7 @@ const CompareProducts = () => {
                                         ? "bg-amber-50 border-amber-200 text-amber-700"
                                         : ing.rating === "avoid"
                                         ? "bg-red-50 border-red-200 text-red-700"
-                                        : "bg-secondary/50 border-border text-muted-foreground"
+                                        : "bg-secondary border-border text-muted-foreground"
                                     }`}
                                   >
                                     {ing.raw}
@@ -591,14 +586,14 @@ const CompareProducts = () => {
                                 <p className="text-xs font-semibold truncate">{p.name}</p>
                                 <div className="flex items-center gap-2">
                                   <CheckCircle2 className="h-3.5 w-3.5 text-green-600 flex-shrink-0" />
-                                  <div className="flex-1 bg-secondary/40 rounded-full h-2">
+                                  <div className="flex-1 bg-secondary rounded-full h-2">
                                     <div className="bg-green-500 h-2 rounded-full" style={{ width: `${(good / ings.length) * 100}%` }} />
                                   </div>
                                   <span className="text-xs text-muted-foreground w-6 text-right">{good}</span>
                                 </div>
                                 <div className="flex items-center gap-2">
                                   <AlertTriangle className="h-3.5 w-3.5 text-amber-500 flex-shrink-0" />
-                                  <div className="flex-1 bg-secondary/40 rounded-full h-2">
+                                  <div className="flex-1 bg-secondary rounded-full h-2">
                                     <div className="bg-amber-400 h-2 rounded-full" style={{ width: `${(caution / ings.length) * 100}%` }} />
                                   </div>
                                   <span className="text-xs text-muted-foreground w-6 text-right">{caution}</span>
@@ -606,7 +601,7 @@ const CompareProducts = () => {
                                 {avoid > 0 && (
                                   <div className="flex items-center gap-2">
                                     <X className="h-3.5 w-3.5 text-red-500 flex-shrink-0" />
-                                    <div className="flex-1 bg-secondary/40 rounded-full h-2">
+                                    <div className="flex-1 bg-secondary rounded-full h-2">
                                       <div className="bg-red-400 h-2 rounded-full" style={{ width: `${(avoid / ings.length) * 100}%` }} />
                                     </div>
                                     <span className="text-xs text-muted-foreground w-6 text-right">{avoid}</span>
@@ -622,7 +617,7 @@ const CompareProducts = () => {
 
                   {/* No ingredients message */}
                   {!bothHaveIngredients && (
-                    <div className="rounded-2xl border border-border bg-secondary/20 p-6 text-center">
+                    <div className="rounded-2xl border border-border bg-secondary p-6 text-center">
                       <FlaskConical className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
                       <p className="text-sm font-medium text-foreground">Ingredient data not available</p>
                       <p className="text-xs text-muted-foreground mt-1">

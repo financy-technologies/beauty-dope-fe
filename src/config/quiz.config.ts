@@ -401,7 +401,7 @@ export const QUIZ_SECTIONS: QuizSection[] = [
     description:
       "Your skin is a mirror of what's happening inside. Sleep, stress, diet, and hormones all shape how your skin looks and behaves — and knowing this lets us give you recommendations that actually work.",
     emoji: '🧬',
-    gradient: 'from-emerald-50 to-teal-50',
+    gradient: 'from-violet-50 to-purple-50',
     estimatedMinutes: 5,
     subSections: [
 

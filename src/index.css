@@ -1,140 +1,136 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+/* Homepage pixel theme fonts */
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Space+Mono:wght@400;700&display=swap');
+/* Homepage "pop detective" theme faces */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&display=swap');
+/* Homepage "case file" theme display face */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* DuploSkin — Design System v1.0 · Ocean Teal + Terracotta Rose */
+/* Skinevora design system: blush · ink · teal (actions) · dusty rose (dupe highlights) */
 
 @layer base {
   :root {
-    /* Ocean Teal palette */
-    --background: 180 5% 97%;       /* n50: #f6f8f8 */
-    --foreground: 174 14% 11%;      /* n900: #18201f */
+    /* Skinevora site-wide theme (Dec 2026): the homepage palette for every page.
+       blush ground, charcoal ink, deep teal for actions, dusty rose for dupe/saving highlights only. */
+    --background: 336 45% 98%;      /* blush  #fcf7f9 */
+    --foreground: 240 4% 17%;       /* ink    #2a2a2d */
 
-    --card: 0 0% 100%;              /* white */
-    --card-foreground: 174 14% 11%; /* n900 */
+    --card: 0 0% 100%;
+    --card-foreground: 240 4% 17%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 174 14% 11%;
+    --popover-foreground: 240 4% 17%;
 
-    /* ds-600 as primary CTA */
-    --primary: 191 63% 35%;         /* #227d92 */
+    --primary: 192 62% 26%;         /* teal   #195c6c, white text 7.5:1 */
     --primary-foreground: 0 0% 100%;
 
-    /* ds-50 as secondary */
-    --secondary: 188 45% 92%;       /* #e0f2f5 */
-    --secondary-foreground: 193 65% 29%; /* ds-700 */
+    --secondary: 340 33% 95%;       /* band   #f6edf0 */
+    --secondary-foreground: 240 4% 17%;
 
-    --muted: 180 5% 93%;            /* n100: #eaeeee */
-    --muted-foreground: 175 4% 43%; /* n500: #697372 */
+    --muted: 340 33% 95%;
+    --muted-foreground: 266 4% 37%; /* #5d5a61, 6.4:1 on blush */
 
-    /* Terracotta Rose accent */
-    --accent: 13 54% 63%;           /* #d4836e */
-    --accent-foreground: 13 49% 37%; /* #8c4430 */
+    --accent: 349 47% 93%;          /* rose-soft #f6e6e9 */
+    --accent-foreground: 348 40% 34%; /* rose-deep #7a3442 */
 
-    --destructive: 0 72% 51%;
+    --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 180 5% 93%;           /* n100 */
-    --input: 180 5% 93%;
-    --ring: 191 63% 35%;            /* ds-600 */
+    --border: 330 8% 88%;           /* ink at ~12% on blush */
+    --input: 330 8% 84%;
+    --ring: 192 62% 26%;
 
-    --radius: 0.75rem;
+    --radius: 0.25rem;              /* crisp 4px corners, like the homepage buttons */
 
-    /* DuploSkin custom tokens */
-    /* "gold" maps to ds-600 teal — used for primary links, dupe price, CTAs */
-    --gold: 191 63% 35%;            /* ds-600: #227d92 */
-    --gold-light: 188 29% 59%;      /* ds-300: #73b3bc */
-    --gold-dark: 193 65% 29%;       /* ds-700: #1a6478 */
+    /* legacy token names used around the app, mapped onto the Skinevora palette */
+    --gold: 192 62% 26%;            /* links, dupe price, CTAs -> teal */
+    --gold-light: 191 62% 35%;      /* logo teal #227d92 */
+    --gold-dark: 192 65% 19%;       /* teal-deep #11434f */
+    --cream: 340 33% 95%;           /* band */
+    --espresso: 240 4% 17%;         /* ink */
+    --rose: 349 35% 45%;            /* dusty rose #9d4b5a: favourites, savings */
+    --sage: 191 62% 35%;            /* shared actives, ingredient tags */
 
-    /* "cream" maps to ds-25 very light teal bg */
-    --cream: 187 43% 97%;           /* ds-25: #f1f9fa */
+    /* flat brand fills instead of the old purple gradients */
+    --gradient-primary: linear-gradient(135deg, #195c6c, #11434f);
+    --gradient-cream: linear-gradient(#fcf7f9, #fcf7f9);  /* flat: one page background everywhere */
+    --gradient-hero: linear-gradient(#fcf7f9, #fcf7f9);   /* flat: one page background everywhere */
 
-    /* "espresso" maps to ds-900 deep teal — overlays, nav bg */
-    --espresso: 193 68% 15%;        /* ds-900: #0c3540 */
+    --shadow-soft:     0 4px 20px -6px hsl(240 4% 17% / 0.08);
+    --shadow-card:     0 10px 30px -14px hsl(240 4% 17% / 0.16);
+    --shadow-elevated: 0 20px 50px -20px hsl(240 4% 17% / 0.22);
+    --shadow-teal:     0 10px 30px -12px hsl(192 62% 26% / 0.3);
 
-    /* "rose" maps to terracotta — favorites hearts, savings badges */
-    --rose: 13 54% 63%;             /* acc: #d4836e */
-
-    /* "sage" maps to ds-500 mid-teal — shared actives, ingredient tags */
-    --sage: 192 47% 45%;            /* ds-500: #3d95a9 */
-
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, #227d92, #1a6478);
-    --gradient-cream: linear-gradient(180deg, #f1f9fa, #f6f8f8);
-    --gradient-hero: linear-gradient(135deg, #f6f8f8 0%, #e0f2f5 50%, #b8dde2 100%);
-
-    /* Shadows */
-    --shadow-soft:     0 4px 20px -4px hsl(193 68% 15% / 0.08);
-    --shadow-card:     0 8px 30px -8px hsl(193 68% 15% / 0.12);
-    --shadow-elevated: 0 20px 50px -15px hsl(193 68% 15% / 0.15);
-    --shadow-teal:     0 8px 30px -8px hsl(191 63% 35% / 0.25);
-
-    --sidebar-background: 187 43% 97%;
-    --sidebar-foreground: 174 14% 11%;
-    --sidebar-primary: 191 63% 35%;
+    --sidebar-background: 340 33% 95%;
+    --sidebar-foreground: 240 4% 17%;
+    --sidebar-primary: 192 62% 26%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 13 54% 63%;
-    --sidebar-accent-foreground: 13 49% 37%;
-    --sidebar-border: 180 5% 93%;
-    --sidebar-ring: 191 63% 35%;
+    --sidebar-accent: 349 47% 93%;
+    --sidebar-accent-foreground: 348 40% 34%;
+    --sidebar-border: 330 8% 88%;
+    --sidebar-ring: 192 62% 26%;
+
+    /* homepage tokens, now global so shared pieces (footer, labels, buttons) work on every page */
+    --dt-bg: #fcf7f9;
+    --dt-band: #f6edf0;
+    --dt-ink: #2a2a2d;
+    --dt-pink: #2a2a2d;
+    --dt-pink-deep: #2a2a2d;
+    --dt-pink-soft: #efeff1;
+    --dt-teal: #195c6c;
+    --dt-teal-deep: #11434f;
+    --dt-teal-footer: #195c6c;
+    --dt-dupe: #9d4b5a;
+    --dt-dupe-deep: #7a3442;
+    --dt-dupe-soft: #f6e6e9;
   }
 
   .dark {
-    --background: 193 68% 15%;      /* ds-900: #0c3540 */
-    --foreground: 186 36% 80%;      /* ds-100: #b8dde2 */
-
-    --card: 192 64% 23%;            /* ds-800: #15505f */
-    --card-foreground: 186 36% 80%;
-
-    --popover: 192 64% 23%;
-    --popover-foreground: 186 36% 80%;
-
-    --primary: 188 34% 53%;         /* ds-400: #5da4b0 */
-    --primary-foreground: 193 68% 15%;
-
-    --secondary: 193 65% 29%;       /* ds-700: #1a6478 */
-    --secondary-foreground: 186 36% 80%;
-
-    --muted: 193 65% 29%;
-    --muted-foreground: 188 29% 59%; /* ds-300 */
-
-    --accent: 13 54% 63%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 62% 45%;
+    --background: 240 6% 10%;
+    --foreground: 330 12% 94%;
+    --card: 240 5% 14%;
+    --card-foreground: 330 12% 94%;
+    --popover: 240 5% 14%;
+    --popover-foreground: 330 12% 94%;
+    --primary: 191 38% 60%;         /* light teal #6fb3c2 on dark */
+    --primary-foreground: 240 6% 10%;
+    --secondary: 240 5% 18%;
+    --secondary-foreground: 330 12% 94%;
+    --muted: 240 5% 18%;
+    --muted-foreground: 300 4% 72%;
+    --accent: 349 22% 24%;
+    --accent-foreground: 349 55% 82%;
+    --destructive: 0 62% 50%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 193 65% 29%;
-    --input: 193 65% 29%;
-    --ring: 188 34% 53%;
-
-    --gold: 188 34% 53%;            /* ds-400 */
-    --gold-light: 188 29% 59%;      /* ds-300 */
-    --gold-dark: 188 45% 92%;       /* ds-50 */
-    --cream: 192 64% 23%;           /* ds-800 */
-    --espresso: 186 36% 80%;        /* ds-100 */
-    --rose: 13 54% 63%;
-    --sage: 192 47% 45%;
-
-    --gradient-primary: linear-gradient(135deg, #5da4b0, #3d95a9);
-    --gradient-cream: linear-gradient(180deg, #15505f, #0c3540);
-    --gradient-hero: linear-gradient(135deg, #0c3540 0%, #15505f 50%, #1a6478 100%);
-
+    --border: 240 5% 24%;
+    --input: 240 5% 26%;
+    --ring: 191 38% 60%;
+    --gold: 191 38% 60%;
+    --gold-light: 191 38% 70%;
+    --gold-dark: 191 45% 80%;
+    --cream: 240 5% 14%;
+    --espresso: 330 12% 94%;
+    --rose: 349 55% 72%;
+    --sage: 191 38% 60%;
+    --gradient-primary: linear-gradient(135deg, #6fb3c2, #4f97a8);
+    --gradient-cream: linear-gradient(180deg, #232327, #18181b);
+    --gradient-hero: linear-gradient(180deg, #18181b 0%, #232327 100%);
     --shadow-soft:     0 4px 20px -4px hsl(0 0% 0% / 0.3);
     --shadow-card:     0 8px 30px -8px hsl(0 0% 0% / 0.4);
     --shadow-elevated: 0 20px 50px -15px hsl(0 0% 0% / 0.5);
-    --shadow-teal:     0 8px 30px -8px hsl(188 34% 53% / 0.2);
-
-    --sidebar-background: 192 64% 23%;
-    --sidebar-foreground: 186 36% 80%;
-    --sidebar-primary: 188 34% 53%;
-    --sidebar-primary-foreground: 193 68% 15%;
-    --sidebar-accent: 13 54% 63%;
-    --sidebar-accent-foreground: 0 0% 100%;
-    --sidebar-border: 193 65% 29%;
-    --sidebar-ring: 188 34% 53%;
+    --shadow-teal:     0 8px 30px -8px hsl(191 38% 60% / 0.2);
+    --sidebar-background: 240 5% 14%;
+    --sidebar-foreground: 330 12% 94%;
+    --sidebar-primary: 191 38% 60%;
+    --sidebar-primary-foreground: 240 6% 10%;
+    --sidebar-accent: 349 22% 24%;
+    --sidebar-accent-foreground: 349 55% 82%;
+    --sidebar-border: 240 5% 24%;
+    --sidebar-ring: 191 38% 60%;
   }
 }
 
@@ -209,6 +205,485 @@
 
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   Homepage "pixel" theme — white grid paper · bubblegum pink · pixel type.
+   Scoped to `.pixel`, which only the homepage (src/pages/Index.tsx) applies, so
+   every other page keeps the default theme.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.pixel {
+  /* raw palette */
+  --ink: 300 30% 18%;          /* #3a1f3d outlines + text */
+  --pink: 330 100% 65%;        /* #ff4fa3 */
+  --pink-deep: 330 75% 42%;    /* #bb1b6b — pink text on white */
+  --pink-soft: 330 100% 88%;   /* #ffc4e1 */
+  --pink-pale: 330 100% 96%;   /* #ffe6f2 */
+
+  /* shadcn tokens remapped so shared components (header, footer, cards) follow */
+  --background: 0 0% 100%;
+  --foreground: var(--ink);
+  --card: 0 0% 100%;
+  --card-foreground: var(--ink);
+  --popover: 0 0% 100%;
+  --popover-foreground: var(--ink);
+  --primary: var(--pink);
+  --primary-foreground: 0 0% 100%;
+  --secondary: var(--pink-pale);
+  --secondary-foreground: var(--ink);
+  --muted: var(--pink-pale);
+  --muted-foreground: 300 10% 40%;
+  --accent: var(--pink-soft);
+  --accent-foreground: var(--ink);
+  --border: 300 15% 86%;
+  --input: var(--ink);
+  --ring: var(--pink);
+  --radius: 0rem;
+
+  --gold: var(--pink-deep);
+  --gold-light: var(--pink-soft);
+  --gold-dark: var(--pink-deep);
+  --cream: var(--pink-pale);
+  --espresso: var(--ink);
+  --rose: var(--pink);
+  --sage: var(--pink-deep);
+
+  --gradient-primary: linear-gradient(90deg, hsl(var(--pink)), hsl(var(--pink-deep)));
+  --gradient-hero: #fff;
+
+  --shadow-soft: 2px 2px 0 0 hsl(var(--ink));
+  --shadow-card: 4px 4px 0 0 hsl(var(--pink-soft));
+  --shadow-elevated: 5px 5px 0 0 hsl(var(--ink));
+  --shadow-teal: 3px 3px 0 0 hsl(var(--ink));
+
+  background-color: #fff;
+  color: hsl(var(--foreground));
+}
+
+.pixel .font-display {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.font-pixel {
+  font-family: 'Pixelify Sans', ui-monospace, 'Courier New', monospace;
+  letter-spacing: 0;
+}
+.font-mono-px {
+  font-family: 'Space Mono', ui-monospace, 'Courier New', monospace;
+  letter-spacing: 0;
+}
+
+@layer components {
+  /* faint pixel grid paper */
+  .px-grid-bg {
+    background-color: #fff;
+    background-image:
+      linear-gradient(hsl(var(--ink) / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--ink) / 0.045) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .px-box {
+    border: 3px solid hsl(var(--ink));
+    background: #fff;
+    box-shadow: 5px 5px 0 0 hsl(var(--pink-soft));
+    transition: box-shadow 120ms ease, transform 120ms ease;
+  }
+  a.px-box:hover,
+  .px-box-hover:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 0 hsl(var(--pink));
+  }
+
+  .px-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 3px solid hsl(var(--ink));
+    background: hsl(var(--pink));
+    color: #fff;
+    font-family: 'Pixelify Sans', ui-monospace, monospace;
+    font-weight: 700;
+    box-shadow: 3px 3px 0 0 hsl(var(--ink));
+    transition: transform 100ms steps(2), box-shadow 100ms steps(2);
+  }
+  .px-btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 0 hsl(var(--ink)); }
+  .px-btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 0 hsl(var(--ink)); }
+
+  .px-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 2px solid hsl(var(--ink));
+    background: #fff;
+    color: hsl(var(--ink));
+    padding: 0.3rem 0.75rem;
+    font-family: 'Pixelify Sans', ui-monospace, monospace;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color 100ms ease, transform 100ms steps(2);
+  }
+  a.px-chip:hover,
+  button.px-chip:hover {
+    background: hsl(var(--pink-pale));
+    transform: translateY(-2px);
+  }
+
+  .px-label {
+    font-family: 'Space Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* gentle stepped bob, like a sprite animation */
+  .px-bob { animation: px-bob 1.6s steps(2) infinite; }
+}
+
+@keyframes px-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .px-bob { animation: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Homepage "case file" theme — light paper, ink, one hot pink, square corners.
+   Scoped to `.casefile`, applied only by src/pages/Index.tsx.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.casefile {
+  --cf-paper: #fbf8f9;
+  --cf-ink: #1b1418;
+  --cf-ink-soft: #5e5258;      /* 7:1 on paper */
+  --cf-pink: #d81b72;          /* fills; white text on it is 5.3:1 */
+  --cf-pink-text: #b5125d;     /* pink text on paper, 6.5:1 */
+  --cf-pink-tint: #ffe4ef;
+  --cf-line: #e6dde1;
+  --cf-line-strong: #b9aab1;
+
+  /* shadcn tokens so the shared header/footer/dropdowns follow */
+  --background: 340 27% 98%;
+  --foreground: 323 15% 9%;
+  --card: 0 0% 100%;
+  --card-foreground: 323 15% 9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 323 15% 9%;
+  --primary: 332 78% 48%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 337 100% 95%;
+  --secondary-foreground: 323 15% 9%;
+  --muted: 337 100% 95%;
+  --muted-foreground: 330 6% 35%;
+  --accent: 337 100% 95%;
+  --accent-foreground: 323 15% 9%;
+  --border: 334 15% 88%;
+  --input: 334 15% 88%;
+  --ring: 332 78% 48%;
+  --radius: 0rem;
+
+  /* legacy brand tokens the footer/cards still use */
+  --espresso: 323 15% 9%;
+  --gold: 332 78% 48%;
+  --gold-light: 333 100% 72%;
+  --gold-dark: 331 82% 39%;
+  --cream: 337 100% 95%;
+  --rose: 332 78% 48%;
+  --sage: 331 82% 39%;
+
+  background-color: var(--cf-paper);
+  color: var(--cf-ink);
+}
+
+.casefile .cf-display,
+.casefile footer .font-display {
+  font-family: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  font-variation-settings: "opsz" 96;
+}
+
+/* plain ink button, the only button style on the page */
+.casefile .cf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 2px solid var(--cf-ink);
+  background: var(--cf-ink);
+  color: #fff;
+  padding: 0.8rem 1.4rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.casefile .cf-btn:hover { background: var(--cf-pink); border-color: var(--cf-pink); }
+.casefile .cf-btn::after { content: "→"; }
+
+/* speech bubble tail */
+.casefile .cf-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 2.5rem;
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-right: 2px solid var(--cf-ink);
+  border-bottom: 2px solid var(--cf-ink);
+  transform: skewX(35deg) rotate(45deg) scale(0.75);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Homepage "pop detective" theme — pearly white, ink, bubblegum pink, puffy 3D type.
+   Scoped to `.detective`, applied only by src/pages/Index.tsx.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.detective {
+  --dt-bg: #fcf7f9;            /* blush white */
+  --dt-band: #f6edf0;          /* slightly deeper blush: full-width bands that pace the long page */
+  --dt-ink: #2a2a2d;
+  /* text, buttons and accents are black & white; the old "pink" tokens now
+     resolve to ink so every former pink word turns black */
+  --dt-pink: #2a2a2d;
+  --dt-pink-deep: #2a2a2d;
+  --dt-pink-soft: #efeff1;
+  /* pink survives only on the dupe tags over product photos */
+  /* teal: the action colour (buttons, active tabs) and the footer. Deeper than the logo teal
+     (#227d92) so white text reads well: buttons 6.1:1, footer 7.5:1 */
+  --dt-teal: #195c6c;        /* buttons: same deep teal as the footer, white text 7.5:1 */
+  --dt-teal-deep: #11434f;   /* hover */
+  --dt-teal-footer: #195c6c;
+  /* dusty rose: dupe/saving tags ONLY (never buttons). Muted to match the teal's character,
+     near-opposite hue, far from Nykaa's neon pink. */
+  --dt-dupe: #9d4b5a;        /* white text on it: 5.85:1 */
+  --dt-dupe-deep: #7a3442;   /* text on --dt-dupe-soft: 7.26:1 */
+  --dt-dupe-soft: #f6e6e9;
+  --dt-navy: #191c2e;
+
+  /* shadcn tokens come from the global :root theme */
+
+  background: var(--dt-bg);
+  color: var(--dt-ink);
+}
+
+.detective .dt-head,
+.detective footer .font-display {
+  font-family: 'Archivo', 'DM Sans', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 0.96;
+}
+
+/* serif display type for the label/method frame and "Start here" (from the founder's references) */
+.dt-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1;
+}
+
+/* ── Skinevora layout rhythm (site-wide) ─────────────────────────────────────
+   One spacing scale for every section on every page:
+     label → heading 8px · heading → intro 16px · intro → content 40px · section padding 80/96px
+   Serif = headings only; sans = everything you read or click (labels included). */
+.sv-section { padding-block: 5rem; }
+@media (min-width: 768px) { .sv-section { padding-block: 6rem; } }
+.dt-section-label {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  letter-spacing: 0.01em;
+  color: hsl(var(--muted-foreground));
+  margin: 0;
+}
+.sv-h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2.4rem, 4.6vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.dt-section-label + .sv-h2 { margin-top: 0.5rem; }
+.sv-intro {
+  margin-top: 1rem;
+  max-width: 28rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: hsl(var(--foreground) / 0.8);
+}
+.sv-content { margin-top: 2.5rem; }
+
+/* small spaced caps label followed by a hairline, e.g. "BEAUTY MYTHS ——" */
+.detective .dt-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: hsl(240 4% 17% / 0.75);
+}
+.detective .dt-eyebrow::after {
+  content: "";
+  flex: 1;
+  max-width: 14rem;
+  height: 1px;
+  background: hsl(240 4% 17% / 0.18);
+}
+
+.detective .dt-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: hsl(240 4% 17% / 0.75);
+}
+
+/* pills */
+.detective .dt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  border-radius: 999px;
+  padding: 0.5rem 0.6rem 0.5rem 1.15rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+.detective .dt-pill:hover { transform: translateY(-1px); }
+.detective .dt-pill-ink { background: var(--dt-ink); color: #fff; padding-right: 1.15rem; }
+.detective .dt-pill-pink { background: var(--dt-ink); color: #fff; }
+.detective .dt-pill-dot {
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 999px;
+  background: #fff;
+}
+
+/* the former "puffy" words: now sharp, flat, black editorial type */
+.detective .dt-puffy {
+  position: relative;
+  display: inline-block;
+  font-family: 'Archivo', 'DM Sans', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--dt-ink);
+}
+.detective .dt-puffy-dark { color: var(--dt-ink); }
+
+/* light rays behind the mascots */
+.detective .dt-sunburst::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, .9) 0deg 5deg, rgba(255, 255, 255, 0) 5deg 12deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 62%);
+  mask-image: radial-gradient(circle, #000 0%, transparent 62%);
+  pointer-events: none;
+}
+.detective .dt-sunburst > * { position: relative; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Homepage "minimal" theme — the live skinevora.com palette (Ocean Teal +
+   Terracotta), DM Sans only, flat white panels on a soft teal-grey page.
+   Scoped to `.minimal`, applied only by src/pages/Index.tsx.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.minimal {
+  --m-bg: #f6f8f8;
+  --m-ink: #181f1e;
+  --m-muted: #4f5d5c;          /* 6.9:1 on white */
+  --m-fade: #7a9a9f;           /* only for large fading text */
+  --m-teal: #227d92;
+  --m-teal-dark: #1a6478;
+  --m-deep: #0c3b47;
+  --m-teal-light: #e0f2f5;
+  --m-mist: #f1f9fa;
+  --m-terra: #d4836e;
+  --m-terra-dark: #8c4430;
+  --m-line: #e3e8e8;
+  --m-line-strong: #b7c4c4;
+
+  /* same tokens as the live site, so header/footer on this page match it */
+  --background: 180 5% 97%;
+  --foreground: 174 14% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 174 14% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 174 14% 11%;
+  --primary: 191 63% 35%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 188 45% 92%;
+  --secondary-foreground: 193 65% 29%;
+  --muted: 180 5% 93%;
+  --muted-foreground: 175 4% 43%;
+  --accent: 13 54% 63%;
+  --accent-foreground: 13 49% 37%;
+  --border: 180 5% 93%;
+  --input: 180 5% 93%;
+  --ring: 191 63% 35%;
+  --gold: 191 63% 35%;
+  --gold-light: 188 29% 59%;
+  --gold-dark: 193 65% 29%;
+  --cream: 187 43% 97%;
+  --espresso: 193 68% 15%;
+  --rose: 13 54% 63%;
+  --sage: 192 47% 45%;
+
+  background: var(--m-bg);
+  color: var(--m-ink);
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+.minimal h1, .minimal h2, .minimal h3 {
+  font-family: 'DM Sans', system-ui, sans-serif;
+}
+
+/* the dot that travels round every ring */
+@keyframes m-orbit { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .minimal .m-orbit-travel { animation: m-orbit 14s linear infinite; }
+}
+/* the myths → method reveal opens as a circle, echoing the rings */
+@keyframes m-reveal {
+  from { clip-path: circle(0% at 18% 78%); }
+  to   { clip-path: circle(150% at 18% 78%); }
+}
+@keyframes m-return {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .minimal .m-reveal { animation: m-reveal 650ms cubic-bezier(.22, 1, .36, 1) both; }
+  .minimal .m-return { animation: m-return 300ms ease-out both; }
+}
+
+/* "what the label says" ⇄ "what's really inside" swap */
+@keyframes dt-reveal {
+  from { clip-path: circle(0% at 14% 80%); }
+  to   { clip-path: circle(150% at 14% 80%); }
+}
+@keyframes dt-return {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .detective .dt-reveal { animation: dt-reveal 650ms cubic-bezier(.22, 1, .36, 1) both; }
+  .detective .dt-return { animation: dt-return 320ms ease-out both; }
+}
+
+/* ticker */
+@keyframes dt-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.detective .dt-marquee { animation: dt-marquee 40s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .detective .dt-marquee { animation: none; } }
+
+/* the receipt sits a little crooked, like it was tossed on the desk */
+.casefile .cf-receipt { transform: rotate(-2.5deg); }
+.casefile .cf-receipt:hover { transform: rotate(-1deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .casefile .cf-receipt { transition: transform 200ms ease; }
+}
+
 @layer base {
   button[class*="bg-primary"] {
     transition: transform 150ms ease, box-shadow 150ms ease;
@@ -217,3 +692,12 @@
     transform: scale(0.97);
   }
 }
+
+/* smooth in-page jumps (e.g. "See how we check a formula"), off for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* homepage search: hide the browser's own blue clear button (we draw our own) */
+.detective input.dt-search::-webkit-search-cancel-button,
+.detective input.dt-search::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }

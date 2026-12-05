@@ -1,7 +1,5 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Cookie } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { CONSENT_KEY as COOKIE_KEY } from "@/lib/consent";
 import { clearAttribution } from "@/lib/attribution";
 
@@ -34,39 +32,32 @@ const CookieBanner = () => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 24 }}
           transition={{ duration: 0.35, ease: "easeOut" }}
-          className="fixed bottom-4 left-4 right-4 z-50 mx-auto max-w-xl md:left-auto md:right-6 md:max-w-sm"
+          role="region"
+          aria-label="Cookie consent"
+          className="fixed inset-x-0 bottom-0 z-50 border-t border-[#2a2a2d]/15 bg-white/95 text-[#2a2a2d] backdrop-blur"
         >
-          <div className="rounded-2xl border border-border bg-card p-5 shadow-elevated">
-            <div className="flex items-start gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10">
-                <Cookie className="h-5 w-5 text-primary" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="font-semibold text-sm text-foreground">We use cookies</p>
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  We use cookies to improve your experience and analyse usage.{" "}
-                  <a href="/privacy" className="underline underline-offset-2 hover:text-primary transition-colors">
-                    Privacy Policy
-                  </a>
-                </p>
-              </div>
-            </div>
-            <div className="mt-4 flex gap-2">
-              <Button
-                size="sm"
-                className="flex-1 text-xs font-semibold"
-                onClick={accept}
-              >
-                Accept all
-              </Button>
-              <Button
-                size="sm"
-                variant="outline"
-                className="flex-1 text-xs"
+          <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between md:px-8">
+            <p className="text-sm leading-snug">
+              We use cookies to improve your experience and analyse usage.{" "}
+              <a href="/privacy" className="rounded-sm underline underline-offset-2 hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2a2a2d]">
+                Privacy Policy
+              </a>
+            </p>
+            <div className="flex shrink-0 gap-2">
+              <button
+                type="button"
                 onClick={decline}
+                className="h-9 flex-1 rounded-full border border-[#2a2a2d]/30 px-5 text-sm font-medium transition-colors hover:border-[#2a2a2d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2a2a2d] sm:flex-none"
               >
                 Decline
-              </Button>
+              </button>
+              <button
+                type="button"
+                onClick={accept}
+                className="h-9 flex-1 rounded-full bg-[#2a2a2d] px-5 text-sm font-semibold text-white transition-colors hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2a2a2d] sm:flex-none"
+              >
+                Accept all
+              </button>
             </div>
           </div>
         </motion.div>

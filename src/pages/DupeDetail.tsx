@@ -19,9 +19,9 @@ import SEO from "@/components/SEO";
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 const LABEL_STYLES: Record<string, string> = {
-  'exact-match': 'bg-primary text-white',
-  'close-dupe':  'bg-accent text-white',
-  'inspired-by': 'bg-secondary text-secondary-foreground',
+  'exact-match': 'bg-[var(--dt-dupe)] text-white',
+  'close-dupe':  'bg-[var(--dt-dupe-soft)] text-[var(--dt-dupe-deep)]',
+  'inspired-by': 'bg-[var(--dt-dupe-soft)] text-[var(--dt-dupe-deep)]',
 };
 const LABEL_TEXT: Record<string, string> = {
   'exact-match': 'Exact Match',
@@ -475,7 +475,7 @@ const DupeDetail = () => {
                   {dupe.category}
                 </span>
                 {dupe.dupeLabel && (
-                  <span className={cn("rounded-full px-3 py-1 text-xs font-semibold", LABEL_STYLES[dupe.dupeLabel] ?? 'bg-primary text-white')}>
+                  <span className={cn("rounded-full px-3 py-1 text-xs font-semibold", LABEL_STYLES[dupe.dupeLabel] ?? 'bg-[var(--dt-dupe)] text-white')}>
                     {LABEL_TEXT[dupe.dupeLabel] ?? dupe.dupeLabel}
                   </span>
                 )}
@@ -500,11 +500,11 @@ const DupeDetail = () => {
                   {dupe.totalVotes.toLocaleString()} votes
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <TrendingUp className="h-4 w-4 text-accent" />
+                  <TrendingUp className="h-4 w-4 text-[var(--dt-dupe)]" />
                   Save {dupe.savingsPercent}%
                 </span>
                 {dupe.priceRatio && (
-                  <span className="flex items-center gap-1.5 text-accent font-medium">
+                  <span className="flex items-center gap-1.5 text-[var(--dt-dupe)] font-medium">
                     <Zap className="h-4 w-4" />
                     {Number(dupe.priceRatio).toFixed(1)}× cheaper
                   </span>
@@ -574,11 +574,11 @@ const DupeDetail = () => {
               <div className="rounded-2xl border-2 border-primary/40 bg-card overflow-hidden relative flex flex-col">
                 <div className="absolute top-3 left-3 z-10 flex flex-col gap-1.5">
                   {dupe.dupeLabel && (
-                    <span className={cn("rounded-full px-2.5 py-1 text-xs font-semibold shadow-sm", LABEL_STYLES[dupe.dupeLabel] ?? 'bg-primary text-white')}>
+                    <span className={cn("rounded-full px-2.5 py-1 text-xs font-semibold shadow-sm", LABEL_STYLES[dupe.dupeLabel] ?? 'bg-[var(--dt-dupe)] text-white')}>
                       {LABEL_TEXT[dupe.dupeLabel] ?? dupe.dupeLabel}
                     </span>
                   )}
-                  <span className="rounded-full bg-accent px-2.5 py-1 text-xs font-medium text-white shadow-sm">
+                  <span className="rounded-full bg-[var(--dt-dupe-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--dt-dupe-deep)] shadow-sm">
                     Save {dupe.savingsPercent}%
                   </span>
                 </div>

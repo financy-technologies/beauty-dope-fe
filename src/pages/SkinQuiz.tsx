@@ -214,7 +214,7 @@ function SectionResult({
         <div className="flex items-center gap-3 mb-3">
           <span className="text-3xl">{st.emoji}</span>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+            <p className="text-xs font-semibold text-muted-foreground">
               {confidence === "clear" ? "Strong signal" : "Mixed signals"}
             </p>
             <h3 className={`font-display text-2xl font-bold ${st.accent}`}>
@@ -281,7 +281,7 @@ function FinalResult({
       {/* Result banner */}
       <div className={`rounded-3xl border ${skinType.border} bg-gradient-to-br ${skinType.color} p-8 text-center`}>
         <div className="text-5xl mb-4">{skinType.emoji}</div>
-        <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-1">
+        <p className="text-xs font-semibold text-muted-foreground mb-1">
           Your skin type
         </p>
         <h2 className={`font-display text-4xl font-bold mb-4 ${skinType.accent}`}>
@@ -494,16 +494,11 @@ const SkinQuiz = () => {
               transition={{ duration: 0.5 }}
               className="mx-auto max-w-3xl text-center"
             >
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/8 px-4 py-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-primary" />
-                <span className="text-xs font-semibold uppercase tracking-[0.15em] text-primary">
-                  Skin Type Quiz
-                </span>
-              </div>
+              <p className="dt-section-label mb-2">Skin Type Quiz</p>
               <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
                 Discover your
                 <br />
-                <span className="text-gradient-teal italic">skin type</span>
+                <span>skin type</span>
               </h1>
               <p className="mx-auto mt-5 max-w-xl text-base text-muted-foreground">
                 Answer {totalQ} quick questions across 3 sections to identify your skin type and get
@@ -520,7 +515,7 @@ const SkinQuiz = () => {
                           ? "bg-primary text-primary-foreground"
                           : i === currentSectionIdx
                           ? "bg-primary/15 text-primary border border-primary/30"
-                          : "bg-muted text-muted-foreground"
+                          : "bg-secondary text-muted-foreground"
                       }`}>
                         {i < currentSectionIdx ? <CheckCircle2 className="h-3 w-3" /> : i + 1} {s.title}
                       </div>
@@ -571,8 +566,8 @@ const SkinQuiz = () => {
                     transition={{ duration: 0.3 }}
                   >
                     {/* Section header */}
-                    <div className="mb-6 rounded-xl bg-secondary/50 px-4 py-3">
-                      <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-0.5">
+                    <div className="mb-6 rounded-xl bg-secondary px-4 py-3">
+                      <p className="text-xs font-semibold text-primary mb-0.5">
                         Section {currentSectionIdx + 1} of {SECTIONS.length} — {currentSection.title}
                       </p>
                       <p className="text-xs text-muted-foreground">{currentSection.subtitle}</p>

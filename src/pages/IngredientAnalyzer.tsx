@@ -118,12 +118,12 @@ function IngredientCard({ ingredient }: { ingredient: ParsedIngredient }) {
         </div>
         <div className="flex items-center gap-2 flex-shrink-0">
           {!info.fungalAcneSafe && (
-            <Badge variant="outline" className="text-[10px] border-orange-300 text-orange-600 bg-orange-50">
+            <Badge variant="outline" className="text-xs border-orange-300 text-orange-600 bg-orange-50">
               FA Risk
             </Badge>
           )}
           {info.comedogenic && (
-            <Badge variant="outline" className="text-[10px] border-red-300 text-red-600 bg-red-50">
+            <Badge variant="outline" className="text-xs border-red-300 text-red-600 bg-red-50">
               Comedogenic
             </Badge>
           )}
@@ -205,16 +205,11 @@ const IngredientAnalyzer = () => {
               transition={{ duration: 0.5 }}
               className="mx-auto max-w-3xl text-center"
             >
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/8 px-4 py-1.5">
-                <FlaskConical className="h-3.5 w-3.5 text-primary" />
-                <span className="text-xs font-semibold uppercase tracking-[0.15em] text-primary">
-                  Ingredient Analyzer
-                </span>
-              </div>
+              <p className="dt-section-label mb-2">Ingredient Analyzer</p>
               <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
                 Decode your skincare
                 <br />
-                <span className="text-gradient-teal italic">ingredient by ingredient</span>
+                <span>ingredient by ingredient</span>
               </h1>
               <p className="mx-auto mt-5 max-w-xl text-base text-muted-foreground">
                 Paste the ingredient list from any product label. We'll flag actives, allergens,
@@ -285,7 +280,7 @@ const IngredientAnalyzer = () => {
                       {[
                         { label: "Beneficial", value: goodCount, className: "bg-green-50 border-green-200 text-green-700" },
                         { label: "Use Caution", value: cautionCount, className: "bg-amber-50 border-amber-200 text-amber-700" },
-                        { label: "Unknown", value: unknownCount, className: "bg-secondary/50 border-border text-muted-foreground" },
+                        { label: "Unknown", value: unknownCount, className: "bg-secondary border-border text-muted-foreground" },
                         { label: "Fungal Acne Risk", value: fungalRisk, className: "bg-orange-50 border-orange-200 text-orange-700" },
                       ].map(({ label, value, className }) => (
                         <div key={label} className={`rounded-xl border px-4 py-3 text-center ${className}`}>

@@ -55,7 +55,7 @@ const Brands = () => {
       <main className="flex-1">
         <section className="bg-gradient-hero py-16 md:py-20">
           <div className="container px-4 md:px-6 text-center">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Browse</p>
+            <p className="dt-section-label mb-2">Browse</p>
             <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">Brands Directory</h1>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
               Explore brands across skincare and makeup, then jump directly into dupe results.

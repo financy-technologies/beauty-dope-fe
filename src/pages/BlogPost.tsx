@@ -160,7 +160,7 @@ const BlogPost = () => {
                 <Link
                   to={`/go/blog?utm_content=${encodeURIComponent(post.slug)}`}
                   rel="nofollow"
-                  className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+                  className="inline-flex items-center gap-2 rounded bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
                 >
                   Browse ingredient-matched dupes
                   <ChevronRight className="h-4 w-4" />

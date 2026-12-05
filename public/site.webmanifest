@@ -4,8 +4,8 @@
   "description": "Science-backed skincare dupe finder — find affordable alternatives to luxury beauty products.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f8f8",
-  "theme_color": "#227d92",
+  "background_color": "#f7f6f8",
+  "theme_color": "#5c2292",
   "orientation": "portrait-primary",
   "icons": [
     {

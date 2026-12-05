@@ -111,14 +111,14 @@ export function ProductPicks({
   return (
     <div className="my-6 grid gap-3 sm:grid-cols-2">
       {(value.products ?? []).map((product, i) => (
-        <div key={product._key ?? i} className="rounded-xl border border-accent/20 bg-accent/5 p-4">
+        <div key={product._key ?? i} className="rounded-xl border border-[var(--dt-dupe)]/20 bg-accent/5 p-4">
           <div className="flex items-start justify-between gap-2 mb-1.5">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-accent">{product.brand}</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--dt-dupe)]">{product.brand}</p>
               <h4 className="font-semibold text-foreground text-sm leading-snug">{product.name}</h4>
             </div>
             {product.price && (
-              <span className="shrink-0 rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-bold text-accent">
+              <span className="shrink-0 rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-bold text-[var(--dt-dupe)]">
                 {product.price}
               </span>
             )}

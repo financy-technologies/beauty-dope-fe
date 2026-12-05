@@ -1,18 +1,19 @@
 import { useEffect, useRef, useState, useCallback } from "react";
-import { Search, Sparkles, ShieldCheck, Zap, X, ArrowRight, TrendingUp, Layers, Package } from "lucide-react";
+import { Search, Zap, X, ArrowRight, TrendingUp, Layers, Package, FlaskConical, PiggyBank } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate, Link } from "react-router-dom";
 import { useSearchDupes } from "@/hooks/api/useSearch";
 import { useProductSearch, useTopBrands } from "@/hooks/api/useProductDetail";
 import type { DupeWithProducts } from "@/types/api";
+import { Ghost, Heart, Sparkle, Tree, Flag, Hill, Cloud, Bubble, PixelEdge } from "./PixelArt";
 
 // ─── Constants ─────────────────────────────────────────────────────────────────
-const TRUST_PILLS = [
-  { icon: ShieldCheck, label: "Ingredient-verified" },
-  { icon: Zap,         label: "2,500+ dupes" },
-  { icon: Sparkles,    label: "AI-matched" },
+// Feature cards on the pink band
+const FEATURES = [
+  { icon: Search,       title: "Find dupes",    text: "Search any luxury product and get its ingredient twin.", to: "/browse" },
+  { icon: FlaskConical, title: "Read formulas", text: "Paste an ingredient list and see what it really does.",  to: "/ingredient-analyzer" },
+  { icon: PiggyBank,    title: "Save more",     text: "Same actives, smaller price tag. Up to 80% less.",       to: "/browse?sort=trending" },
 ];
 
 const FALLBACK_BRANDS = ["Charlotte Tilbury", "Drunk Elephant", "La Mer", "Tom Ford", "Tatcha", "NARS"];
@@ -198,7 +199,7 @@ function SuggestionsDropdown({
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: -6, scale: 0.98 }}
       transition={{ duration: 0.15, ease: "easeOut" }}
-      className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 rounded-2xl border border-border bg-background shadow-elevated overflow-hidden"
+      className="absolute left-0 right-0 top-[calc(100%+10px)] z-50 rounded-none border-[3px] border-[hsl(var(--ink))] bg-card text-left text-foreground shadow-elevated overflow-hidden"
     >
       {/* ── Idle / short query: popular + categories ────────── */}
       {!isSearching && (
@@ -426,201 +427,196 @@ const Hero = () => {
     inputRef.current?.focus();
   };
 
+  const tabBtn = (active: boolean) =>
+    `flex items-center gap-1.5 border-2 px-3 py-1 font-pixel text-sm font-semibold transition-colors ${
+      active
+        ? "border-[hsl(var(--ink))] bg-[hsl(var(--ink))] text-white"
+        : "border-transparent text-[hsl(var(--ink))]/60 hover:text-[hsl(var(--ink))]"
+    }`;
+
   return (
-    <section className="relative bg-gradient-hero">
-      {/* Background decoration */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -right-40 -top-40 h-[600px] w-[600px] rounded-full bg-primary/5 blur-3xl animate-float" />
-        <div className="absolute -bottom-40 -left-40 h-[600px] w-[600px] rounded-full bg-accent/5 blur-3xl animate-float [animation-delay:2s]" />
-        <div className="absolute left-1/2 top-1/2 h-[400px] w-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-secondary/30 blur-3xl animate-float [animation-delay:4s]" />
-      </div>
+    <section className="relative flex flex-1 flex-col overflow-hidden">
+      {/* pixel clouds */}
+      <Cloud className="pointer-events-none absolute left-[4%] top-6 w-28 opacity-90 sm:w-36" />
+      <Cloud className="pointer-events-none absolute left-[16%] top-24 hidden w-20 sm:block" />
+      <Cloud className="pointer-events-none absolute right-[6%] top-10 w-24 sm:w-32" />
 
-      <div className="container relative px-4 pt-8 pb-24 md:px-6">
-        <div className="mx-auto max-w-4xl text-center">
+      <div className="container relative flex-1 px-4 pt-8 text-center md:px-6 md:pt-6">
+        <motion.h1
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: "easeOut" }}
+          className="font-pixel text-5xl font-bold leading-[0.95] text-[hsl(var(--ink))] sm:text-6xl"
+        >
+          Small prices.
+          <br />
+          Big glow.
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.2 }}
+          className="mx-auto mt-3 max-w-md font-mono-px text-xs leading-relaxed text-[hsl(var(--ink))]/70 sm:text-sm"
+        >
+          Dupey is your beauty-dupe buddy. Name any luxury product and get its ingredient twin — for way less.
+        </motion.p>
 
-          {/* Eyebrow */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/8 px-4 py-1.5"
-          >
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
-            <span className="text-xs font-semibold uppercase tracking-[0.15em] text-primary">
-              Science-backed beauty dupes
-            </span>
-          </motion.div>
+        {/* ── Pixel scene ───────────────────────────────────── */}
+        <div className="relative mx-auto mt-2 h-[180px] max-w-5xl sm:h-[200px]" aria-hidden="true">
+          {/* ground line */}
+          <div className="absolute inset-x-0 bottom-3 h-[6px] bg-[hsl(var(--pink-soft))]" />
+          <div className="absolute inset-x-[10%] bottom-0 h-[6px] bg-[hsl(var(--pink-pale))]" />
 
-          {/* Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="font-display text-5xl font-semibold leading-[1.08] tracking-tight text-foreground sm:text-6xl md:text-7xl lg:text-8xl"
-          >
-            Luxury Look.
-            <br />
-            <span className="text-gradient-teal italic">Half the Price.</span>
-          </motion.h1>
+          {/* left grove */}
+          <Tree className="absolute bottom-3 left-[2%] w-16 sm:w-24" />
+          <Tree className="absolute bottom-3 left-[11%] w-12 sm:w-[4.5rem]" />
+          <Tree className="absolute bottom-3 left-[18%] hidden w-9 sm:block" />
+          <Sparkle className="absolute left-[24%] top-6 w-4 sm:w-5" />
+          <Heart className="absolute left-[30%] top-0 w-5 sm:w-6" />
 
-          {/* Sub-headline */}
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mx-auto mt-6 max-w-2xl text-base text-muted-foreground md:text-lg"
-          >
-            Skinevora matches luxury skincare &amp; makeup products with affordable dupes
-            using ingredient science — not guesswork.
-          </motion.p>
+          {/* right hill with flag */}
+          <Hill className="absolute bottom-3 right-0 w-48 sm:w-72" />
+          <Tree className="absolute bottom-[1.6rem] right-[3%] w-12 sm:bottom-9 sm:w-20" />
+          <Tree className="absolute bottom-3 right-[22%] hidden w-10 sm:block" />
+          <Flag className="absolute bottom-[3.4rem] right-[13%] w-6 sm:bottom-[5.2rem] sm:w-8" />
+          <Sparkle className="absolute right-[28%] top-2 w-5 sm:w-6" color="#ffc4e1" />
+          <Sparkle className="absolute right-[38%] top-14 hidden w-3 sm:block" />
 
-          {/* ── Search box + dropdown ─────────────────────────── */}
-          <motion.div
-            initial={{ opacity: 0, y: 16, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mx-auto mt-10 max-w-2xl"
-          >
-            {/* Mode toggle */}
-            <div className="mb-3 inline-flex items-center rounded-full border border-border bg-background/80 p-1 shadow-soft backdrop-blur-sm">
-              <button
-                type="button"
-                onClick={() => { setSearchMode("dupes"); inputRef.current?.focus(); }}
-                className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold transition-all ${
-                  searchMode === "dupes"
-                    ? "bg-primary text-primary-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <Zap className="h-3.5 w-3.5" />
-                Find Dupes
-              </button>
-              <button
-                type="button"
-                onClick={() => { setSearchMode("products"); inputRef.current?.focus(); }}
-                className={`flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold transition-all ${
-                  searchMode === "products"
-                    ? "bg-primary text-primary-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <Package className="h-3.5 w-3.5" />
-                Browse Products
-              </button>
-            </div>
-
-            {/* Input row */}
-            <div className="flex flex-col gap-3 sm:flex-row">
-              {/* Input + dropdown wrapper */}
-              <div ref={containerRef} className="relative flex-1">
-                {/* Search icon */}
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground z-10" />
-
-                <Input
-                  ref={inputRef}
-                  type="text"
-                  placeholder={searchMode === "dupes" ? "Search a luxury product to find its dupe…" : "Search a product or brand, e.g. La Mer…"}
-                  value={searchQuery}
-                  onChange={(e) => handleChange(e.target.value)}
-                  onFocus={() => setIsOpen(true)}
-                  onKeyDown={handleKeyDown}
-                  autoComplete="off"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  className="h-14 rounded-xl border-border/60 bg-background/85 pl-12 pr-10 text-base shadow-card backdrop-blur-sm focus-visible:ring-primary"
-                />
-
-                {/* Clear button */}
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={handleClear}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full p-0.5 text-muted-foreground hover:text-foreground transition-colors z-10"
-                    aria-label="Clear"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                )}
-
-                {/* Dropdown */}
-                <AnimatePresence>
-                  {isOpen && (
-                    <SuggestionsDropdown
-                      query={searchQuery}
-                      dupeResults={dupeResults}
-                      productResults={productResults as any}
-                      isLoading={isLoading}
-                      focusedIndex={focusedIndex}
-                      searchMode={searchMode}
-                      popularBrands={popularBrands}
-                      onSelectDupe={handleSelectDupe}
-                      onSelectProduct={handleSelectProduct}
-                      onBrandClick={handleBrandClick}
-                    />
-                  )}
-                </AnimatePresence>
+          {/* Dupey + bubble */}
+          <div className="absolute bottom-5 left-1/2 -translate-x-1/2">
+            <motion.div
+              initial={{ y: 30, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ type: "spring", stiffness: 160, damping: 12, delay: 0.3 }}
+            >
+              <div className="px-bob">
+                <Ghost className="w-28 drop-shadow-[4px_4px_0_hsl(var(--pink-soft))] sm:w-36" />
               </div>
+            </motion.div>
+            <motion.div
+              initial={{ scale: 0 }}
+              animate={{ scale: 1 }}
+              transition={{ type: "spring", stiffness: 300, damping: 14, delay: 0.8 }}
+              className="absolute -right-14 -top-6 origin-bottom-left sm:-right-16"
+            >
+              <Bubble className="w-11 sm:w-14" />
+            </motion.div>
+            {/* surprise lines */}
+            <span className="absolute -left-5 top-3 block h-1 w-3 rotate-[-30deg] bg-[hsl(var(--pink))]" />
+            <span className="absolute -left-6 top-8 block h-1 w-3 bg-[hsl(var(--pink))]" />
+          </div>
+        </div>
 
-              {/* Submit button */}
-              <Button
-                type="button"
-                size="lg"
-                onClick={handleSubmit}
-                className="h-14 rounded-xl px-8 font-semibold shadow-gold tracking-wide gap-2"
-              >
-                {searchMode === "dupes" ? "Find Dupes" : "Browse Products"}
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </div>
-          </motion.div>
+        {/* ── Ask Dupey (search) ────────────────────────────── */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="relative z-20 mx-auto mt-3 max-w-xl text-left"
+        >
+          <div className="mb-2 flex justify-center gap-1">
+            <button type="button" onClick={() => { setSearchMode("dupes"); inputRef.current?.focus(); }} className={tabBtn(searchMode === "dupes")}>
+              <Zap className="h-3.5 w-3.5" /> Find dupes
+            </button>
+            <button type="button" onClick={() => { setSearchMode("products"); inputRef.current?.focus(); }} className={tabBtn(searchMode === "products")}>
+              <Package className="h-3.5 w-3.5" /> Browse products
+            </button>
+          </div>
 
-          {/* Trust pills */}
-          <motion.div
-            initial="hidden"
-            animate="visible"
-            variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.08, delayChildren: 0.45 } } }}
-            className="mt-6 flex flex-wrap items-center justify-center gap-3"
-          >
-            {TRUST_PILLS.map(({ icon: Icon, label }) => (
-              <motion.span
-                key={label}
-                variants={{ hidden: { opacity: 0, scale: 0.8 }, visible: { opacity: 1, scale: 1 } }}
-                transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                className="inline-flex items-center gap-1.5 rounded-full bg-background/70 px-3 py-1.5 text-xs font-medium text-foreground shadow-soft backdrop-blur-sm"
-              >
-                <Icon className="h-3.5 w-3.5 text-primary" />
-                {label}
-              </motion.span>
-            ))}
-          </motion.div>
-
-          {/* Popular searches */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.55 }}
-            className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2"
-          >
-            <span className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
-              Popular
-            </span>
-            {popularBrands.map((brand) => (
+          <div ref={containerRef} className="relative">
+            <div className="flex items-center border-[3px] border-[hsl(var(--pink))] bg-white p-1.5 shadow-[4px_4px_0_0_hsl(var(--pink-soft))]">
+              <Sparkle className="ml-2 w-4 shrink-0" />
+              <Input
+                ref={inputRef}
+                type="text"
+                placeholder={searchMode === "dupes" ? "Ask Dupey for any product's dupe…" : "Ask Dupey for a product or brand…"}
+                value={searchQuery}
+                onChange={(e) => handleChange(e.target.value)}
+                onFocus={() => setIsOpen(true)}
+                onKeyDown={handleKeyDown}
+                autoComplete="off"
+                autoCorrect="off"
+                spellCheck={false}
+                aria-label="Search products"
+                className="h-11 flex-1 rounded-none border-0 bg-transparent px-3 font-mono-px text-sm shadow-none focus-visible:ring-0 focus-visible:ring-offset-0"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={handleClear}
+                  className="mr-1 p-1 text-[hsl(var(--ink))]/50 hover:text-[hsl(var(--ink))]"
+                  aria-label="Clear"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              )}
               <button
-                key={brand}
                 type="button"
-                onClick={() => handleBrandClick(brand)}
-                className="text-sm text-foreground/70 underline underline-offset-4 decoration-primary/30 transition-colors hover:text-primary hover:decoration-primary"
+                onClick={handleSubmit}
+                className="grid h-11 w-12 shrink-0 place-items-center bg-[hsl(var(--pink))] text-white transition-colors hover:bg-[hsl(var(--pink-deep))]"
+                aria-label={searchMode === "dupes" ? "Find dupes" : "Browse products"}
               >
+                <ArrowRight className="h-5 w-5" />
+              </button>
+            </div>
+            <AnimatePresence>
+              {isOpen && (
+                <SuggestionsDropdown
+                  query={searchQuery}
+                  dupeResults={dupeResults}
+                  productResults={productResults as any}
+                  isLoading={isLoading}
+                  focusedIndex={focusedIndex}
+                  searchMode={searchMode}
+                  popularBrands={popularBrands}
+                  onSelectDupe={handleSelectDupe}
+                  onSelectProduct={handleSelectProduct}
+                  onBrandClick={handleBrandClick}
+                />
+              )}
+            </AnimatePresence>
+          </div>
+
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
+            <span className="px-label mr-1 text-[hsl(var(--ink))]/50">try</span>
+            {popularBrands.slice(0, 5).map((brand) => (
+              <button key={brand} type="button" onClick={() => handleBrandClick(brand)} className="px-chip px-2 py-0.5 text-xs">
                 {brand}
               </button>
             ))}
-          </motion.div>
-
-        </div>
+          </div>
+        </motion.div>
       </div>
 
-      {/* Bottom fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-background/30 to-transparent" />
+      {/* ── Pink band with feature cards ────────────────────── */}
+      <div className="relative mt-6">
+        <PixelEdge className="block h-4 w-full sm:h-5" />
+        <div className="bg-[hsl(var(--pink))] pb-[4.5rem] pt-3">
+          {/* scattered pixel dots */}
+          <span className="absolute left-[4%] top-12 h-2 w-2 bg-white/70" />
+          <span className="absolute left-[8%] top-24 h-1.5 w-1.5 bg-white/50" />
+          <span className="absolute right-[5%] top-16 h-2 w-2 bg-white/70" />
+          <div className="container px-4 md:px-6">
+            <p className="px-label text-center text-white">built for real skin</p>
+            <div className="mx-auto mt-4 grid max-w-5xl gap-4 sm:grid-cols-3">
+              {FEATURES.map(({ icon: Icon, title, text, to }) => (
+                <Link key={title} to={to} className="px-box group flex gap-3 p-4 text-left">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center border-2 border-[hsl(var(--ink))] bg-[hsl(var(--pink-pale))]">
+                    <Icon className="h-5 w-5 text-[hsl(var(--ink))]" />
+                  </span>
+                  <span>
+                    <span className="block font-pixel text-lg font-bold leading-tight">{title}</span>
+                    <span className="mt-0.5 block font-mono-px text-[11px] leading-snug text-[hsl(var(--ink))]/70">{text}</span>
+                    <span className="mt-1.5 inline-flex items-center gap-1 font-mono-px text-[11px] font-bold text-[hsl(var(--pink-deep))] group-hover:underline">
+                      Learn more <ArrowRight className="h-3 w-3" />
+                    </span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 };

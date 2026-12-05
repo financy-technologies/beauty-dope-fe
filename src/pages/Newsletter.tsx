@@ -31,10 +31,8 @@ const Newsletter = () => {
           <div className="container px-4 md:px-6">
             <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-10 md:grid-cols-2">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
-                  <Mail className="h-3.5 w-3.5" /> Weekly newsletter
-                </span>
-                <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-5xl">
+                <p className="dt-section-label">Weekly newsletter</p>
+                <h1 className="mt-2 font-display text-4xl font-semibold tracking-tight md:text-5xl">
                   {enabled && data.title ? data.title : "The Skinevora newsletter"}
                 </h1>
                 <p className="mt-4 text-muted-foreground">

@@ -156,7 +156,7 @@ const Header = () => {
         <div className="container flex h-16 items-center justify-between px-4 md:px-6">
           {/* Logo */}
           <Link to="/" className="flex items-center">
-            <img src="/skinevora_final.png" alt="Skinevora logo" className="h-14 w-auto object-contain" />
+            <img src="/skinevora_final.png" alt="Skinevora" width={128} height={56} className="h-14 w-auto object-contain" />
           </Link>
 
           {/* Desktop Navigation */}
@@ -231,8 +231,8 @@ const Header = () => {
             </Button>
 
             <Button variant="ghost" size="icon" className="hidden md:flex" asChild>
-              <Link to="/favorites">
-                <Heart className="h-5 w-5" />
+              <Link to="/favorites" aria-label="Saved products">
+                <Heart aria-hidden="true" className="h-5 w-5" />
               </Link>
             </Button>
 
@@ -240,7 +240,7 @@ const Header = () => {
             {user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon" className="hidden md:flex">
+                  <Button variant="ghost" size="icon" className="hidden md:flex" aria-label="Your account">
                     <Avatar className="h-8 w-8">
                       <AvatarFallback>
                         {user.email?.charAt(0).toUpperCase() || "U"}
@@ -280,8 +280,8 @@ const Header = () => {
               </DropdownMenu>
             ) : (
               <Button variant="ghost" size="icon" className="hidden md:flex" asChild>
-                <Link to="/login">
-                  <User className="h-5 w-5" />
+                <Link to="/login" aria-label="Sign in">
+                  <User aria-hidden="true" className="h-5 w-5" />
                 </Link>
               </Button>
             )}
@@ -292,6 +292,8 @@ const Header = () => {
               size="icon"
               className="md:hidden"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMenuOpen}
             >
               {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>

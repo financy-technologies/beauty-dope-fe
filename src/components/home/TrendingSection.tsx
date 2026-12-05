@@ -96,7 +96,7 @@ const TrendingSection = () => {
                         </div>
                       </div>
                       <div className="shrink-0 text-right">
-                        <p className="text-sm font-bold text-accent">Save {item.savings}</p>
+                        <p className="text-sm font-bold text-[var(--dt-dupe)]">Save {item.savings}</p>
                       </div>
                     </Link>
                   </motion.div>
@@ -133,7 +133,7 @@ const TrendingSection = () => {
                 <motion.div whileHover={{ scale: 1.03, y: -2 }} whileTap={{ scale: 0.97 }} className="inline-block">
                   <Link
                     to="/signup"
-                    className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                    className="inline-flex items-center gap-2 rounded bg-primary px-6 py-3 font-medium text-primary-foreground transition-colors hover:bg-primary/90"
                   >
                     Get Started Free
                     <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

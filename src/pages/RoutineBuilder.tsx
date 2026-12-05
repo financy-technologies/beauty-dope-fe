@@ -146,7 +146,7 @@ const STEP_COLORS: Record<string, string> = {
   Treatment:   "bg-purple-50 border-purple-200 text-purple-700",
   "Facial Oil":"bg-green-50  border-green-200  text-green-700",
   Mask:        "bg-pink-50   border-pink-200   text-pink-700",
-  Other:       "bg-muted     border-border     text-foreground",
+  Other:       "bg-secondary     border-border     text-foreground",
 };
 
 // ─── Storage helpers ──────────────────────────────────────────────────────────
@@ -217,7 +217,7 @@ function SlotCard({
     >
       <div className="flex items-start gap-3 p-3">
         {/* Step number */}
-        <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-muted text-xs font-bold text-muted-foreground">
+        <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-muted-foreground">
           {index + 1}
         </div>
 
@@ -228,7 +228,7 @@ function SlotCard({
               {stepMeta?.emoji} {slot.step}
             </span>
             {(slot as ExtendedSlot).price != null && (
-              <span className="text-[10px] font-semibold text-muted-foreground">
+              <span className="text-xs font-semibold text-muted-foreground">
                 ₹{Number((slot as ExtendedSlot).price).toLocaleString("en-IN")}
               </span>
             )}
@@ -243,7 +243,7 @@ function SlotCard({
           <button
             type="button"
             onClick={() => setShowDupes((v) => !v)}
-            className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline underline-offset-2"
+            className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline underline-offset-2"
           >
             <TrendingDown className="h-3 w-3" />
             {showDupes ? "Hide alternatives" : "Find cheaper alternative"}
@@ -283,11 +283,11 @@ function SlotCard({
               {topDupes.map((d) => (
                 <div
                   key={d.id}
-                  className="flex items-center gap-2 rounded-lg bg-muted/40 px-2.5 py-2"
+                  className="flex items-center gap-2 rounded-lg bg-secondary px-2.5 py-2"
                 >
                   <div className="flex-1 min-w-0">
                     <p className="text-xs font-semibold text-foreground truncate">{d.dupeProduct.name}</p>
-                    <p className="text-[10px] text-muted-foreground">
+                    <p className="text-xs text-muted-foreground">
                       {d.dupeProduct.brand} · ₹{Number(d.dupeProduct.price).toLocaleString("en-IN")}
                       {d.savingsPercent > 0 && (
                         <span className="ml-1 text-emerald-600 font-semibold">
@@ -299,7 +299,7 @@ function SlotCard({
                   <button
                     type="button"
                     onClick={() => onSwap(d.dupeProduct)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-primary/20 bg-primary/5 px-2 py-1 text-[10px] font-semibold text-primary hover:bg-primary/10 transition-colors"
+                    className="inline-flex items-center gap-1 rounded-lg border border-primary/20 bg-primary/5 px-2 py-1 text-xs font-semibold text-primary hover:bg-primary/10 transition-colors"
                   >
                     <ArrowRightLeft className="h-2.5 w-2.5" />
                     Swap
@@ -443,7 +443,7 @@ function ProductSearchDropdown({
                     type="button"
                     onMouseDown={(e) => e.preventDefault()}
                     onClick={() => handleSelect(p)}
-                    className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-secondary/50 transition-colors"
+                    className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-secondary transition-colors"
                   >
                     <div className="h-9 w-9 flex-shrink-0 rounded-lg bg-primary/10 flex items-center justify-center">
                       <span className="text-sm font-bold text-primary">
@@ -457,7 +457,7 @@ function ProductSearchDropdown({
                       </p>
                     </div>
                     {p.category && (
-                      <span className="text-[10px] rounded-full border border-border px-2 py-0.5 text-muted-foreground flex-shrink-0 capitalize">
+                      <span className="text-xs rounded-full border border-border px-2 py-0.5 text-muted-foreground flex-shrink-0 capitalize">
                         {p.category}
                       </span>
                     )}
@@ -682,16 +682,11 @@ const RoutineBuilder = () => {
               transition={{ duration: 0.5 }}
               className="mx-auto max-w-3xl text-center"
             >
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/8 px-4 py-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-primary" />
-                <span className="text-xs font-semibold uppercase tracking-[0.15em] text-primary">
-                  Routine Builder
-                </span>
-              </div>
+              <p className="dt-section-label mb-2">Routine Builder</p>
               <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
                 Build your
                 <br />
-                <span className="text-gradient-teal italic">AM/PM routine</span>
+                <span>AM/PM routine</span>
               </h1>
               <p className="mx-auto mt-5 max-w-xl text-base text-muted-foreground">
                 Add products step-by-step. Your routine saves automatically
@@ -727,7 +722,7 @@ const RoutineBuilder = () => {
               <div>
                 <div className="sticky top-20 rounded-2xl border border-border bg-card shadow-soft overflow-hidden">
                   {/* Card header */}
-                  <div className="bg-secondary/30 px-5 py-4 border-b border-border">
+                  <div className="bg-secondary px-5 py-4 border-b border-border">
                     <h2 className="font-display text-xl font-semibold text-foreground">Add a Step</h2>
                     <p className="text-xs text-muted-foreground mt-0.5">Search a product and assign it to a step.</p>
                   </div>
@@ -736,7 +731,7 @@ const RoutineBuilder = () => {
 
                     {/* When */}
                     <div>
-                      <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                      <label className="mb-2 block text-xs font-semibold text-muted-foreground">
                         When
                       </label>
                       <div className="grid grid-cols-2 gap-2">
@@ -746,7 +741,7 @@ const RoutineBuilder = () => {
                           className={`flex items-center justify-center gap-2 rounded-xl border py-2.5 text-sm font-semibold transition-all ${
                             period === "morning"
                               ? "border-amber-300 bg-amber-50 text-amber-700"
-                              : "border-border bg-background text-muted-foreground hover:bg-secondary/40"
+                              : "border-border bg-background text-muted-foreground hover:bg-secondary"
                           }`}
                         >
                           <Sun className="h-4 w-4" />
@@ -758,7 +753,7 @@ const RoutineBuilder = () => {
                           className={`flex items-center justify-center gap-2 rounded-xl border py-2.5 text-sm font-semibold transition-all ${
                             period === "night"
                               ? "border-indigo-300 bg-indigo-50 text-indigo-700"
-                              : "border-border bg-background text-muted-foreground hover:bg-secondary/40"
+                              : "border-border bg-background text-muted-foreground hover:bg-secondary"
                           }`}
                         >
                           <Moon className="h-4 w-4" />
@@ -769,7 +764,7 @@ const RoutineBuilder = () => {
 
                     {/* Step type */}
                     <div>
-                      <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                      <label className="mb-2 block text-xs font-semibold text-muted-foreground">
                         Step type
                       </label>
                       <div className="relative">
@@ -790,7 +785,7 @@ const RoutineBuilder = () => {
 
                     {/* Product search */}
                     <div>
-                      <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                      <label className="mb-2 block text-xs font-semibold text-muted-foreground">
                         Find product
                       </label>
                       <ProductSearchDropdown
@@ -800,7 +795,7 @@ const RoutineBuilder = () => {
 
                     {/* Note */}
                     <div>
-                      <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                      <label className="mb-2 block text-xs font-semibold text-muted-foreground">
                         Note <span className="normal-case font-normal text-muted-foreground/60">(optional)</span>
                       </label>
                       <Input
@@ -875,12 +870,12 @@ const RoutineBuilder = () => {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <Calendar className="h-4 w-4 text-primary" />
-                      <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Daily Log</span>
+                      <span className="text-xs font-semibold text-muted-foreground">Daily Log</span>
                     </div>
                     {streak > 0 && (
                       <div className="flex items-center gap-1 rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5">
                         <Flame className="h-3 w-3 text-amber-500" />
-                        <span className="text-[10px] font-bold text-amber-700">{streak} day streak</span>
+                        <span className="text-xs font-bold text-amber-700">{streak} day streak</span>
                       </div>
                     )}
                   </div>
@@ -893,7 +888,7 @@ const RoutineBuilder = () => {
                       className={`flex items-center justify-center gap-1.5 rounded-lg border py-2 text-xs font-semibold transition-all ${
                         todayLog?.morning
                           ? "border-amber-300 bg-amber-50 text-amber-700"
-                          : "border-border bg-background text-muted-foreground hover:bg-secondary/40"
+                          : "border-border bg-background text-muted-foreground hover:bg-secondary"
                       }`}
                     >
                       <Sun className="h-3.5 w-3.5" />
@@ -905,7 +900,7 @@ const RoutineBuilder = () => {
                       className={`flex items-center justify-center gap-1.5 rounded-lg border py-2 text-xs font-semibold transition-all ${
                         todayLog?.night
                           ? "border-indigo-300 bg-indigo-50 text-indigo-700"
-                          : "border-border bg-background text-muted-foreground hover:bg-secondary/40"
+                          : "border-border bg-background text-muted-foreground hover:bg-secondary"
                       }`}
                     >
                       <Moon className="h-3.5 w-3.5" />
@@ -915,7 +910,7 @@ const RoutineBuilder = () => {
 
                   {/* 30-day calendar grid */}
                   <div>
-                    <p className="text-[10px] text-muted-foreground mb-1.5">Last 30 days</p>
+                    <p className="text-xs text-muted-foreground mb-1.5">Last 30 days</p>
                     <div className="grid grid-cols-7 gap-1">
                       {last30.map((d) => {
                         const done = completedDates.has(d);
@@ -929,7 +924,7 @@ const RoutineBuilder = () => {
                                 ? "bg-emerald-400 text-white"
                                 : isToday
                                   ? "border border-primary/40 bg-primary/5 text-primary"
-                                  : "bg-muted/50 text-muted-foreground/40"
+                                  : "bg-secondary text-muted-foreground/40"
                             }`}
                           >
                             {new Date(d).getDate()}
@@ -941,7 +936,7 @@ const RoutineBuilder = () => {
                 </div>
 
                 {/* AM / PM tabs */}
-                <div className="flex gap-1 rounded-xl border border-border bg-muted/40 p-1">
+                <div className="flex gap-1 rounded-xl border border-border bg-secondary p-1">
                   {(["morning", "night"] as const).map((tab) => (
                     <button
                       key={tab}
@@ -959,7 +954,7 @@ const RoutineBuilder = () => {
                       }
                       {tab.charAt(0).toUpperCase() + tab.slice(1)}
                       <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
-                        activeTab === tab ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"
+                        activeTab === tab ? "bg-primary/10 text-primary" : "bg-secondary text-muted-foreground"
                       }`}>
                         {routine[tab].length}
                       </span>
@@ -998,8 +993,8 @@ const RoutineBuilder = () => {
 
                 {/* Step legend */}
                 {totalSteps > 0 && (
-                  <div className="rounded-xl border border-border bg-muted/30 p-4">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-2.5">
+                  <div className="rounded-xl border border-border bg-secondary p-4">
+                    <p className="text-xs font-semibold text-muted-foreground mb-2.5">
                       Routine tip
                     </p>
                     <p className="text-xs text-muted-foreground leading-relaxed">
@@ -1012,7 +1007,7 @@ const RoutineBuilder = () => {
                 <div className="rounded-xl border border-border bg-card p-4 space-y-3">
                   <div className="flex items-center gap-2">
                     <Bell className="h-4 w-4 text-primary" />
-                    <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Reminders</span>
+                    <span className="text-xs font-semibold text-muted-foreground">Reminders</span>
                   </div>
                   <div className="space-y-2">
                     {/* AM reminder */}
@@ -1020,17 +1015,17 @@ const RoutineBuilder = () => {
                       <div className="flex items-center gap-2">
                         <Sun className="h-3.5 w-3.5 text-amber-500" />
                         <span className="text-xs font-semibold text-foreground">Morning</span>
-                        <span className="text-[10px] text-muted-foreground">{reminders.amTime.replace(":", ":")} AM</span>
+                        <span className="text-xs text-muted-foreground">{reminders.amTime.replace(":", ":")} AM</span>
                       </div>
                       <button
                         type="button"
                         onClick={() => toggleReminder("am")}
                         className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
-                          reminders.amEnabled ? "bg-primary" : "bg-muted"
+                          reminders.amEnabled ? "bg-primary" : "bg-secondary"
                         }`}
                       >
                         <span
-                          className={`inline-block h-3.5 w-3.5 rounded-full bg-white shadow-sm transition-transform ${
+                          className={`inline-block h-3.5 w-3.5 rounded-full bg-card shadow-sm transition-transform ${
                             reminders.amEnabled ? "translate-x-[18px]" : "translate-x-[3px]"
                           }`}
                         />
@@ -1041,17 +1036,17 @@ const RoutineBuilder = () => {
                       <div className="flex items-center gap-2">
                         <Moon className="h-3.5 w-3.5 text-indigo-500" />
                         <span className="text-xs font-semibold text-foreground">Night</span>
-                        <span className="text-[10px] text-muted-foreground">{reminders.pmTime.replace(":", ":")} PM</span>
+                        <span className="text-xs text-muted-foreground">{reminders.pmTime.replace(":", ":")} PM</span>
                       </div>
                       <button
                         type="button"
                         onClick={() => toggleReminder("pm")}
                         className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
-                          reminders.pmEnabled ? "bg-primary" : "bg-muted"
+                          reminders.pmEnabled ? "bg-primary" : "bg-secondary"
                         }`}
                       >
                         <span
-                          className={`inline-block h-3.5 w-3.5 rounded-full bg-white shadow-sm transition-transform ${
+                          className={`inline-block h-3.5 w-3.5 rounded-full bg-card shadow-sm transition-transform ${
                             reminders.pmEnabled ? "translate-x-[18px]" : "translate-x-[3px]"
                           }`}
                         />
@@ -1059,7 +1054,7 @@ const RoutineBuilder = () => {
                     </div>
                   </div>
                   {(reminders.amEnabled || reminders.pmEnabled) && (
-                    <p className="text-[10px] text-muted-foreground">
+                    <p className="text-xs text-muted-foreground">
                       Keep this tab open to receive notifications.
                     </p>
                   )}

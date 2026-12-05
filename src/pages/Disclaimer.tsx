@@ -14,7 +14,7 @@ const Disclaimer = () => (
       <section className="bg-gradient-hero py-16 md:py-20">
         <div className="container px-4 md:px-6">
           <div className="mx-auto max-w-3xl">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Legal</p>
+            <p className="dt-section-label mb-2">Legal</p>
             <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">Disclaimer</h1>
             <p className="mt-4 text-muted-foreground">Last updated: March 2026</p>
           </div>

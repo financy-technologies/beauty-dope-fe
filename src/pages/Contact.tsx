@@ -76,7 +76,7 @@ const Contact = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Get in touch</p>
+              <p className="dt-section-label mb-2">Get in touch</p>
               <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
                 We'd love to hear from you
               </h1>

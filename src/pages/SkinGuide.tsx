@@ -331,12 +331,12 @@ function IngredientRow({ ing }: { ing: GuideIngredient }) {
         </div>
         <div className="flex items-center gap-2 flex-shrink-0">
           {dbInfo && !dbInfo.fungalAcneSafe && (
-            <Badge variant="outline" className="text-[10px] border-orange-300 text-orange-600 bg-orange-50 hidden sm:flex">
+            <Badge variant="outline" className="text-xs border-orange-300 text-orange-600 bg-orange-50 hidden sm:flex">
               FA Risk
             </Badge>
           )}
           {dbInfo?.comedogenic && (
-            <Badge variant="outline" className="text-[10px] border-red-300 text-red-600 bg-red-50 hidden sm:flex">
+            <Badge variant="outline" className="text-xs border-red-300 text-red-600 bg-red-50 hidden sm:flex">
               Comedogenic
             </Badge>
           )}
@@ -356,9 +356,9 @@ function IngredientRow({ ing }: { ing: GuideIngredient }) {
             </p>
             {dbInfo && (
               <div className="mt-2 flex flex-wrap gap-1.5">
-                <span className="text-[10px] text-muted-foreground font-medium">{dbInfo.category}</span>
+                <span className="text-xs text-muted-foreground font-medium">{dbInfo.category}</span>
                 {dbInfo.concern && (
-                  <span className="text-[10px] text-amber-600">· {dbInfo.concern}</span>
+                  <span className="text-xs text-amber-600">· {dbInfo.concern}</span>
                 )}
               </div>
             )}
@@ -379,7 +379,7 @@ function RoutineStepCard({ step }: { step: RoutineStep }) {
       </div>
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-xs font-semibold uppercase tracking-wide text-primary">{step.type}</span>
+          <span className="text-xs font-semibold text-primary">{step.type}</span>
         </div>
         <p className="text-sm font-semibold text-foreground mt-0.5">{step.product}</p>
         <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{step.tip}</p>
@@ -428,16 +428,11 @@ const SkinGuide = () => {
               transition={{ duration: 0.5 }}
               className="mx-auto max-w-3xl text-center"
             >
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/8 px-4 py-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-primary" />
-                <span className="text-xs font-semibold uppercase tracking-[0.15em] text-primary">
-                  Skin Guide
-                </span>
-              </div>
+              <p className="dt-section-label mb-2">Skin Guide</p>
               <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
                 Your complete guide to
                 <br />
-                <span className="text-gradient-teal italic">{selectedGoal.label.toLowerCase()} care</span>
+                <span>{selectedGoal.label.toLowerCase()} care</span>
               </h1>
               <p className="mx-auto mt-5 max-w-xl text-base text-muted-foreground">
                 Ingredients to seek & avoid, a step-by-step AM/PM routine, and dermatologist-backed tips — all tailored to {selectedGoal.label.toLowerCase()}.
@@ -447,7 +442,7 @@ const SkinGuide = () => {
         </section>
 
         {/* Goal picker */}
-        <section className="py-8 border-b border-border">
+        <section className="py-8">
           <div className="container px-4 md:px-6">
             <div className="flex flex-wrap gap-2 justify-center">
               {GOALS.map((goal) => (
@@ -501,7 +496,7 @@ const SkinGuide = () => {
                     <div>
                       <div className="flex items-center gap-2 mb-3">
                         <CheckCircle2 className="h-4 w-4 text-green-600" />
-                        <h3 className="text-sm font-semibold uppercase tracking-wide text-green-700">
+                        <h3 className="text-sm font-semibold text-green-700">
                           Ingredients to Seek ({seekIngredients.length})
                         </h3>
                       </div>
@@ -516,7 +511,7 @@ const SkinGuide = () => {
                     <div>
                       <div className="flex items-center gap-2 mb-3">
                         <ShieldAlert className="h-4 w-4 text-red-500" />
-                        <h3 className="text-sm font-semibold uppercase tracking-wide text-red-600">
+                        <h3 className="text-sm font-semibold text-red-600">
                           Ingredients to Avoid ({avoidIngredients.length})
                         </h3>
                       </div>
@@ -539,7 +534,7 @@ const SkinGuide = () => {
                   </div>
 
                   {/* AM / PM tabs */}
-                  <div className="flex gap-1 rounded-xl border border-border bg-muted/40 p-1 mb-5 max-w-xs">
+                  <div className="flex gap-1 rounded-xl border border-border bg-secondary p-1 mb-5 max-w-xs">
                     {(["am", "pm"] as const).map((tab) => (
                       <button
                         key={tab}
@@ -554,7 +549,7 @@ const SkinGuide = () => {
                         {tab === "am" ? <Sun className="h-4 w-4 text-amber-500" /> : <Moon className="h-4 w-4 text-indigo-500" />}
                         {tab === "am" ? "Morning" : "Night"}
                         <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
-                          activeRoutineTab === tab ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"
+                          activeRoutineTab === tab ? "bg-primary/10 text-primary" : "bg-secondary text-muted-foreground"
                         }`}>
                           {tab === "am" ? selectedGoal.amRoutine.length : selectedGoal.pmRoutine.length}
                         </span>
@@ -591,7 +586,7 @@ const SkinGuide = () => {
                       <div className="mt-5 pt-4 border-t border-border">
                         <Link
                           to="/routine-builder"
-                          className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+                          className="inline-flex items-center gap-2 rounded bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
                         >
                           <Sparkles className="h-4 w-4" />
                           Build This Routine with Your Products
@@ -606,20 +601,20 @@ const SkinGuide = () => {
                 </div>
 
                 {/* ── Pro Tips ────────────────────────────────────────────── */}
-                <div className="rounded-2xl border border-amber-200 bg-amber-50/50 p-5 md:p-6">
+                <div className="rounded-2xl border border-border bg-card p-5 md:p-6">
                   <div className="flex items-center gap-2 mb-4">
-                    <AlertTriangle className="h-5 w-5 text-amber-600" />
-                    <h2 className="font-display text-lg font-semibold text-amber-800">
+                    <Sparkles className="h-5 w-5 text-primary" />
+                    <h2 className="font-display text-lg font-semibold text-foreground">
                       Pro Tips for {selectedGoal.label}
                     </h2>
                   </div>
                   <div className="space-y-2.5">
                     {selectedGoal.proTips.map((tip, i) => (
                       <div key={i} className="flex items-start gap-2.5">
-                        <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-amber-200 text-[10px] font-bold text-amber-800">
+                        <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-foreground">
                           {i + 1}
                         </span>
-                        <p className="text-sm text-amber-900 leading-relaxed">{tip}</p>
+                        <p className="text-sm text-foreground/85 leading-relaxed">{tip}</p>
                       </div>
                     ))}
                   </div>

@@ -21,7 +21,7 @@ const Community = () => (
     <main className="flex-1">
       <section className="bg-gradient-hero py-16 md:py-20">
         <div className="container px-4 md:px-6 text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-primary">Community</p>
+          <p className="dt-section-label mb-2">Community</p>
           <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">Built with real feedback</h1>
           <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
             Community input keeps recommendations grounded in real-world product experience.
@@ -40,7 +40,7 @@ const Community = () => (
           </div>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link to="/browse" className="rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">Browse Dupes</Link>
+            <Link to="/browse" className="rounded bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground">Browse Dupes</Link>
             <Link to="/favorites" className="rounded-xl border border-border px-5 py-2.5 text-sm font-semibold text-foreground">Saved Items</Link>
           </div>
         </div>
