@@ -2,14 +2,13 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { AuthProvider } from "@/hooks/auth/useAuth";
 import { SignInModalProvider } from "@/components/auth/SignInModal";
 import { HelmetProvider } from "react-helmet-async";
 import Index from "./pages/Index";
 import Browse from "./pages/Browse";
 import DupeDetail from "./pages/DupeDetail";
-import DupesFinderAdvanced from "./pages/DupesFinderAdvanced";
 import Auth from "./pages/Auth";
 import Favorites from "./pages/Favorites";
 import About from "./pages/About";
@@ -21,13 +20,10 @@ import CookieBanner from "./components/CookieBanner";
 import ScrollToTop from "./components/ScrollToTop";
 import IngredientAnalyzer from "./pages/IngredientAnalyzer";
 import CompareProducts from "./pages/CompareProducts";
-import IngredientsDatabase from "./pages/IngredientsDatabase";
 import SkinQuiz from "./pages/SkinQuiz";
 import SkinStory from "./pages/SkinStory";
 import ProfilePage from "./pages/Profile";
 import Brands from "./pages/Brands";
-import RoutineBuilder from "./pages/RoutineBuilder";
-import SkinGuide from "./pages/SkinGuide";
 import Methodology from "./pages/Methodology";
 import Disclaimer from "./pages/Disclaimer";
 import Community from "./pages/Community";
@@ -38,6 +34,15 @@ import GoRedirect from "./pages/GoRedirect";
 import Newsletter from "./pages/Newsletter";
 import AttributionTracker from "./components/AttributionTracker";
 import HeardAboutPrompt from "./components/HeardAboutPrompt";
+
+// Skin Guide and the Ingredient Database now live inside Skin Story as tabs, and the Routine
+// Builder was removed (7 Dec 2026). Old links keep their query (?goal=, ?q=) and land on the tab.
+function ToSkinStoryTab({ tab }: { tab: "guide" | "ingredients" }) {
+  const { search } = useLocation();
+  const params = new URLSearchParams(search);
+  params.set("tab", tab);
+  return <Navigate to={`/skin-story?${params.toString()}`} replace />;
+}
 
 const queryClient = new QueryClient();
 
@@ -59,8 +64,9 @@ const App = () => (
             <Route path="/browse" element={<Browse />} />
             <Route path="/dupe/:id" element={<DupeDetail />} />
             <Route path="/product/:id" element={<ProductDetail />} />
-            <Route path="/dupes-finder" element={<Navigate to="/dupes" replace />} />
-            <Route path="/dupes" element={<DupesFinderAdvanced />} />
+            {/* Dupe Finder removed (7 Dec 2026): searching a product shows its dupes. */}
+            <Route path="/dupes-finder" element={<Navigate to="/" replace />} />
+            <Route path="/dupes" element={<Navigate to="/" replace />} />
             <Route path="/signup" element={<Auth />} />
             <Route path="/login" element={<Auth />} />
             <Route path="/favorites" element={<Favorites />} />
@@ -71,13 +77,13 @@ const App = () => (
             <Route path="/ingredient-analyzer" element={<IngredientAnalyzer />} />
             <Route path="/compare" element={<CompareProducts />} />
             <Route path="/product/compare" element={<CompareProducts />} />
-            <Route path="/ingredients" element={<IngredientsDatabase />} />
+            <Route path="/ingredients" element={<ToSkinStoryTab tab="ingredients" />} />
             <Route path="/quiz" element={<SkinQuiz />} />
             <Route path="/skin-story" element={<SkinStory />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/brands" element={<Brands />} />
-            <Route path="/routine-builder" element={<RoutineBuilder />} />
-            <Route path="/skin-guide" element={<SkinGuide />} />
+            <Route path="/routine-builder" element={<ToSkinStoryTab tab="guide" />} />
+            <Route path="/skin-guide" element={<ToSkinStoryTab tab="guide" />} />
             <Route path="/methodology" element={<Methodology />} />
             <Route path="/disclaimer" element={<Disclaimer />} />
             <Route path="/community" element={<Community />} />

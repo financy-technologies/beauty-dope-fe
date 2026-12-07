@@ -37,7 +37,7 @@ export const SkinTypeSuitabilityComparison: React.FC<
   return (
     <Card className="p-6">
       <h3 className="text-lg font-semibold mb-4 capitalize">
-        Suitability for {skinType} Skin
+        Fit for {skinType} skin
       </h3>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -54,7 +54,7 @@ export const SkinTypeSuitabilityComparison: React.FC<
             {isBetter1 && (
               <Badge className="bg-green-100 text-green-800">
                 <CheckCircle className="w-3 h-3 mr-1" />
-                Better Match
+                Better fit
               </Badge>
             )}
           </div>
@@ -76,7 +76,7 @@ export const SkinTypeSuitabilityComparison: React.FC<
             {isBetter2 && (
               <Badge className="bg-green-100 text-green-800">
                 <CheckCircle className="w-3 h-3 mr-1" />
-                Better Match
+                Better fit
               </Badge>
             )}
           </div>
@@ -88,7 +88,7 @@ export const SkinTypeSuitabilityComparison: React.FC<
 
       {/* Visual Comparison */}
       <div className="mt-6 space-y-2">
-        <p className="text-xs font-medium text-muted-foreground">Compatibility Overview</p>
+        <p className="text-xs font-medium text-muted-foreground">Side by side</p>
         <div className="flex gap-2 h-6">
           <div className="flex-1 bg-secondary rounded-lg overflow-hidden">
             <div
@@ -134,7 +134,7 @@ export const PricePerUnitComparison: React.FC<PricePerUnitComparisonProps> = ({
 
   return (
     <Card className="p-6">
-      <h3 className="text-lg font-semibold mb-4">Price Comparison</h3>
+      <h3 className="text-lg font-semibold mb-4">Price</h3>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Product 1 */}

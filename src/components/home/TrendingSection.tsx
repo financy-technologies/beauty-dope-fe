@@ -54,7 +54,7 @@ const TrendingSection = () => {
             >
               {isLoading ? (
                 [...Array(5)].map((_, i) => (
-                  <div key={i} className="flex items-center gap-4 rounded-xl border border-border/50 bg-card p-4">
+                  <div key={i} className="flex items-center gap-4 rounded-none border border-border/50 bg-card p-4">
                     <Skeleton className="h-10 w-10 rounded-full" />
                     <div className="flex-1 space-y-2">
                       <Skeleton className="h-3 w-1/3" />
@@ -72,7 +72,7 @@ const TrendingSection = () => {
                   <motion.div key={item.id} variants={staggerChild}>
                     <Link
                       to={`/dupe/${item.id}`}
-                      className="group flex items-center gap-4 rounded-xl border border-border/50 bg-card p-4 transition-all hover:border-primary/30 hover:shadow-soft"
+                      className="group flex items-center gap-4 rounded-none border border-border/50 bg-card p-4 transition-all hover:border-primary/30 hover:shadow-soft"
                     >
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted font-display text-lg font-semibold text-foreground">
                         {item.rank}
@@ -113,7 +113,7 @@ const TrendingSection = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="flex flex-col justify-center"
           >
-            <div className="rounded-2xl bg-gradient-hero border border-border/50 p-5 sm:p-8 md:p-12">
+            <div className="rounded-none bg-gradient-hero border border-border/50 p-5 sm:p-8 md:p-12">
               {/* Stats Grid — animated counters */}
               <div className="grid grid-cols-2 gap-6 mb-8">
                 <AnimatedStat target={2500} suffix="+" label="Verified Dupes" />

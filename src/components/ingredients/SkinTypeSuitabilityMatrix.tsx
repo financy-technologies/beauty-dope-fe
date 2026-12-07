@@ -23,7 +23,7 @@ const getSuitabilityColor = (score: number) => {
 };
 
 const getSuitabilityLabel = (score: number) => {
-  if (score >= 75) return 'Excellent';
+  if (score >= 75) return 'Very good';
   if (score >= 60) return 'Good';
   if (score >= 50) return 'Okay';
   return 'Poor';
@@ -32,7 +32,7 @@ const getSuitabilityLabel = (score: number) => {
 export const SkinTypeSuitabilityMatrix: React.FC<SkinTypeSuitabilityMatrixProps> = ({
   suitability,
   recommendedFor = [],
-  title = 'Skin Type Suitability',
+  title = 'Fit by skin type',
 }) => {
   const skinTypes = [
     { key: 'dry', label: 'Dry' },
@@ -94,11 +94,11 @@ export const SkinTypeSuitabilityMatrix: React.FC<SkinTypeSuitabilityMatrixProps>
         <div className="grid grid-cols-3 gap-2 pt-2 border-t border-border text-xs">
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-green-500 rounded" />
-            <span className="text-muted-foreground">75+ Excellent</span>
+            <span className="text-muted-foreground">75+ Very good</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-yellow-500 rounded" />
-            <span className="text-muted-foreground">50-74 Okay</span>
+            <span className="text-muted-foreground">50–74 Okay</span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-red-500 rounded" />

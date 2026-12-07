@@ -17,8 +17,8 @@ type SkinTypeKey = "dry" | "normal" | "oily" | "combination" | "sensitive";
 const SECTIONS = [
   {
     id: "basics",
-    title: "Skin Basics",
-    subtitle: "Understanding your skin's fundamental character",
+    title: "Skin basics",
+    subtitle: "How your skin looks and feels day to day",
     questions: [
       {
         id: "feel",
@@ -46,14 +46,14 @@ const SECTIONS = [
   },
   {
     id: "behaviour",
-    title: "Skin Behaviour",
+    title: "Skin behaviour",
     subtitle: "How your skin acts in everyday situations",
     questions: [
       {
         id: "breakouts",
         question: "How often do you experience breakouts?",
         options: [
-          { label: "Rarely — mostly dry flakiness instead",                  value: "dry" },
+          { label: "Rarely. I get dry, flaky patches instead",                  value: "dry" },
           { label: "Occasionally, usually around hormonal changes",           value: "normal" },
           { label: "Frequently, especially forehead and chin",                value: "oily" },
           { label: "Sometimes, mostly T-zone",                                value: "combination" },
@@ -64,9 +64,9 @@ const SECTIONS = [
         id: "makeup",
         question: "What happens to your makeup or moisturiser a few hours after application?",
         options: [
-          { label: "Flakes off, my skin absorbs it completely",  value: "dry" },
+          { label: "Flakes off, or my skin soaks it all up",  value: "dry" },
           { label: "Stays in place nicely",                      value: "normal" },
-          { label: "Slides off — my skin looks slick",           value: "oily" },
+          { label: "Slides off. My skin looks slick",           value: "oily" },
           { label: "Breaks down on the nose and forehead",       value: "combination" },
           { label: "Sometimes causes redness or stinging",       value: "sensitive" },
         ],
@@ -75,7 +75,7 @@ const SECTIONS = [
   },
   {
     id: "environment",
-    title: "Environment & Lifestyle",
+    title: "Environment and lifestyle",
     subtitle: "How external factors affect your skin",
     questions: [
       {
@@ -84,7 +84,7 @@ const SECTIONS = [
         options: [
           { label: "Dull, sometimes with dry patches",              value: "dry" },
           { label: "Fresh and hydrated",                            value: "normal" },
-          { label: "Very shiny — pillow leaves an oil print",       value: "oily" },
+          { label: "Very shiny. My pillow has an oil mark",       value: "oily" },
           { label: "Shiny on nose/forehead, tight on cheeks",       value: "combination" },
           { label: "Sometimes irritated or reactive overnight",     value: "sensitive" },
         ],
@@ -94,7 +94,7 @@ const SECTIONS = [
         question: "How does your skin react to seasonal or climate changes?",
         options: [
           { label: "Gets very dry and flaky in winter",                              value: "dry" },
-          { label: "Minor adjustments needed — mostly fine",                          value: "normal" },
+          { label: "Mostly fine, with small changes",                          value: "normal" },
           { label: "Gets oilier in summer heat",                                      value: "oily" },
           { label: "T-zone gets oilier in summer, cheeks drier in winter",           value: "combination" },
           { label: "Easily irritated by heat, cold, wind or humidity",               value: "sensitive" },
@@ -113,39 +113,39 @@ const SKIN_TYPES: Record<SkinTypeKey, {
   color: string; accent: string; border: string;
 }> = {
   dry: {
-    label: "Dry Skin", emoji: "🌿",
-    description: "Your skin produces less sebum than normal, which can lead to tightness, flakiness, and a dull complexion. Your barrier needs replenishment.",
+    label: "Dry skin", emoji: "🌿",
+    description: "Your skin produces less sebum than normal, which can lead to tightness, flakiness, and a dull complexion. Your skin barrier needs extra support.",
     keyNeeds: ["Rich moisturisers", "Ceramides", "Hyaluronic Acid", "Gentle cleansers", "Avoid over-exfoliation"],
     ingredients: ["Ceramides", "Hyaluronic Acid", "Squalane", "Panthenol (Vitamin B5)", "Glycerin", "Shea Butter"],
     avoid: ["Alcohol Denat (high amounts)", "SLS-heavy cleansers", "Over-exfoliation"],
     color: "from-blue-50 to-sky-50", accent: "text-blue-600", border: "border-blue-200",
   },
   normal: {
-    label: "Normal Skin", emoji: "✨",
-    description: "Your skin is well-balanced — neither too oily nor too dry. You have small pores, minimal blemishes and a healthy complexion. Lucky you!",
+    label: "Normal skin", emoji: "✨",
+    description: "Your skin is well balanced: neither too oily nor too dry, with small pores and few blemishes.",
     keyNeeds: ["Maintenance routine", "Antioxidant protection", "SPF", "Light hydration"],
     ingredients: ["Niacinamide", "Vitamin C", "Hyaluronic Acid", "SPF", "Peptides"],
     avoid: ["Heavy occlusives", "Skipping SPF"],
     color: "from-green-50 to-emerald-50", accent: "text-green-600", border: "border-green-200",
   },
   oily: {
-    label: "Oily Skin", emoji: "💧",
-    description: "Your sebaceous glands are overactive, leading to excess shine, enlarged pores and frequent breakouts. The good news: oily skin ages more slowly.",
+    label: "Oily skin", emoji: "💧",
+    description: "Your skin makes more oil than average, which can mean shine, larger pores and more breakouts. Oily skin often shows fine lines later than dry skin.",
     keyNeeds: ["Oil control", "Non-comedogenic products", "Lightweight hydration", "Exfoliation"],
     ingredients: ["Niacinamide", "Salicylic Acid", "Zinc", "Azelaic Acid", "Lightweight Hyaluronic Acid"],
     avoid: ["Heavy oils", "Comedogenic ingredients", "Skipping moisturiser"],
     color: "from-amber-50 to-yellow-50", accent: "text-amber-600", border: "border-amber-200",
   },
   combination: {
-    label: "Combination Skin", emoji: "⚖️",
-    description: "You have different skin types across your face — typically oily T-zone with normal to dry cheeks. Your routine needs to balance both zones.",
+    label: "Combination skin", emoji: "⚖️",
+    description: "Different areas of your face behave differently, usually an oily T-zone with normal to dry cheeks. Your routine needs to work for both.",
     keyNeeds: ["Balanced hydration", "Targeted treatments", "Gentle exfoliation", "Zone-specific care"],
     ingredients: ["Niacinamide", "Hyaluronic Acid", "Salicylic Acid (T-zone)", "Squalane"],
     avoid: ["Heavy creams all over", "Ignoring T-zone oil"],
     color: "from-purple-50 to-violet-50", accent: "text-purple-600", border: "border-purple-200",
   },
   sensitive: {
-    label: "Sensitive Skin", emoji: "🌸",
+    label: "Sensitive skin", emoji: "🌸",
     description: "Your skin reacts easily to ingredients, products or environmental factors. It may become red, sting, itch or break out when exposed to triggers.",
     keyNeeds: ["Minimal ingredients", "Fragrance-free", "Barrier repair", "Gentle actives"],
     ingredients: ["Ceramides", "Centella Asiatica (Cica)", "Allantoin", "Panthenol", "Azelaic Acid", "Bakuchiol"],
@@ -205,37 +205,36 @@ function SectionResult({
           {sectionIndex + 1}
         </div>
         <span className="text-sm font-semibold text-muted-foreground">
-          Section {sectionIndex + 1} complete — {sectionTitle}
+          Section {sectionIndex + 1} done: {sectionTitle}
         </span>
       </div>
 
       {/* Tendency card */}
-      <div className={`rounded-2xl border ${st.border} bg-gradient-to-br ${st.color} p-6`}>
+      <div className={`rounded-none border ${st.border} bg-gradient-to-br ${st.color} p-6`}>
         <div className="flex items-center gap-3 mb-3">
-          <span className="text-3xl">{st.emoji}</span>
           <div>
             <p className="text-xs font-semibold text-muted-foreground">
-              {confidence === "clear" ? "Strong signal" : "Mixed signals"}
+              {confidence === "clear" ? "Your answers point to" : "Mixed answers, leaning toward"}
             </p>
             <h3 className={`font-display text-2xl font-bold ${st.accent}`}>
-              {st.label} tendencies
+              {st.label}
             </h3>
           </div>
         </div>
         <p className="text-sm text-muted-foreground leading-relaxed">
           {confidence === "clear"
-            ? `Based on this section, your skin strongly leans toward ${st.label.toLowerCase()} characteristics.`
-            : `This section shows mixed signals — you may have a combination of skin traits. The next section will help clarify.`}
+            ? `Your answers in this section point clearly to ${st.label.toLowerCase()}.`
+            : `Your answers in this section point in different directions. You may have a mix of skin traits. The next section will help narrow it down.`}
         </p>
 
         {/* Quick ingredient preview */}
         <div className="mt-4 flex flex-wrap gap-1.5">
           {st.ingredients.slice(0, 3).map((ing) => (
-            <span key={ing} className="rounded-full bg-white/60 border border-white/80 px-2.5 py-1 text-xs font-medium text-foreground">
+            <span key={ing} className="rounded-none bg-white/60 border border-white/80 px-2.5 py-1 text-xs font-medium text-foreground">
               {ing}
             </span>
           ))}
-          <span className="rounded-full bg-white/40 px-2.5 py-1 text-xs text-muted-foreground">
+          <span className="rounded-none bg-white/40 px-2.5 py-1 text-xs text-muted-foreground">
             +{st.ingredients.length - 3} more
           </span>
         </div>
@@ -246,7 +245,7 @@ function SectionResult({
         className="mt-6 w-full gap-2 font-semibold"
         size="lg"
       >
-        {isLast ? "See My Full Result" : `Continue to Section ${sectionIndex + 2}`}
+        {isLast ? "See my result" : `Continue to section ${sectionIndex + 2}`}
         <ArrowRight className="h-4 w-4" />
       </Button>
     </motion.div>
@@ -279,8 +278,7 @@ function FinalResult({
       transition={{ duration: 0.45 }}
     >
       {/* Result banner */}
-      <div className={`rounded-3xl border ${skinType.border} bg-gradient-to-br ${skinType.color} p-8 text-center`}>
-        <div className="text-5xl mb-4">{skinType.emoji}</div>
+      <div className={`rounded-none border ${skinType.border} bg-gradient-to-br ${skinType.color} p-8 text-center`}>
         <p className="text-xs font-semibold text-muted-foreground mb-1">
           Your skin type
         </p>
@@ -294,7 +292,7 @@ function FinalResult({
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         {/* Key needs */}
-        <div className="rounded-2xl border border-border bg-card p-5">
+        <div className="rounded-none border border-border bg-card p-5">
           <h3 className="font-semibold text-sm mb-3 flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 text-primary" />
             Your skin needs
@@ -309,11 +307,11 @@ function FinalResult({
         </div>
 
         {/* Best ingredients */}
-        <div className="rounded-2xl border border-border bg-card p-5">
-          <h3 className="font-semibold text-sm mb-3">Best ingredients for you</h3>
+        <div className="rounded-none border border-border bg-card p-5">
+          <h3 className="font-semibold text-sm mb-3">Ingredients that suit you</h3>
           <div className="flex flex-wrap gap-1.5">
             {skinType.ingredients.map((ing) => (
-              <span key={ing} className="rounded-full bg-primary/10 border border-primary/20 px-2.5 py-1 text-xs font-medium text-primary">
+              <span key={ing} className="rounded-none bg-primary/10 border border-primary/20 px-2.5 py-1 text-xs font-medium text-primary">
                 {ing}
               </span>
             ))}
@@ -321,13 +319,13 @@ function FinalResult({
         </div>
 
         {/* Avoid */}
-        <div className="sm:col-span-2 rounded-2xl border border-border bg-card p-5">
+        <div className="sm:col-span-2 rounded-none border border-border bg-card p-5">
           <h3 className="font-semibold text-sm mb-3 text-amber-700">
             Ingredients to be cautious with
           </h3>
           <div className="flex flex-wrap gap-1.5">
             {skinType.avoid.map((a) => (
-              <span key={a} className="rounded-full bg-amber-50 border border-amber-200 px-2.5 py-1 text-xs font-medium text-amber-700">
+              <span key={a} className="rounded-none bg-amber-50 border border-amber-200 px-2.5 py-1 text-xs font-medium text-amber-700">
                 {a}
               </span>
             ))}
@@ -337,11 +335,11 @@ function FinalResult({
 
       {/* Save to profile */}
       {user && !savedToProfile && (
-        <div className="mt-6 rounded-2xl border border-primary/20 bg-primary/5 px-5 py-4 flex items-center justify-between gap-4">
+        <div className="mt-6 rounded-none border border-primary/20 bg-primary/5 px-5 py-4 flex items-center justify-between gap-4">
           <div>
             <p className="text-sm font-medium text-foreground">Save to your profile</p>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Earn <span className="font-semibold text-primary">+25 points</span> and get personalised product picks.
+              Earn <span className="font-semibold text-primary">+25 points</span> and get product suggestions for your skin type.
             </p>
           </div>
           <Button size="sm" className="flex-shrink-0 gap-1.5" onClick={onSave} disabled={isSaving}>
@@ -351,10 +349,10 @@ function FinalResult({
         </div>
       )}
       {user && savedToProfile && (
-        <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 flex items-center gap-3">
+        <div className="mt-6 rounded-none border border-emerald-200 bg-emerald-50 px-5 py-4 flex items-center gap-3">
           <CheckCircle2 className="h-5 w-5 text-emerald-600 flex-shrink-0" />
           <div>
-            <p className="text-sm font-medium text-emerald-800">Saved! +25 points earned</p>
+            <p className="text-sm font-medium text-emerald-800">Saved. You earned 25 points</p>
             <p className="text-xs text-emerald-700 mt-0.5">
               Visit your <Link to="/profile" className="underline">profile</Link> to add more skin details.
             </p>
@@ -366,12 +364,12 @@ function FinalResult({
       <div className="mt-4 flex flex-col sm:flex-row gap-3">
         <Button asChild className="flex-1 font-semibold gap-2">
           <Link to={`/browse?skin_type=${result}`}>
-            Browse Products for {skinType.label}
+            Browse products for {skinType.label.toLowerCase()}
             <ChevronRight className="h-4 w-4" />
           </Link>
         </Button>
         <Button asChild variant="outline" className="flex-1 gap-2">
-          <Link to="/ingredient-analyzer">Analyze Ingredients</Link>
+          <Link to="/ingredient-analyzer">Check an ingredient list</Link>
         </Button>
         <Button variant="ghost" onClick={onReset} className="sm:w-auto gap-2">
           <RotateCcw className="h-4 w-4" />
@@ -469,17 +467,17 @@ const SkinQuiz = () => {
     try {
       await saveSkinQuiz.mutateAsync({ skinType: finalResult, skinConcerns: [], skinSensitivities: [] });
       setSavedToProfile(true);
-      toast({ title: "Saved to your profile! +25 points", description: "Visit your profile to add more details." });
+      toast({ title: "Saved to your profile. +25 points", description: "Visit your profile to add more details." });
     } catch {
-      toast({ title: "Failed to save", variant: "destructive" });
+      toast({ title: "Could not save. Please try again", variant: "destructive" });
     }
   };
 
   return (
     <div className="min-h-screen flex flex-col">
       <SEO
-        title="Skin Type Quiz — Find Your Skin Type in 6 Questions"
-        description="Not sure if you have oily, dry, combination or sensitive skin? Take Skinevora's 6-question skin type quiz and get personalised ingredient recommendations instantly."
+        title="Skin type quiz: find your skin type in 6 questions"
+        description="Not sure if your skin is oily, dry, combination or sensitive? Answer 6 questions to find your skin type and the ingredients that suit it."
         canonical="/quiz"
       />
       <Header />
@@ -494,15 +492,15 @@ const SkinQuiz = () => {
               transition={{ duration: 0.5 }}
               className="mx-auto max-w-3xl text-center"
             >
-              <p className="dt-section-label mb-2">Skin Type Quiz</p>
+              <p className="dt-section-label mb-2">Skin type quiz</p>
               <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-                Discover your
+                Find your
                 <br />
                 <span>skin type</span>
               </h1>
               <p className="mx-auto mt-5 max-w-xl text-base text-muted-foreground">
-                Answer {totalQ} quick questions across 3 sections to identify your skin type and get
-                personalised ingredient and product recommendations.
+                Answer {totalQ} short questions in 3 sections to find your skin type, with
+                ingredients and products that suit it.
               </p>
 
               {/* Section indicators */}
@@ -510,7 +508,7 @@ const SkinQuiz = () => {
                 <div className="flex justify-center gap-2 mt-6">
                   {SECTIONS.map((s, i) => (
                     <div key={s.id} className="flex items-center gap-2">
-                      <div className={`flex h-7 items-center justify-center rounded-full px-3 text-xs font-semibold transition-colors ${
+                      <div className={`flex h-7 items-center justify-center rounded-none px-3 text-xs font-semibold transition-colors ${
                         i < currentSectionIdx
                           ? "bg-primary text-primary-foreground"
                           : i === currentSectionIdx
@@ -566,9 +564,9 @@ const SkinQuiz = () => {
                     transition={{ duration: 0.3 }}
                   >
                     {/* Section header */}
-                    <div className="mb-6 rounded-xl bg-secondary px-4 py-3">
+                    <div className="mb-6 rounded-none bg-secondary px-4 py-3">
                       <p className="text-xs font-semibold text-primary mb-0.5">
-                        Section {currentSectionIdx + 1} of {SECTIONS.length} — {currentSection.title}
+                        Section {currentSectionIdx + 1} of {SECTIONS.length}: {currentSection.title}
                       </p>
                       <p className="text-xs text-muted-foreground">{currentSection.subtitle}</p>
                     </div>
@@ -600,7 +598,7 @@ const SkinQuiz = () => {
                         <button
                           key={opt.value}
                           onClick={() => handleSelect(opt.value)}
-                          className={`w-full text-left rounded-2xl border px-5 py-4 text-sm font-medium transition-all duration-200 ${
+                          className={`w-full text-left rounded-none border px-5 py-4 text-sm font-medium transition-all duration-200 ${
                             selectedOption === opt.value
                               ? "border-primary bg-primary/10 text-primary"
                               : "border-border bg-card hover:border-primary/40 hover:bg-primary/5 text-foreground"
@@ -631,7 +629,7 @@ const SkinQuiz = () => {
                         }}
                         className="mt-5 text-xs text-muted-foreground hover:text-foreground transition-colors underline underline-offset-4"
                       >
-                        ← Go back
+                        Back
                       </button>
                     )}
                   </motion.div>

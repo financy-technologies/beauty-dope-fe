@@ -20,7 +20,7 @@ const DEFAULT_KEYWORDS = "skincare dupes, makeup dupes, affordable skincare, ing
 
 export default function SEO({
   title,
-  description = "Discover ingredient-matched dupes for luxury skincare and makeup. Science-backed analysis, honest comparisons — by Skinevora.",
+  description = "See what's inside any skincare or makeup product and find cheaper products with the same formula. Brands can't pay to rank.",
   canonical,
   ogImage = DEFAULT_OG,
   ogType = "website",
@@ -28,7 +28,7 @@ export default function SEO({
   jsonLd,
   keywords,
 }: SEOProps) {
-  const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} — Find your skin's smarter match`;
+  const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME}: ingredient checker and dupe finder`;
   const allKeywords = keywords ? `${keywords}, ${DEFAULT_KEYWORDS}` : DEFAULT_KEYWORDS;
 
   // Always resolve a canonical. If caller provides a path, use it.

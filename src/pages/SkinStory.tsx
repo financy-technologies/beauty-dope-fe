@@ -1,6 +1,8 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import SkinGuide from './SkinGuide';
+import IngredientsDatabase from './IngredientsDatabase';
 import { ChevronLeft, ChevronRight, CheckCircle2, ArrowRight, Sparkles, RotateCcw, Save, Lock, TrendingUp, Zap, AlertTriangle, Leaf } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -41,7 +43,7 @@ function OptionButton({
       onClick={onClick}
       disabled={disabled}
       className={cn(
-        'w-full text-left px-4 py-3.5 rounded-xl border-2 transition-all duration-150 text-sm font-medium',
+        'w-full text-left px-4 py-3.5 rounded-none border-2 transition-all duration-150 text-sm font-medium',
         'hover:border-primary/70 hover:bg-secondary active:scale-[0.98]',
         selected
           ? 'border-primary bg-secondary text-primary shadow-sm'
@@ -87,7 +89,7 @@ function SectionCard({
     <button
       onClick={onClick}
       className={cn(
-        'relative w-full text-left p-5 rounded-2xl border-2 transition-all duration-200 group',
+        'relative w-full text-left p-5 rounded-none border-2 transition-all duration-200 group',
         isDone
           ? 'border-primary/40 bg-secondary'
           : isActive
@@ -96,12 +98,6 @@ function SectionCard({
       )}
     >
       <div className="flex items-start gap-4">
-        <div className={cn(
-          'text-3xl w-12 h-12 flex items-center justify-center rounded-xl flex-shrink-0',
-          `bg-gradient-to-br ${section.gradient}`,
-        )}>
-          {section.emoji}
-        </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 mb-0.5">
             <h3 className="font-semibold text-foreground text-base">{section.title}</h3>
@@ -150,7 +146,6 @@ function QuizProgressBar({
       <div className="max-w-xl mx-auto">
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-2">
-            <span className="text-base">{sectionEmoji}</span>
             <span className="text-sm font-medium text-muted-foreground">{sectionTitle}</span>
           </div>
           <span className="text-xs text-muted-foreground/80">
@@ -298,7 +293,7 @@ function QuestionCard({
 
 function InsightChip({ label, value, color }: { label: string; value: string; color: string }) {
   return (
-    <div className={cn('rounded-xl p-3 text-center', color)}>
+    <div className={cn('rounded-none p-3 text-center', color)}>
       <p className="text-xs font-medium opacity-70 mb-0.5">{label}</p>
       <p className="font-semibold text-sm capitalize">{value.replace(/-/g, ' ')}</p>
     </div>
@@ -309,7 +304,7 @@ function InsightChip({ label, value, color }: { label: string; value: string; co
 
 function ResultRow({ label, value, color = 'bg-secondary text-foreground' }: { label: string; value: string; color?: string }) {
   return (
-    <div className={cn('rounded-xl px-4 py-3 flex items-center justify-between gap-3', color)}>
+    <div className={cn('rounded-none px-4 py-3 flex items-center justify-between gap-3', color)}>
       <p className="text-xs font-medium text-current opacity-70">{label}</p>
       <p className="text-sm font-semibold capitalize">{value.replace(/-/g, ' ')}</p>
     </div>
@@ -347,12 +342,12 @@ function SectionResultCard({
       low: 'bg-green-50 text-green-700', moderate: 'bg-yellow-50 text-yellow-700', high: 'bg-red-50 text-red-700',
     };
     return (
-      <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+      <div className="bg-card rounded-none border border-border shadow-sm overflow-hidden">
         {/* Banner */}
         <div className="bg-gradient-to-r from-rose-50 to-pink-50 px-5 py-4 border-b border-border">
-          <p className="text-xs font-semibold text-rose-400 mb-0.5">Your Skin Profile</p>
+          <p className="text-xs font-semibold text-rose-400 mb-0.5">Your skin profile</p>
           <h3 className="text-xl font-bold text-foreground">
-            {skinTypeLabel[ins.skinType] ?? ins.skinType} Skin
+            {skinTypeLabel[ins.skinType] ?? ins.skinType} skin
             {ins.isSensitive ? ' + Sensitive' : ''}
           </h3>
           <p className="text-xs text-muted-foreground mt-0.5 capitalize">
@@ -360,8 +355,8 @@ function SectionResultCard({
           </p>
         </div>
         <div className="p-4 space-y-2">
-          <ResultRow label="Barrier Health"  value={ins.barrierHealth}       color="bg-secondary text-foreground" />
-          <ResultRow label="Acne Risk"        value={ins.acneRisk}            color={acneColor[ins.acneRisk]} />
+          <ResultRow label="Barrier health"  value={ins.barrierHealth}       color="bg-secondary text-foreground" />
+          <ResultRow label="Acne risk"        value={ins.acneRisk}            color={acneColor[ins.acneRisk]} />
           <ResultRow label="Pigmentation"     value={ins.pigmentationLevel}   color="bg-secondary text-foreground" />
           <ResultRow label="Sensitivity"      value={ins.sensitivityLevel}    color="bg-secondary text-foreground" />
         </div>
@@ -404,23 +399,23 @@ function SectionResultCard({
     };
     const tip =
       ins.internalInflammation === 'high'
-        ? 'High internal inflammation is often visible on skin as redness, breakouts, or dullness. Focus on stress reduction and anti-inflammatory foods.'
+        ? 'Signs of inflammation in the body often show on skin as redness, breakouts or dullness. Lowering stress and eating more anti-inflammatory foods may help.'
         : ins.stressLevel === 'high' || ins.stressLevel === 'very-high'
-        ? 'Chronic stress elevates cortisol, increasing sebum production and slowing barrier repair. Prioritise sleep and recovery.'
+        ? 'Long-term stress raises cortisol, which can increase oil and slow barrier repair. Sleep and rest matter here.'
         : ins.sleepQuality === 'poor' || ins.sleepQuality === 'fair'
-        ? 'Skin repairs itself during deep sleep. Even one extra hour can noticeably improve barrier function and reduce puffiness.'
-        : 'Your internal health signals look solid — your skin is likely benefiting from your lifestyle habits.';
+        ? 'Skin does much of its repair during deep sleep. More sleep can help barrier function and reduce puffiness.'
+        : 'Your answers suggest healthy habits, which generally support your skin.';
     return (
-      <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+      <div className="bg-card rounded-none border border-border shadow-sm overflow-hidden">
         <div className="bg-secondary px-5 py-4 border-b border-border">
-          <p className="text-xs font-semibold text-primary mb-0.5">Internal Health Snapshot</p>
-          <h3 className="text-xl font-bold text-foreground">Your Biology at a Glance</h3>
+          <p className="text-xs font-semibold text-primary mb-0.5">Health and lifestyle</p>
+          <h3 className="text-xl font-bold text-foreground">Your answers at a glance</h3>
         </div>
         <div className="p-4 space-y-2">
-          <ResultRow label="Stress Level"         value={ins.stressLevel}          color={stressColor[ins.stressLevel] ?? 'bg-secondary text-foreground'} />
-          <ResultRow label="Sleep Quality"         value={ins.sleepQuality}         color="bg-secondary text-foreground" />
-          <ResultRow label="Diet Quality"          value={ins.dietQuality}          color="bg-secondary text-foreground" />
-          <ResultRow label="Internal Inflammation" value={ins.internalInflammation} color={ins.internalInflammation === 'high' ? 'bg-red-50 text-red-700' : 'bg-secondary text-foreground'} />
+          <ResultRow label="Stress level"         value={ins.stressLevel}          color={stressColor[ins.stressLevel] ?? 'bg-secondary text-foreground'} />
+          <ResultRow label="Sleep quality"         value={ins.sleepQuality}         color="bg-secondary text-foreground" />
+          <ResultRow label="Diet quality"          value={ins.dietQuality}          color="bg-secondary text-foreground" />
+          <ResultRow label="Inflammation"          value={ins.internalInflammation} color={ins.internalInflammation === 'high' ? 'bg-red-50 text-red-700' : 'bg-secondary text-foreground'} />
         </div>
         <div className="border-t border-border px-4 py-4">
           <p className="text-xs font-semibold text-muted-foreground/80 mb-2 flex items-center gap-1.5">
@@ -442,25 +437,25 @@ function SectionResultCard({
     };
     if (ins.hairType === 'unknown') {
       return (
-        <div className="bg-card rounded-2xl border border-border shadow-sm p-5 text-center text-muted-foreground/80 text-sm">
-          Hair section skipped — no hair insights to show.
+        <div className="bg-card rounded-none border border-border shadow-sm p-5 text-center text-muted-foreground/80 text-sm">
+          You skipped the hair section, so there are no hair results.
         </div>
       );
     }
     return (
-      <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+      <div className="bg-card rounded-none border border-border shadow-sm overflow-hidden">
         <div className="bg-gradient-to-r from-amber-50 to-yellow-50 px-5 py-4 border-b border-border">
-          <p className="text-xs font-semibold text-amber-500 mb-0.5">Hair Profile</p>
+          <p className="text-xs font-semibold text-amber-500 mb-0.5">Hair profile</p>
           <h3 className="text-xl font-bold text-foreground">
-            {hairTypeLabel[ins.hairType]} Hair
+            {hairTypeLabel[ins.hairType]} hair
             {ins.curlPattern ? ` · ${ins.curlPattern.toUpperCase()}` : ''}
           </h3>
           <p className="text-xs text-muted-foreground mt-0.5">{ins.haircareMonthlyBudget} haircare budget</p>
         </div>
         <div className="p-4 space-y-2">
-          <ResultRow label="Scalp Type"    value={ins.scalpType}    color="bg-secondary text-foreground" />
+          <ResultRow label="Scalp type"    value={ins.scalpType}    color="bg-secondary text-foreground" />
           <ResultRow label="Porosity"      value={ins.porosity}     color="bg-secondary text-foreground" />
-          <ResultRow label="Damage Level"  value={ins.damageLevel}  color={dmgColor[ins.damageLevel]} />
+          <ResultRow label="Damage level"  value={ins.damageLevel}  color={dmgColor[ins.damageLevel]} />
         </div>
         {ins.primaryHairConcerns.length > 0 && (
           <div className="border-t border-border px-4 py-4">
@@ -477,8 +472,8 @@ function SectionResultCard({
   if (sectionId === 'makeup') {
     if (ins.undertone === 'unknown') {
       return (
-        <div className="bg-card rounded-2xl border border-border shadow-sm p-5 text-center text-muted-foreground/80 text-sm">
-          Makeup section skipped — no makeup insights to show.
+        <div className="bg-card rounded-none border border-border shadow-sm p-5 text-center text-muted-foreground/80 text-sm">
+          You skipped the makeup section, so there are no makeup results.
         </div>
       );
     }
@@ -486,19 +481,19 @@ function SectionResultCard({
       daily: 'Daily', occasional: 'Occasional', rare: 'Rarely', never: 'Never',
     };
     return (
-      <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+      <div className="bg-card rounded-none border border-border shadow-sm overflow-hidden">
         <div className="bg-accent px-5 py-4 border-b border-border">
-          <p className="text-xs font-semibold text-primary mb-0.5">Makeup Profile</p>
+          <p className="text-xs font-semibold text-primary mb-0.5">Makeup profile</p>
           <h3 className="text-xl font-bold text-foreground capitalize">
-            {ins.undertone} Undertone · {ins.coveragePreference} coverage
+            {ins.undertone} undertone · {ins.coveragePreference} coverage
           </h3>
           <p className="text-xs text-muted-foreground mt-0.5">{ins.makeupMonthlyBudget} budget · {freqLabel[ins.makeupFrequency] ?? ins.makeupFrequency} wear</p>
         </div>
         <div className="p-4 space-y-2">
           <ResultRow label="Undertone"         value={ins.undertone}           color="bg-secondary text-foreground" />
-          <ResultRow label="Coverage Preference" value={ins.coveragePreference} color="bg-secondary text-foreground" />
-          <ResultRow label="Wears Makeup"      value={freqLabel[ins.makeupFrequency] ?? ins.makeupFrequency} color="bg-secondary text-foreground" />
-          <ResultRow label="Monthly Budget"    value={ins.makeupMonthlyBudget} color="bg-secondary text-foreground" />
+          <ResultRow label="Coverage preference" value={ins.coveragePreference} color="bg-secondary text-foreground" />
+          <ResultRow label="Wears makeup"      value={freqLabel[ins.makeupFrequency] ?? ins.makeupFrequency} color="bg-secondary text-foreground" />
+          <ResultRow label="Monthly budget"    value={ins.makeupMonthlyBudget} color="bg-secondary text-foreground" />
         </div>
         <div className="border-t border-border px-4 py-4">
           <p className="text-xs font-semibold text-muted-foreground/80 mb-2 flex items-center gap-1.5">
@@ -509,7 +504,7 @@ function SectionResultCard({
               ? 'Warm undertones suit golden, peachy, and coral shades. Look for foundations with yellow or golden bases.'
               : ins.undertone === 'cool'
               ? 'Cool undertones suit pink, berry, and mauve shades. Look for foundations with pink or red bases.'
-              : 'Neutral undertones suit a wide range of shades — you can wear both warm and cool tones easily.'}
+              : 'Neutral undertones suit a wide range of shades, so both warm and cool tones usually work.'}
           </p>
         </div>
       </div>
@@ -531,8 +526,8 @@ function Results({
   onBrowse: () => void;
 }) {
   const skinTypeLabel: Record<string, string> = {
-    dry: 'Dry Skin', oily: 'Oily Skin', combination: 'Combination Skin',
-    normal: 'Normal Skin', sensitive: 'Sensitive Skin',
+    dry: 'Dry skin', oily: 'Oily skin', combination: 'Combination skin',
+    normal: 'Normal skin', sensitive: 'Sensitive skin',
   };
   const hairTypeLabel: Record<string, string> = {
     straight: 'Straight', wavy: 'Wavy', curly: 'Curly', coily: 'Coily', unknown: 'Not answered',
@@ -553,31 +548,30 @@ function Results({
     <div className="max-w-xl mx-auto px-4 py-8 space-y-6">
       {/* Hero */}
       <div className="text-center">
-        <div className="inline-flex items-center justify-center w-16 h-16 bg-primary rounded-2xl mb-4 shadow-lg shadow-primary/10">
+        <div className="inline-flex items-center justify-center w-16 h-16 bg-primary rounded-none mb-4 shadow-lg shadow-primary/10">
           <Sparkles className="w-8 h-8 text-white" />
         </div>
-        <h1 className="text-2xl font-bold text-foreground mb-1">Your Skin Story</h1>
-        <p className="text-muted-foreground text-sm">Here's what we learned about you</p>
+        <h1 className="text-2xl font-bold text-foreground mb-1">Your skin story</h1>
+        <p className="text-muted-foreground text-sm">A summary of your answers</p>
       </div>
 
       {/* Skin Profile Card */}
-      <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+      <div className="bg-card rounded-none border border-border shadow-sm overflow-hidden">
         <div className="bg-gradient-to-r from-rose-50 to-pink-50 px-5 py-4 border-b border-border">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs text-rose-400 font-medium mb-0.5">Skin Profile</p>
+              <p className="text-xs text-rose-400 font-medium mb-0.5">Skin profile</p>
               <h2 className="text-xl font-bold text-foreground">
                 {skinTypeLabel[insights.skinType] ?? insights.skinType}
                 {insights.isSensitive && ' + Sensitive'}
               </h2>
             </div>
-            <span className="text-3xl">✨</span>
           </div>
         </div>
 
         <div className="p-4 grid grid-cols-2 gap-3">
-          <InsightChip label="Barrier Health" value={insights.barrierHealth} color="bg-secondary text-foreground" />
-          <InsightChip label="Acne Risk" value={insights.acneRisk} color={acneColor[insights.acneRisk]} />
+          <InsightChip label="Barrier health" value={insights.barrierHealth} color="bg-secondary text-foreground" />
+          <InsightChip label="Acne risk" value={insights.acneRisk} color={acneColor[insights.acneRisk]} />
           <InsightChip label="Sensitivity" value={insights.sensitivityLevel} color="bg-secondary text-foreground" />
           <InsightChip label="Pigmentation" value={insights.pigmentationLevel} color="bg-secondary text-foreground" />
         </div>
@@ -598,11 +592,11 @@ function Results({
 
       {/* Ingredient Intelligence */}
       {(insights.ingredientsToSeek.length > 0 || insights.ingredientsToAvoid.length > 0) && (
-        <div className="bg-card rounded-2xl border border-border shadow-sm p-4 space-y-3">
-          <h3 className="font-semibold text-foreground text-sm">Ingredient Intelligence</h3>
+        <div className="bg-card rounded-none border border-border shadow-sm p-4 space-y-3">
+          <h3 className="font-semibold text-foreground text-sm">Ingredients for your skin</h3>
           {insights.ingredientsToSeek.length > 0 && (
             <div>
-              <p className="text-xs text-green-600 font-medium mb-1.5">✓ Look for these</p>
+              <p className="text-xs text-green-600 font-medium mb-1.5">Look for these</p>
               <div className="flex flex-wrap gap-1.5">
                 {insights.ingredientsToSeek.map(i => (
                   <Badge key={i} className="bg-green-50 text-green-700 border-0 text-xs">{i}</Badge>
@@ -612,7 +606,7 @@ function Results({
           )}
           {insights.ingredientsToAvoid.length > 0 && (
             <div>
-              <p className="text-xs text-red-500 font-medium mb-1.5">✗ Avoid these</p>
+              <p className="text-xs text-red-500 font-medium mb-1.5">Avoid these</p>
               <div className="flex flex-wrap gap-1.5">
                 {insights.ingredientsToAvoid.map(i => (
                   <Badge key={i} className="bg-red-50 text-red-600 border-0 text-xs">{i}</Badge>
@@ -624,45 +618,43 @@ function Results({
       )}
 
       {/* Biology Snapshot */}
-      <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+      <div className="bg-card rounded-none border border-border shadow-sm overflow-hidden">
         <div className="bg-secondary px-5 py-3 border-b border-border">
           <div className="flex items-center gap-2">
-            <span className="text-xl">🧬</span>
-            <p className="font-semibold text-foreground text-sm">Internal Health Snapshot</p>
+            <p className="font-semibold text-foreground text-sm">Health and lifestyle</p>
           </div>
         </div>
         <div className="p-4 grid grid-cols-2 gap-3">
-          <InsightChip label="Stress Level" value={insights.stressLevel} color={stressColor[insights.stressLevel] ?? 'bg-secondary text-foreground'} />
-          <InsightChip label="Sleep Quality" value={insights.sleepQuality} color="bg-secondary text-foreground" />
-          <InsightChip label="Diet Quality" value={insights.dietQuality} color="bg-secondary text-foreground" />
+          <InsightChip label="Stress level" value={insights.stressLevel} color={stressColor[insights.stressLevel] ?? 'bg-secondary text-foreground'} />
+          <InsightChip label="Sleep quality" value={insights.sleepQuality} color="bg-secondary text-foreground" />
+          <InsightChip label="Diet quality" value={insights.dietQuality} color="bg-secondary text-foreground" />
           <InsightChip label="Inflammation" value={insights.internalInflammation} color={insights.internalInflammation === 'high' ? 'bg-red-50 text-red-700' : 'bg-secondary text-foreground'} />
         </div>
       </div>
 
       {/* Hair Profile */}
       {insights.hairType !== 'unknown' && (
-        <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+        <div className="bg-card rounded-none border border-border shadow-sm overflow-hidden">
           <div className="bg-gradient-to-r from-amber-50 to-yellow-50 px-5 py-3 border-b border-border">
             <div className="flex items-center gap-2">
-              <span className="text-xl">💇</span>
               <div>
                 <p className="font-semibold text-foreground text-sm">
-                  {hairTypeLabel[insights.hairType]} Hair
+                  {hairTypeLabel[insights.hairType]} hair
                   {insights.curlPattern ? ` · ${insights.curlPattern.toUpperCase()}` : ''}
                 </p>
               </div>
             </div>
           </div>
           <div className="p-4 grid grid-cols-2 gap-3">
-            <InsightChip label="Scalp Type" value={insights.scalpType} color="bg-secondary text-foreground" />
+            <InsightChip label="Scalp type" value={insights.scalpType} color="bg-secondary text-foreground" />
             <InsightChip label="Porosity" value={insights.porosity} color="bg-secondary text-foreground" />
-            <InsightChip label="Damage Level" value={insights.damageLevel} color={
+            <InsightChip label="Damage level" value={insights.damageLevel} color={
               insights.damageLevel === 'heavy' ? 'bg-red-50 text-red-700' :
               insights.damageLevel === 'moderate' ? 'bg-orange-50 text-orange-700' :
               'bg-secondary text-foreground'
             } />
             {insights.primaryHairConcerns.length > 0 && (
-              <div className="bg-secondary rounded-xl p-3">
+              <div className="bg-secondary rounded-none p-3">
                 <p className="text-xs font-medium text-muted-foreground mb-1">Top concerns</p>
                 {insights.primaryHairConcerns.map(c => (
                   <p key={c} className="text-xs text-foreground capitalize">{c.replace(/_/g, ' ')}</p>
@@ -675,17 +667,16 @@ function Results({
 
       {/* Makeup Profile */}
       {insights.undertone !== 'unknown' && (
-        <div className="bg-card rounded-2xl border border-border shadow-sm overflow-hidden">
+        <div className="bg-card rounded-none border border-border shadow-sm overflow-hidden">
           <div className="bg-accent px-5 py-3 border-b border-border">
             <div className="flex items-center gap-2">
-              <span className="text-xl">💄</span>
-              <p className="font-semibold text-foreground text-sm">Makeup Profile</p>
+              <p className="font-semibold text-foreground text-sm">Makeup profile</p>
             </div>
           </div>
           <div className="p-4 grid grid-cols-2 gap-3">
             <InsightChip label="Undertone" value={insights.undertone} color="bg-secondary text-foreground" />
             <InsightChip label="Coverage" value={insights.coveragePreference} color="bg-secondary text-foreground" />
-            <InsightChip label="Wears Makeup" value={insights.makeupFrequency} color="bg-secondary text-foreground" />
+            <InsightChip label="Wears makeup" value={insights.makeupFrequency} color="bg-secondary text-foreground" />
             <InsightChip label="Budget" value={insights.makeupMonthlyBudget} color="bg-secondary text-foreground" />
           </div>
         </div>
@@ -698,7 +689,7 @@ function Results({
           className="w-full bg-primary hover:bg-[hsl(var(--gold-dark))] text-white gap-2 h-12 rounded text-base font-medium"
         >
           <Sparkles className="w-4 h-4" />
-          Browse products matched for you
+          Browse products for your skin type
         </Button>
         <button
           onClick={onRetake}
@@ -714,7 +705,19 @@ function Results({
 
 // ─── Main Page ────────────────────────────────────────────────────────────────
 
+// Skin Story (7 Dec 2026) also holds the old Skin Guide and Ingredient Database as tabs:
+// /skin-story?tab=guide&goal=… and /skin-story?tab=ingredients&q=… (old URLs redirect here).
+const STORY_TABS = [
+  { id: 'story', label: 'Your skin story' },
+  { id: 'guide', label: 'Guides by goal' },
+  { id: 'ingredients', label: 'Ingredient index' },
+] as const;
+type StoryTab = (typeof STORY_TABS)[number]['id'];
+
 export default function SkinStory() {
+  const [tabParams] = useSearchParams();
+  const tabParam = tabParams.get('tab');
+  const tab: StoryTab = tabParam === 'guide' || tabParam === 'ingredients' ? tabParam : 'story';
   const navigate = useNavigate();
   const { user } = useAuth();
   const { toast } = useToast();
@@ -867,15 +870,36 @@ export default function SkinStory() {
   return (
     <>
       <SEO
-        title="Skin Story — Personalised Deep Skin Analysis"
-        description="Get a personalised deep analysis of your skin type, concerns, and biology. Receive ingredient recommendations and matched product dupes tailored to you."
+        title="Skin story: a detailed skin profile"
+        description="Answer questions about your skin, hair, makeup and lifestyle to get a profile of your skin type and concerns, with ingredients to look for and avoid."
         canonical="/skin-story"
         keywords="skin analysis, personalised skincare, skin type analysis, ingredient recommendations"
       />
-      <div className="min-h-screen flex flex-col bg-secondary">
+      <div className={cn('min-h-screen flex flex-col', tab === 'story' ? 'bg-secondary' : 'bg-background')}>
         <Header />
 
-        <main className="flex-1 flex flex-col">
+        <nav aria-label="Skin Story sections" className="border-b border-[var(--dt-hair)] bg-background">
+          <div className="mx-auto flex max-w-[88rem] gap-8 overflow-x-auto px-4 md:px-10">
+            {STORY_TABS.map((t) => (
+              <Link
+                key={t.id}
+                to={t.id === 'story' ? '/skin-story' : `/skin-story?tab=${t.id}`}
+                aria-current={tab === t.id ? 'page' : undefined}
+                className={cn(
+                  'whitespace-nowrap border-b-[3px] py-4 text-sm font-semibold transition-colors',
+                  tab === t.id ? 'border-[var(--dt-cobalt)] text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'
+                )}
+              >
+                {t.label}
+              </Link>
+            ))}
+          </div>
+        </nav>
+
+        {tab === 'guide' && <main className="flex-1"><SkinGuide embedded /></main>}
+        {tab === 'ingredients' && <main className="flex-1"><IngredientsDatabase embedded /></main>}
+
+        {tab === 'story' && <main className="flex-1 flex flex-col">
           <AnimatePresence mode="wait">
 
             {/* ── LANDING ────────────────────────────────────────────────── */}
@@ -890,15 +914,15 @@ export default function SkinStory() {
               >
                 {/* Hero */}
                 <div className="text-center mb-8">
-                  <div className="inline-flex items-center justify-center w-16 h-16 bg-primary rounded-2xl mb-4 shadow-lg shadow-primary/10">
+                  <div className="inline-flex items-center justify-center w-16 h-16 bg-primary rounded-none mb-4 shadow-lg shadow-primary/10">
                     <Sparkles className="w-8 h-8 text-white" />
                   </div>
                   <h1 className="text-3xl font-bold text-foreground mb-2">
-                    Your Skin Story
+                    Your skin story
                   </h1>
                   <p className="text-muted-foreground text-sm leading-relaxed max-w-sm mx-auto">
-                    A deep, personalised analysis of your skin, hair, and body. Takes 15–20 minutes.
-                    Worth every second.
+                    A detailed profile of your skin, hair and lifestyle, built from your answers.
+                    It takes 15–20 minutes, and you can stop and come back.
                   </p>
                   {!user && (
                     <div className="mt-3 inline-flex items-center gap-1.5 text-xs text-amber-600 bg-amber-50 px-3 py-1.5 rounded-full">
@@ -910,7 +934,7 @@ export default function SkinStory() {
 
                 {/* Overall progress */}
                 {doneSections.size > 0 && (
-                  <div className="bg-secondary border border-primary/15 rounded-xl p-3 mb-4 flex items-center justify-between">
+                  <div className="bg-secondary border border-primary/15 rounded-none p-3 mb-4 flex items-center justify-between">
                     <div>
                       <p className="text-xs font-medium text-primary">Progress saved</p>
                       <p className="text-xs text-primary">{doneSections.size} of 4 sections complete</p>
@@ -928,10 +952,10 @@ export default function SkinStory() {
 
                 {/* Previous results available (after retake) */}
                 {doneSections.size === 0 && previousResults && (
-                  <div className="bg-secondary border border-border rounded-xl p-3 mb-4 flex items-center justify-between">
+                  <div className="bg-secondary border border-border rounded-none p-3 mb-4 flex items-center justify-between">
                     <div>
                       <p className="text-xs font-medium text-foreground">Previous results available</p>
-                      <p className="text-xs text-muted-foreground">You can view your last Skin Story results anytime</p>
+                      <p className="text-xs text-muted-foreground">You can view your last results at any time</p>
                     </div>
                     <Button
                       size="sm"
@@ -964,7 +988,7 @@ export default function SkinStory() {
                     onClick={() => startSection(0)}
                     className="w-full mt-6 bg-primary hover:bg-[hsl(var(--gold-dark))] text-white h-12 rounded text-base font-medium gap-2"
                   >
-                    Begin Your Skin Story
+                    Start your skin story
                     <ArrowRight className="w-4 h-4" />
                   </Button>
                 )}
@@ -981,12 +1005,6 @@ export default function SkinStory() {
                 transition={{ duration: 0.3 }}
                 className="flex-1 flex flex-col items-center justify-center max-w-xl mx-auto w-full px-6 py-12 text-center"
               >
-                <div className={cn(
-                  'w-20 h-20 rounded-2xl flex items-center justify-center text-4xl mb-6 shadow-lg',
-                  `bg-gradient-to-br ${section.gradient}`,
-                )}>
-                  {section.emoji}
-                </div>
                 <div className="mb-2">
                   <Badge className="bg-secondary text-primary border-0 text-xs mb-3">
                     Section {currentSectionIndex + 1} of {QUIZ_SECTIONS.length}
@@ -1005,7 +1023,7 @@ export default function SkinStory() {
                   onClick={continueToQuiz}
                   className="bg-primary hover:bg-[hsl(var(--gold-dark))] text-white px-8 h-12 rounded text-base font-medium gap-2"
                 >
-                  {doneSections.has(section.id as SectionId) ? 'Redo this section' : "Let's go"}
+                  {doneSections.has(section.id as SectionId) ? 'Redo this section' : 'Start section'}
                   <ArrowRight className="w-4 h-4" />
                 </Button>
                 <button
@@ -1088,20 +1106,9 @@ export default function SkinStory() {
 
                   {/* ── Header ────────────────────────────────────────────── */}
                   <div className="text-center">
-                    <motion.div
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      transition={{ delay: 0.1, type: 'spring', stiffness: 300 }}
-                      className={cn(
-                        'w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 shadow-lg',
-                        `bg-gradient-to-br ${section.gradient}`,
-                      )}
-                    >
-                      {section.emoji}
-                    </motion.div>
                     <div className="flex items-center justify-center gap-2 mb-1">
                       <CheckCircle2 className="w-4 h-4 text-primary" />
-                      <h2 className="text-xl font-bold text-foreground">{section.title} — done!</h2>
+                      <h2 className="text-xl font-bold text-foreground">{section.title}: done</h2>
                     </div>
                     <p className="text-sm text-muted-foreground">
                       {doneSections.size} of {QUIZ_SECTIONS.length} sections complete
@@ -1120,7 +1127,7 @@ export default function SkinStory() {
                   />
 
                   {/* ── Progress tracker ──────────────────────────────────── */}
-                  <div className="bg-card rounded-2xl border border-border p-4">
+                  <div className="bg-card rounded-none border border-border p-4">
                     <p className="text-xs font-semibold text-muted-foreground/80 mb-3">
                       Your progress
                     </p>
@@ -1128,7 +1135,7 @@ export default function SkinStory() {
                       {QUIZ_SECTIONS.map(s => (
                         <div key={s.id} className="flex-1 text-center">
                           <div className={cn(
-                            'w-full aspect-square rounded-xl flex items-center justify-center text-xl mb-1',
+                            'w-full aspect-square rounded-none flex items-center justify-center text-xl mb-1',
                             doneSections.has(s.id as SectionId)
                               ? 'bg-secondary'
                               : s.id === section.id
@@ -1137,7 +1144,7 @@ export default function SkinStory() {
                           )}>
                             {doneSections.has(s.id as SectionId)
                               ? <CheckCircle2 className="w-5 h-5 text-primary" />
-                              : s.emoji}
+                              : QUIZ_SECTIONS.indexOf(s) + 1}
                           </div>
                           <p className="text-xs text-muted-foreground leading-tight">{s.title.replace('Your ', '')}</p>
                         </div>
@@ -1159,9 +1166,9 @@ export default function SkinStory() {
                         <Button
                           variant="outline"
                           onClick={() => setView('landing')}
-                          className="w-full h-10 rounded-xl text-sm"
+                          className="w-full h-10 rounded-none text-sm"
                         >
-                          Take a break — progress saved
+                          Stop here. Your progress is saved
                         </Button>
                       </>
                     ) : (
@@ -1170,7 +1177,7 @@ export default function SkinStory() {
                         className="w-full bg-primary hover:bg-[hsl(var(--gold-dark))] text-white h-12 rounded text-base font-medium gap-2"
                       >
                         <Sparkles className="w-4 h-4" />
-                        See my complete Skin Story
+                        See my full results
                       </Button>
                     )}
                   </div>
@@ -1197,7 +1204,7 @@ export default function SkinStory() {
             )}
 
           </AnimatePresence>
-        </main>
+        </main>}
 
         <Footer />
       </div>

@@ -32,7 +32,7 @@ const StartHere = () => {
                 role="tab"
                 aria-selected={mode === m}
                 onClick={() => { setMode(m); setIdx(null); }}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${mode === m ? "bg-white text-[var(--m-deep)]" : "text-white hover:bg-white/10"}`}
+                className={`rounded-none px-4 py-2 text-sm font-medium transition-colors ${mode === m ? "bg-white text-[var(--m-deep)]" : "text-white hover:bg-white/10"}`}
               >
                 by {m}
               </button>
@@ -46,14 +46,14 @@ const StartHere = () => {
                 type="button"
                 aria-pressed={idx === i}
                 onClick={() => setIdx(idx === i ? null : i)}
-                className={`rounded-full border px-5 py-2.5 text-base transition-colors ${
+                className={`rounded-none border px-5 py-2.5 text-base transition-colors ${
                   idx === i ? "border-white bg-white text-[var(--m-deep)]" : "border-white/40 text-white hover:border-white"
                 }`}
               >
                 {p.label}
               </button>
             ))}
-            <button type="button" onClick={surprise} className="flex items-center gap-2 rounded-full border border-dashed border-white/60 px-5 py-2.5 text-base text-white hover:border-white">
+            <button type="button" onClick={surprise} className="flex items-center gap-2 rounded-none border border-dashed border-white/60 px-5 py-2.5 text-base text-white hover:border-white">
               <Shuffle className="h-4 w-4" /> Surprise me
             </button>
           </div>
@@ -72,11 +72,11 @@ const StartHere = () => {
               <div className="mt-3 flex flex-wrap gap-2">
                 {pick.works.map((w) =>
                   mode === "skin goal" ? (
-                    <Link key={w} to={`/ingredients?q=${encodeURIComponent(w.toLowerCase())}`} className="rounded-full bg-[var(--m-teal-light)] px-3 py-1.5 text-sm text-[var(--m-deep)] hover:bg-[var(--m-teal)] hover:text-white">
+                    <Link key={w} to={`/ingredients?q=${encodeURIComponent(w.toLowerCase())}`} className="rounded-none bg-[var(--m-teal-light)] px-3 py-1.5 text-sm text-[var(--m-deep)] hover:bg-[var(--m-teal)] hover:text-white">
                       {w}
                     </Link>
                   ) : (
-                    <span key={w} className="rounded-full bg-[var(--m-teal-light)] px-3 py-1.5 text-sm text-[var(--m-deep)]">{w}</span>
+                    <span key={w} className="rounded-none bg-[var(--m-teal-light)] px-3 py-1.5 text-sm text-[var(--m-deep)]">{w}</span>
                   ),
                 )}
               </div>

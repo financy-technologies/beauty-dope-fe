@@ -1,3 +1,4 @@
+import type { FormulaAnalysis, UnitPrice } from '@/types/formula';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '@/integrations/api/client';
 
@@ -67,6 +68,8 @@ export interface DupeForProduct {
   dupeLabel: string | null;
   sharedActives: string[];
   missingActives: string[];
+  /** one-paragraph "how they differ" from the formula comparison */
+  verdict?: string;
   dupeProduct: {
     id: string;
     name: string;
@@ -120,6 +123,9 @@ export interface ProductDetail {
   ingredientGroups: IngredientGroups;
   skinevoraScores: SkinevoraScores;
   ethics: EthicsFlags;
+  /** per-product formula reading; missing until the backend with src/formula is deployed */
+  formula?: FormulaAnalysis;
+  unitPrice?: UnitPrice | null;
   dupes: DupeForProduct[];
   reviews: ReviewSummary;
   createdAt: string;

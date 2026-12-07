@@ -17,7 +17,6 @@ interface CategorySection {
   title: string;
   key: keyof typeof breakdown;
   color: string;
-  icon: string;
 }
 
 export const IngredientCategories: React.FC<IngredientCategoriesProps> = ({
@@ -36,31 +35,26 @@ export const IngredientCategories: React.FC<IngredientCategoriesProps> = ({
       title: 'Actives',
       key: 'actives',
       color: 'bg-primary/10 border-primary/30',
-      icon: '⚡',
     },
     {
       title: 'Humectants',
       key: 'humectants',
       color: 'bg-blue-100/50 border-blue-300/30',
-      icon: '💧',
     },
     {
       title: 'Emollients',
       key: 'emollients',
       color: 'bg-amber-100/50 border-amber-300/30',
-      icon: '🧴',
     },
     {
       title: 'Preservatives',
       key: 'preservatives',
       color: 'bg-slate-100/50 border-slate-300/30',
-      icon: '🛡️',
     },
     {
-      title: 'Chelating Agents',
+      title: 'Chelating agents',
       key: 'chelatingAgents',
       color: 'bg-purple-100/50 border-purple-300/30',
-      icon: '🔗',
     },
   ];
 
@@ -71,10 +65,10 @@ export const IngredientCategories: React.FC<IngredientCategoriesProps> = ({
   return (
     <div className="space-y-2">
       <h3 className="text-lg font-semibold text-foreground mb-4">
-        Ingredient Breakdown
+        Ingredients by role
       </h3>
 
-      {categories.map(({ title, key, color, icon }) => {
+      {categories.map(({ title, key, color }) => {
         const ingredients = breakdown[key];
         const isExpanded = expanded[key];
 
@@ -85,7 +79,6 @@ export const IngredientCategories: React.FC<IngredientCategoriesProps> = ({
               className="w-full p-4 flex items-center justify-between hover:bg-black/2 transition-colors"
             >
               <div className="flex items-center gap-3 flex-1">
-                <span className="text-xl">{icon}</span>
                 <div className="text-left">
                   <h4 className="font-semibold text-foreground">{title}</h4>
                   <p className="text-sm text-muted-foreground">

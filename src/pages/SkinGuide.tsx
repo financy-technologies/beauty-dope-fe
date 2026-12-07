@@ -50,17 +50,17 @@ const GOALS: GuideGoal[] = [
     slug: "acne",
     emoji: "🎯",
     summary: "Focus on oil balance, inflammation control, and gentle barrier support.",
-    detail: "Acne happens when pores clog with dead skin cells and excess sebum, leading to bacterial overgrowth. The key is controlling oil without stripping the barrier — harsh cleansers actually trigger more oil production. Target ingredients that dissolve clogs (BHA), kill bacteria (benzoyl peroxide), and reduce inflammation (niacinamide).",
+    detail: "Acne happens when pores clog with dead skin cells and excess sebum, leading to bacterial overgrowth. The aim is to control oil without stripping the barrier, since harsh cleansers can lead to more oil. Use ingredients that dissolve clogs (BHA), kill bacteria (benzoyl peroxide), and reduce inflammation (niacinamide).",
     ingredients: [
-      { name: "Salicylic Acid", verdict: "seek", reason: "Oil-soluble BHA that penetrates pores to dissolve blackheads and whiteheads from inside" },
+      { name: "Salicylic Acid", verdict: "seek", reason: "Oil-soluble BHA that gets into pores to clear blackheads and whiteheads" },
       { name: "Niacinamide", verdict: "seek", reason: "Reduces sebum production by up to 40%, calms redness, and minimises pore appearance" },
       { name: "Azelaic Acid", verdict: "seek", reason: "Kills acne bacteria, reduces inflammation, and fades post-acne marks. Pregnancy-safe" },
-      { name: "Benzoyl Peroxide", verdict: "seek", reason: "Directly kills C. acnes bacteria — best for inflammatory acne. Start at 2.5%" },
+      { name: "Benzoyl Peroxide", verdict: "seek", reason: "Kills C. acnes bacteria. Best for inflammatory acne. Start at 2.5%" },
       { name: "Zinc", verdict: "seek", reason: "Anti-inflammatory and sebum-regulating. Look for zinc PCA in serums" },
       { name: "Centella Asiatica", verdict: "seek", reason: "Calms active breakouts and speeds healing of acne lesions" },
-      { name: "Coconut Oil", verdict: "avoid", reason: "Highly comedogenic (rating 4/5) — clogs pores and worsens acne" },
+      { name: "Coconut Oil", verdict: "avoid", reason: "Highly comedogenic (rating 4/5). Clogs pores and can worsen acne" },
       { name: "Fragrance", verdict: "avoid", reason: "Irritates inflamed skin and can trigger more breakouts" },
-      { name: "Sodium Lauryl Sulfate", verdict: "avoid", reason: "Strips skin too aggressively, causing rebound oil production" },
+      { name: "Sodium Lauryl Sulfate", verdict: "avoid", reason: "Strips skin, which can lead to more oil afterwards" },
       { name: "Isopropyl Myristate", verdict: "avoid", reason: "Comedogenic — commonly found in makeup and moisturisers" },
     ],
     amRoutine: [
@@ -86,22 +86,22 @@ const GOALS: GuideGoal[] = [
     browseQuery: "acne",
   },
   {
-    label: "Sensitive Skin",
+    label: "Sensitive skin",
     slug: "sensitive-skin",
     emoji: "🌸",
-    summary: "Keep formulas simple and prioritize calming, fragrance-free products.",
-    detail: "Sensitive skin has a compromised barrier that allows irritants to penetrate more easily, triggering redness, stinging, and reactivity. The goal is strengthening the barrier with ceramides and soothing botanicals while avoiding known irritants. Less is more — a 3-4 step routine is ideal.",
+    summary: "Keep formulas simple and choose calming, fragrance-free products.",
+    detail: "Sensitive skin has a compromised barrier that allows irritants to penetrate more easily, triggering redness, stinging, and reactivity. The goal is strengthening the barrier with ceramides and soothing botanicals while avoiding known irritants. Fewer products is better. A 3-4 step routine is enough.",
     ingredients: [
-      { name: "Centella Asiatica", verdict: "seek", reason: "Gold-standard soothing ingredient — repairs barrier, reduces redness, anti-inflammatory" },
+      { name: "Centella Asiatica", verdict: "seek", reason: "Widely used soothing ingredient. Supports the barrier, reduces redness and calms inflammation" },
       { name: "Ceramides", verdict: "seek", reason: "Replenish the lipid barrier that sensitive skin lacks, preventing moisture loss" },
       { name: "Allantoin", verdict: "seek", reason: "Extremely gentle calming agent that promotes cell regeneration" },
-      { name: "Panthenol", verdict: "seek", reason: "Vitamin B5 — deeply hydrates and soothes irritation. Great for post-procedure skin" },
-      { name: "Colloidal Oatmeal", verdict: "seek", reason: "Clinically proven to reduce itching and inflammation in reactive skin" },
-      { name: "Squalane", verdict: "seek", reason: "Lightweight oil that mimics skin's natural sebum — no irritation risk" },
-      { name: "Fragrance", verdict: "avoid", reason: "Top allergen in skincare — causes contact dermatitis and sensitisation" },
+      { name: "Panthenol", verdict: "seek", reason: "Vitamin B5. Hydrates and soothes irritation. Often used on skin after procedures" },
+      { name: "Colloidal Oatmeal", verdict: "seek", reason: "Shown in studies to reduce itching and inflammation in reactive skin" },
+      { name: "Squalane", verdict: "seek", reason: "Lightweight oil similar to skin's natural sebum. Rarely irritating" },
+      { name: "Fragrance", verdict: "avoid", reason: "One of the most common skincare allergens. Can cause contact dermatitis and sensitisation" },
       { name: "Alcohol Denat", verdict: "avoid", reason: "Strips the already compromised barrier, increasing sensitivity" },
       { name: "Essential Oils", verdict: "avoid", reason: "Contain volatile compounds that sensitise reactive skin over time" },
-      { name: "Glycolic Acid", verdict: "avoid", reason: "Too aggressive for sensitive skin — use lactic acid or PHA instead if exfoliation needed" },
+      { name: "Glycolic Acid", verdict: "avoid", reason: "Too strong for most sensitive skin. If you need to exfoliate, use lactic acid or a PHA instead" },
     ],
     amRoutine: [
       { order: 1, type: "Cleanser", product: "Cream or micellar cleanser (no foam)", tip: "Avoid water that's too hot — lukewarm only", when: "am" },
@@ -124,37 +124,37 @@ const GOALS: GuideGoal[] = [
     browseQuery: "sensitive",
   },
   {
-    label: "Dark Spots",
+    label: "Dark spots",
     slug: "dark-spots",
     emoji: "✨",
     summary: "Treat pigmentation consistently and protect skin daily from UV exposure.",
-    detail: "Hyperpigmentation occurs when melanocytes overproduce melanin in response to inflammation, hormones, or UV damage. Effective treatment requires a two-pronged approach: inhibit melanin production with brightening actives AND prevent new spots with rigorous sun protection. Results take 8-12 weeks of consistent use.",
+    detail: "Hyperpigmentation occurs when melanocytes overproduce melanin in response to inflammation, hormones, or UV damage. Treatment works on two fronts: brightening actives slow melanin production, and daily sun protection prevents new spots. Results take 8-12 weeks of consistent use.",
     ingredients: [
       { name: "Vitamin C", verdict: "seek", reason: "Inhibits tyrosinase (melanin enzyme), brightens existing spots, and provides antioxidant protection" },
       { name: "Tranexamic Acid", verdict: "seek", reason: "Blocks melanin transfer to skin cells — especially effective for melasma and hormonal pigmentation" },
       { name: "Alpha Arbutin", verdict: "seek", reason: "Gentle melanin inhibitor — safer alternative to hydroquinone with fewer side effects" },
       { name: "Niacinamide", verdict: "seek", reason: "Prevents melanin from reaching the skin surface — works well combined with other brighteners" },
       { name: "Azelaic Acid", verdict: "seek", reason: "Disrupts melanin synthesis and reduces inflammation that triggers dark spots" },
-      { name: "Kojic Acid", verdict: "seek", reason: "Potent brightener — use kojic dipalmitate for a more stable, less irritating form" },
-      { name: "Hydroquinone", verdict: "avoid", reason: "Effective but causes rebound hyperpigmentation with prolonged use. Use only under dermatologist supervision" },
+      { name: "Kojic Acid", verdict: "seek", reason: "Brightening ingredient. Kojic dipalmitate is a more stable, less irritating form" },
+      { name: "Hydroquinone", verdict: "avoid", reason: "Effective, but long-term use can cause rebound pigmentation. Use only under a dermatologist's supervision" },
       { name: "Fragrance", verdict: "avoid", reason: "Can trigger post-inflammatory hyperpigmentation in sensitised skin" },
     ],
     amRoutine: [
       { order: 1, type: "Cleanser", product: "Gentle low-pH cleanser", tip: "Avoid physical scrubs — they worsen post-inflammatory marks", when: "am" },
       { order: 2, type: "Serum", product: "Vitamin C 10-20% serum", tip: "Apply to clean, dry skin for best absorption. Wait 1 min before next step", when: "am" },
-      { order: 3, type: "Serum", product: "Niacinamide 5% (optional layer)", tip: "Can be mixed with Vitamin C despite the old myth — they work fine together", when: "am" },
+      { order: 3, type: "Serum", product: "Niacinamide 5% (optional layer)", tip: "Can be used with vitamin C. The old advice to keep them apart is outdated", when: "am" },
       { order: 4, type: "Moisturiser", product: "Lightweight moisturiser with alpha arbutin", tip: "Look for formulas that combine multiple brighteners", when: "am" },
-      { order: 5, type: "Sunscreen", product: "SPF 50+ PA++++ (reapply every 2 hours)", tip: "This is the MOST important step — UV creates new spots faster than actives can fade them", when: "am" },
+      { order: 5, type: "Sunscreen", product: "SPF 50+ PA++++ (reapply every 2 hours)", tip: "The most important step. UV creates new spots faster than actives can fade them", when: "am" },
     ],
     pmRoutine: [
       { order: 1, type: "Cleanser", product: "Oil cleanser + gentle second cleanser", tip: "Thorough SPF removal is essential — leftover SPF traps debris", when: "pm" },
-      { order: 2, type: "Treatment", product: "Tranexamic acid 2-5% or azelaic acid 10%", tip: "Alternate with retinoid on different nights for maximum brightening", when: "pm" },
+      { order: 2, type: "Treatment", product: "Tranexamic acid 2-5% or azelaic acid 10%", tip: "You can alternate with a retinoid on different nights", when: "pm" },
       { order: 3, type: "Serum", product: "Alpha arbutin 2% serum", tip: "Layer over treatment for combined brightening effect", when: "pm" },
       { order: 4, type: "Moisturiser", product: "Barrier-support night cream", tip: "Healthy barrier = less inflammation = fewer new dark spots", when: "pm" },
     ],
     proTips: [
-      "SPF is 80% of your dark spot treatment — without it, actives can't work",
-      "Results take 8-12 weeks — don't switch products too early",
+      "Sunscreen matters more than any active. Without it, actives can't keep up",
+      "Results take 8-12 weeks, so don't switch products too early",
       "Wear a hat outdoors — SPF alone isn't enough for melasma",
       "Avoid picking at spots — post-inflammatory pigmentation lasts months",
     ],
@@ -163,19 +163,19 @@ const GOALS: GuideGoal[] = [
     browseQuery: "brightening",
   },
   {
-    label: "Dry Skin",
+    label: "Dry skin",
     slug: "dry-skin",
     emoji: "💧",
     summary: "Rebuild barrier lipids and lock in hydration with low-irritation formulas.",
     detail: "Dry skin lacks both water (dehydration) and oil (dryness). The barrier is compromised, leading to increased transepidermal water loss. Treatment uses a layering strategy: humectants draw water in, emollients smooth the skin surface, and occlusives lock everything in. Avoid anything that strips the little oil your skin produces.",
     ingredients: [
-      { name: "Ceramides", verdict: "seek", reason: "Restore the lipid mortar between skin cells — the #1 ingredient for dry skin barrier repair" },
-      { name: "Hyaluronic Acid", verdict: "seek", reason: "Holds 1000x its weight in water — draws moisture into dehydrated skin layers" },
+      { name: "Ceramides", verdict: "seek", reason: "Restore the lipids between skin cells. A key ingredient for repairing a dry skin barrier" },
+      { name: "Hyaluronic Acid", verdict: "seek", reason: "Holds up to 1000x its weight in water and draws moisture into dehydrated skin" },
       { name: "Squalane", verdict: "seek", reason: "Lightweight emollient that mimics natural skin oils without feeling heavy" },
-      { name: "Glycerin", verdict: "seek", reason: "Inexpensive but powerful humectant — look for it in the first 5 ingredients" },
+      { name: "Glycerin", verdict: "seek", reason: "Inexpensive and effective humectant. Look for it in the first 5 ingredients" },
       { name: "Shea Butter", verdict: "seek", reason: "Rich occlusive that seals moisture and nourishes with vitamins A and E" },
       { name: "Panthenol", verdict: "seek", reason: "Attracts and binds moisture, soothes tightness and flaking" },
-      { name: "Alcohol Denat", verdict: "avoid", reason: "Evaporates quickly and takes skin moisture with it — extremely drying" },
+      { name: "Alcohol Denat", verdict: "avoid", reason: "Evaporates quickly and takes moisture with it. Very drying" },
       { name: "Sodium Lauryl Sulfate", verdict: "avoid", reason: "Harsh foaming agent that strips natural oils from already oil-depleted skin" },
       { name: "Salicylic Acid", verdict: "avoid", reason: "Oil-dissolving properties further deplete dry skin's limited sebum" },
       { name: "Fragrance", verdict: "avoid", reason: "Irritates the compromised barrier, increasing moisture loss" },
@@ -190,7 +190,7 @@ const GOALS: GuideGoal[] = [
     pmRoutine: [
       { order: 1, type: "Cleanser", product: "Oil or balm cleanser", tip: "Oil dissolves SPF/makeup without stripping moisture", when: "pm" },
       { order: 2, type: "Toner", product: "Same hydrating toner as AM", tip: "Multiple thin layers hydrate better than one thick layer", when: "pm" },
-      { order: 3, type: "Serum", product: "Panthenol or ceramide concentrate", tip: "Night is when barrier repair happens — feed your skin", when: "pm" },
+      { order: 3, type: "Serum", product: "Panthenol or ceramide concentrate", tip: "Much of barrier repair happens overnight", when: "pm" },
       { order: 4, type: "Moisturiser", product: "Heavy night cream or sleeping pack", tip: "Can layer facial oil on top as a final occlusive seal", when: "pm" },
     ],
     proTips: [
@@ -204,37 +204,37 @@ const GOALS: GuideGoal[] = [
     browseQuery: "dry skin",
   },
   {
-    label: "Oily Skin",
+    label: "Oily skin",
     slug: "oily-skin",
     emoji: "🫧",
     summary: "Regulate sebum without stripping the skin and causing rebound oiliness.",
-    detail: "Oily skin overproduces sebum, often due to genetics, hormones, or a damaged barrier. Counter-intuitively, aggressive cleansing and skipping moisturiser makes it worse — stripped skin overcompensates by producing even more oil. The goal is gentle sebum regulation, lightweight hydration, and non-comedogenic everything.",
+    detail: "Oily skin overproduces sebum, often due to genetics, hormones, or a damaged barrier. Harsh cleansing and skipping moisturiser often make it worse, because stripped skin can produce more oil. The goal is gentle oil control, light hydration and non-comedogenic products.",
     ingredients: [
-      { name: "Niacinamide", verdict: "seek", reason: "Clinically proven to reduce sebum production by up to 40% at 5% concentration" },
+      { name: "Niacinamide", verdict: "seek", reason: "Shown in studies to reduce sebum by up to 40% at 5% concentration" },
       { name: "Salicylic Acid", verdict: "seek", reason: "Clears excess oil from inside pores, preventing the shine-breakout cycle" },
       { name: "Zinc", verdict: "seek", reason: "Anti-inflammatory and sebum-regulating — look for zinc PCA or zinc gluconate" },
       { name: "Azelaic Acid", verdict: "seek", reason: "Controls oil, reduces acne, and doesn't disrupt barrier like stronger acids" },
       { name: "Hyaluronic Acid", verdict: "seek", reason: "Lightweight water-based hydration — gives oily skin moisture without adding oil" },
-      { name: "Coconut Oil", verdict: "avoid", reason: "Comedogenic rating 4/5 — will clog pores and make oiliness worse" },
+      { name: "Coconut Oil", verdict: "avoid", reason: "Comedogenic rating 4/5. Likely to clog pores and make oiliness worse" },
       { name: "Mineral Oil", verdict: "avoid", reason: "Heavy occlusive that traps sebum and debris in already oily pores" },
       { name: "Isopropyl Palmitate", verdict: "avoid", reason: "Commonly found in makeup — highly comedogenic" },
       { name: "Shea Butter", verdict: "avoid", reason: "Too rich for oily skin — comedogenic rating 2-3, can cause congestion" },
     ],
     amRoutine: [
       { order: 1, type: "Cleanser", product: "Gel cleanser with niacinamide (pH 5.5)", tip: "Wash for 60 seconds — not more. Over-cleansing triggers rebound oil", when: "am" },
-      { order: 2, type: "Serum", product: "Niacinamide 10% serum", tip: "This is your MVP — controls shine all day without drying", when: "am" },
-      { order: 3, type: "Moisturiser", product: "Oil-free gel moisturiser", tip: "Yes, oily skin NEEDS moisturiser — use gel or water-based formulas", when: "am" },
+      { order: 2, type: "Serum", product: "Niacinamide 10% serum", tip: "The main step for oily skin. Helps control shine without drying", when: "am" },
+      { order: 3, type: "Moisturiser", product: "Oil-free gel moisturiser", tip: "Oily skin still needs moisturiser. Use gel or water-based formulas", when: "am" },
       { order: 4, type: "Sunscreen", product: "Mattifying SPF 30+ (gel or fluid texture)", tip: "Look for silica or zinc-based mattifying SPFs", when: "am" },
     ],
     pmRoutine: [
-      { order: 1, type: "Cleanser", product: "Oil cleanser (yes, oil!)", tip: "Oil dissolves oil — this removes SPF/sebum without harsh surfactants", when: "pm" },
-      { order: 2, type: "Cleanser", product: "Same gel cleanser as AM", tip: "Double cleanse ensures pores are truly clean", when: "pm" },
+      { order: 1, type: "Cleanser", product: "Oil cleanser", tip: "Oil dissolves oil, so it removes SPF and sebum without harsh surfactants", when: "pm" },
+      { order: 2, type: "Cleanser", product: "Same gel cleanser as AM", tip: "A second cleanse removes what the first one left", when: "pm" },
       { order: 3, type: "Treatment", product: "Salicylic acid 2% or azelaic acid 10%", tip: "Use 3-4 nights per week, not every night", when: "pm" },
       { order: 4, type: "Moisturiser", product: "Lightweight gel cream", tip: "Skin repairs at night — skipping moisturiser means more oil tomorrow", when: "pm" },
     ],
     proTips: [
-      "Blotting papers > powder — powder mixes with oil and clogs pores",
-      "Don't skip moisturiser — dehydrated oily skin produces even MORE oil",
+      "Use blotting papers rather than powder, which mixes with oil and can clog pores",
+      "Don't skip moisturiser. Dehydrated oily skin can produce more oil",
       "Use oil-based cleanser at night — it removes sebum better than foaming cleansers",
       "Mattifying primers with silica help control daytime shine",
     ],
@@ -246,36 +246,36 @@ const GOALS: GuideGoal[] = [
     label: "Anti-aging",
     slug: "anti-aging",
     emoji: "⏳",
-    summary: "Combine collagen support with antioxidant defense and daily UV protection.",
-    detail: "Skin aging is driven by two forces: intrinsic (collagen loss, slower cell turnover) and extrinsic (UV damage, pollution, smoking). Retinoids are the gold standard — they boost collagen, speed turnover, and reduce wrinkles. Vitamin C provides daytime antioxidant defence. And SPF prevents 80% of visible aging.",
+    summary: "Combine collagen support, antioxidants and daily UV protection.",
+    detail: "Skin aging is driven by two forces: intrinsic (collagen loss, slower cell turnover) and extrinsic (UV damage, pollution, smoking). Retinoids have the strongest evidence: they boost collagen, speed turnover and reduce wrinkles. Vitamin C adds antioxidant protection during the day. SPF prevents 80% of visible aging.",
     ingredients: [
-      { name: "Retinol", verdict: "seek", reason: "Gold standard anti-ager — boosts collagen, speeds cell turnover, reduces wrinkles. Start low (0.3%)" },
-      { name: "Peptides", verdict: "seek", reason: "Signal skin to produce more collagen and elastin — gentler alternative to retinoids" },
-      { name: "Vitamin C", verdict: "seek", reason: "Morning antioxidant shield — neutralises free radicals before they damage collagen" },
+      { name: "Retinol", verdict: "seek", reason: "The most studied anti-aging ingredient. Boosts collagen, speeds cell turnover and reduces wrinkles. Start low (0.3%)" },
+      { name: "Peptides", verdict: "seek", reason: "Signal skin to make more collagen and elastin. A gentler alternative to retinoids" },
+      { name: "Vitamin C", verdict: "seek", reason: "Morning antioxidant. Neutralises free radicals before they damage collagen" },
       { name: "Ferulic Acid", verdict: "seek", reason: "Doubles the potency of Vitamin C and E when combined (CE Ferulic formula)" },
-      { name: "Hyaluronic Acid", verdict: "seek", reason: "Plumps fine lines by drawing water into skin — instant and cumulative effect" },
-      { name: "Bakuchiol", verdict: "seek", reason: "Plant-based retinol alternative — similar results with less irritation. Pregnancy-safe" },
+      { name: "Hyaluronic Acid", verdict: "seek", reason: "Plumps fine lines by drawing water into skin, both right away and over time" },
+      { name: "Bakuchiol", verdict: "seek", reason: "Plant-based retinol alternative with less irritation. Generally considered pregnancy-safe" },
       { name: "Fragrance", verdict: "avoid", reason: "Causes chronic low-grade inflammation that accelerates collagen breakdown" },
       { name: "Alcohol Denat", verdict: "avoid", reason: "Degrades the lipid barrier, accelerating skin dehydration and aging" },
     ],
     amRoutine: [
       { order: 1, type: "Cleanser", product: "Gentle cream or gel cleanser", tip: "Don't use anything that leaves skin feeling tight", when: "am" },
-      { order: 2, type: "Serum", product: "Vitamin C 15-20% + Ferulic acid serum", tip: "Apply to dry skin, wait 1 minute. This is your morning antioxidant shield", when: "am" },
+      { order: 2, type: "Serum", product: "Vitamin C 15-20% + Ferulic acid serum", tip: "Apply to dry skin and wait 1 minute before the next step", when: "am" },
       { order: 3, type: "Eye Cream", product: "Peptide eye cream", tip: "The under-eye area has no oil glands — it ages fastest", when: "am" },
       { order: 4, type: "Moisturiser", product: "Peptide-rich moisturiser", tip: "Peptides work all day — look for matrixyl, argireline, or copper peptides", when: "am" },
-      { order: 5, type: "Sunscreen", product: "SPF 50+ PA++++ (broad spectrum)", tip: "80% of visible aging is from UV. This is your #1 anti-aging product", when: "am" },
+      { order: 5, type: "Sunscreen", product: "SPF 50+ PA++++ (broad spectrum)", tip: "80% of visible aging is from UV. This is your most important anti-aging product", when: "am" },
     ],
     pmRoutine: [
       { order: 1, type: "Cleanser", product: "Oil or balm cleanser + gentle second cleanser", tip: "Thorough but gentle — double cleanse removes SPF completely", when: "pm" },
-      { order: 2, type: "Treatment", product: "Retinol 0.3-1% (build up gradually)", tip: "Start 2x/week, increase to nightly over 6-8 weeks. Apply to DRY skin", when: "pm" },
+      { order: 2, type: "Treatment", product: "Retinol 0.3-1% (build up gradually)", tip: "Start 2x/week and build up to nightly over 6-8 weeks. Apply to dry skin", when: "pm" },
       { order: 3, type: "Eye Cream", product: "Retinol eye cream (lower concentration)", tip: "Use a dedicated eye retinol — facial retinol is too strong for this area", when: "pm" },
       { order: 4, type: "Moisturiser", product: "Rich ceramide night cream", tip: "Retinol is drying — a rich moisturiser prevents irritation", when: "pm" },
     ],
     proTips: [
-      "Retinol + Vitamin C is fine — just use Vitamin C in AM and retinol in PM",
-      "SPF prevents more wrinkles than any serum ever will",
+      "You can use both retinol and vitamin C: vitamin C in the morning, retinol at night",
+      "Daily SPF prevents more wrinkles than any serum",
       "Start retinol at 0.3%, graduate to 0.5%, then 1% over months",
-      "Consistency beats concentration — daily 0.3% retinol > weekly 1%",
+      "Consistency matters more than strength. Daily 0.3% retinol does more than weekly 1%",
     ],
     browseCategory: "skin",
     browseSubcategory: "serum",
@@ -307,7 +307,7 @@ function IngredientRow({ ing }: { ing: GuideIngredient }) {
 
   return (
     <div
-      className={`rounded-xl border px-4 py-3 cursor-pointer transition-all hover:shadow-sm ${
+      className={`rounded-none border px-4 py-3 cursor-pointer transition-all hover:shadow-sm ${
         isSeek
           ? "border-green-200 bg-green-50/70"
           : "border-red-200 bg-red-50/70"
@@ -326,13 +326,13 @@ function IngredientRow({ ing }: { ing: GuideIngredient }) {
             variant="outline"
             className={`text-[10px] ${isSeek ? "border-green-300 text-green-700 bg-green-100" : "border-red-300 text-red-600 bg-red-100"}`}
           >
-            {isSeek ? "Seek" : "Avoid"}
+            {isSeek ? "Look for" : "Avoid"}
           </Badge>
         </div>
         <div className="flex items-center gap-2 flex-shrink-0">
           {dbInfo && !dbInfo.fungalAcneSafe && (
             <Badge variant="outline" className="text-xs border-orange-300 text-orange-600 bg-orange-50 hidden sm:flex">
-              FA Risk
+              Fungal acne risk
             </Badge>
           )}
           {dbInfo?.comedogenic && (
@@ -390,7 +390,7 @@ function RoutineStepCard({ step }: { step: RoutineStep }) {
 
 // ─── Page ────────────────────────────────────────────────────────────────────
 
-const SkinGuide = () => {
+const SkinGuide = ({ embedded = false }: { embedded?: boolean } = {}) => {
   const [searchParams] = useSearchParams();
   const [activeRoutineTab, setActiveRoutineTab] = useState<"am" | "pm">("am");
   const goalParam = searchParams.get("goal")?.toLowerCase();
@@ -408,16 +408,17 @@ const SkinGuide = () => {
     selectedGoal.browseSubcategory ? `&subcategory=${selectedGoal.browseSubcategory}` : ""
   }${selectedGoal.browseQuery ? `&q=${encodeURIComponent(selectedGoal.browseQuery)}` : ""}`;
 
+  const Main = embedded ? "div" : "main";
   return (
-    <div className="min-h-screen flex flex-col">
-      <SEO
-        title={`${selectedGoal.label} Skin Guide — Ingredients, Routine & Tips`}
-        description={`Complete ${selectedGoal.label.toLowerCase()} skincare guide: which ingredients to seek and avoid, step-by-step AM/PM routine, and expert tips. Free on Skinevora.`}
+    <div className={embedded ? "" : "min-h-screen flex flex-col"}>
+      {!embedded && <SEO
+        title={`${selectedGoal.label} guide: ingredients, routine and tips`}
+        description={`A ${selectedGoal.label.toLowerCase()} skincare guide: ingredients to look for and avoid, a step-by-step morning and night routine, and practical tips. Free on Skinevora.`}
         canonical="/skin-guide"
         keywords={`${selectedGoal.label.toLowerCase()} skincare routine, ${selectedGoal.label.toLowerCase()} ingredients, skincare guide`}
-      />
-      <Header />
-      <main className="flex-1">
+      />}
+      {!embedded && <Header />}
+      <Main className="flex-1">
 
         {/* Hero */}
         <section className="bg-gradient-hero py-16 md:py-20">
@@ -428,14 +429,14 @@ const SkinGuide = () => {
               transition={{ duration: 0.5 }}
               className="mx-auto max-w-3xl text-center"
             >
-              <p className="dt-section-label mb-2">Skin Guide</p>
+              <p className="dt-section-label mb-2">Skin guide</p>
               <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-                Your complete guide to
+                A guide to
                 <br />
                 <span>{selectedGoal.label.toLowerCase()} care</span>
               </h1>
               <p className="mx-auto mt-5 max-w-xl text-base text-muted-foreground">
-                Ingredients to seek & avoid, a step-by-step AM/PM routine, and dermatologist-backed tips — all tailored to {selectedGoal.label.toLowerCase()}.
+                Ingredients to look for and avoid, a step-by-step morning and night routine, and practical tips for {selectedGoal.label.toLowerCase()}.
               </p>
             </motion.div>
           </div>
@@ -448,14 +449,13 @@ const SkinGuide = () => {
               {GOALS.map((goal) => (
                 <Link
                   key={goal.slug}
-                  to={`/skin-guide?goal=${goal.slug}`}
-                  className={`rounded-full border px-4 py-2 text-sm font-medium transition-all ${
+                  to={`/skin-story?tab=guide&goal=${goal.slug}`}
+                  className={`rounded-none border px-4 py-2 text-sm font-medium transition-all ${
                     selectedGoal.slug === goal.slug
                       ? "border-primary/40 bg-primary/10 text-primary shadow-sm"
                       : "border-border bg-card text-foreground/80 hover:border-primary/30 hover:text-primary"
                   }`}
                 >
-                  <span className="mr-1.5">{goal.emoji}</span>
                   {goal.label}
                 </Link>
               ))}
@@ -477,8 +477,8 @@ const SkinGuide = () => {
               >
 
                 {/* Overview */}
-                <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
-                  <h2 className="font-display text-2xl font-semibold tracking-tight">{selectedGoal.emoji} Understanding {selectedGoal.label}</h2>
+                <div className="rounded-none border border-border bg-card p-6 md:p-8">
+                  <h2 className="font-display text-2xl font-semibold tracking-tight">Understanding {selectedGoal.label.toLowerCase()}</h2>
                   <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{selectedGoal.detail}</p>
                 </div>
 
@@ -487,7 +487,7 @@ const SkinGuide = () => {
                   <div className="flex items-center gap-2 mb-5">
                     <FlaskConical className="h-5 w-5 text-primary" />
                     <h2 className="font-display text-xl font-semibold text-foreground">
-                      Ingredients for {selectedGoal.label}
+                      Ingredients for {selectedGoal.label.toLowerCase()}
                     </h2>
                   </div>
 
@@ -497,7 +497,7 @@ const SkinGuide = () => {
                       <div className="flex items-center gap-2 mb-3">
                         <CheckCircle2 className="h-4 w-4 text-green-600" />
                         <h3 className="text-sm font-semibold text-green-700">
-                          Ingredients to Seek ({seekIngredients.length})
+                          Ingredients to look for ({seekIngredients.length})
                         </h3>
                       </div>
                       <div className="space-y-2">
@@ -512,7 +512,7 @@ const SkinGuide = () => {
                       <div className="flex items-center gap-2 mb-3">
                         <ShieldAlert className="h-4 w-4 text-red-500" />
                         <h3 className="text-sm font-semibold text-red-600">
-                          Ingredients to Avoid ({avoidIngredients.length})
+                          Ingredients to avoid ({avoidIngredients.length})
                         </h3>
                       </div>
                       <div className="space-y-2">
@@ -529,12 +529,12 @@ const SkinGuide = () => {
                   <div className="flex items-center gap-2 mb-5">
                     <Sparkles className="h-5 w-5 text-primary" />
                     <h2 className="font-display text-xl font-semibold text-foreground">
-                      Your {selectedGoal.label} Routine
+                      A routine for {selectedGoal.label.toLowerCase()}
                     </h2>
                   </div>
 
                   {/* AM / PM tabs */}
-                  <div className="flex gap-1 rounded-xl border border-border bg-secondary p-1 mb-5 max-w-xs">
+                  <div className="flex gap-1 rounded-none border border-border bg-secondary p-1 mb-5 max-w-xs">
                     {(["am", "pm"] as const).map((tab) => (
                       <button
                         key={tab}
@@ -548,7 +548,7 @@ const SkinGuide = () => {
                       >
                         {tab === "am" ? <Sun className="h-4 w-4 text-amber-500" /> : <Moon className="h-4 w-4 text-indigo-500" />}
                         {tab === "am" ? "Morning" : "Night"}
-                        <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                        <span className={`rounded-none px-1.5 py-0.5 text-[10px] font-bold ${
                           activeRoutineTab === tab ? "bg-primary/10 text-primary" : "bg-secondary text-muted-foreground"
                         }`}>
                           {tab === "am" ? selectedGoal.amRoutine.length : selectedGoal.pmRoutine.length}
@@ -565,7 +565,7 @@ const SkinGuide = () => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
                       transition={{ duration: 0.2 }}
-                      className="rounded-2xl border border-border bg-card p-5 md:p-6"
+                      className="rounded-none border border-border bg-card p-5 md:p-6"
                     >
                       <div className="flex items-center gap-2 mb-4">
                         {activeRoutineTab === "am" ? (
@@ -574,7 +574,7 @@ const SkinGuide = () => {
                           <Moon className="h-5 w-5 text-indigo-500" />
                         )}
                         <h3 className="font-display text-lg font-semibold text-foreground">
-                          {activeRoutineTab === "am" ? "Morning Routine" : "Night Routine"}
+                          {activeRoutineTab === "am" ? "Morning routine" : "Night routine"}
                         </h3>
                       </div>
                       <div className="space-y-4">
@@ -583,29 +583,16 @@ const SkinGuide = () => {
                         ))}
                       </div>
 
-                      <div className="mt-5 pt-4 border-t border-border">
-                        <Link
-                          to="/routine-builder"
-                          className="inline-flex items-center gap-2 rounded bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
-                        >
-                          <Sparkles className="h-4 w-4" />
-                          Build This Routine with Your Products
-                          <ArrowRight className="h-4 w-4" />
-                        </Link>
-                        <p className="text-xs text-muted-foreground mt-2">
-                          Open the Routine Builder to search and add specific products for each step above.
-                        </p>
-                      </div>
                     </motion.div>
                   </AnimatePresence>
                 </div>
 
                 {/* ── Pro Tips ────────────────────────────────────────────── */}
-                <div className="rounded-2xl border border-border bg-card p-5 md:p-6">
+                <div className="rounded-none border border-border bg-card p-5 md:p-6">
                   <div className="flex items-center gap-2 mb-4">
                     <Sparkles className="h-5 w-5 text-primary" />
                     <h2 className="font-display text-lg font-semibold text-foreground">
-                      Pro Tips for {selectedGoal.label}
+                      Tips for {selectedGoal.label.toLowerCase()}
                     </h2>
                   </div>
                   <div className="space-y-2.5">
@@ -624,18 +611,18 @@ const SkinGuide = () => {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Link
                     to={browseUrl}
-                    className="rounded-2xl border border-border bg-card p-5 hover:border-primary/30 hover:shadow-sm transition-all group"
+                    className="rounded-none border border-border bg-card p-5 hover:border-primary/30 hover:shadow-sm transition-all group"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-none bg-primary/10">
                         <Search className="h-5 w-5 text-primary" />
                       </div>
                       <div>
                         <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
-                          Browse {selectedGoal.label} Products
+                          Browse products for {selectedGoal.label.toLowerCase()}
                         </p>
                         <p className="text-xs text-muted-foreground">
-                          Find products suited for {selectedGoal.label.toLowerCase()} with dupes
+                          Products suited to {selectedGoal.label.toLowerCase()}, with cheaper matches
                         </p>
                       </div>
                       <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary ml-auto transition-colors" />
@@ -643,18 +630,18 @@ const SkinGuide = () => {
                   </Link>
                   <Link
                     to="/ingredient-analyzer"
-                    className="rounded-2xl border border-border bg-card p-5 hover:border-primary/30 hover:shadow-sm transition-all group"
+                    className="rounded-none border border-border bg-card p-5 hover:border-primary/30 hover:shadow-sm transition-all group"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-none bg-primary/10">
                         <FlaskConical className="h-5 w-5 text-primary" />
                       </div>
                       <div>
                         <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
-                          Check a Product's Ingredients
+                          Check a product's ingredients
                         </p>
                         <p className="text-xs text-muted-foreground">
-                          Paste any ingredient list to see if it's right for {selectedGoal.label.toLowerCase()}
+                          Paste an ingredient list to see if it suits {selectedGoal.label.toLowerCase()}
                         </p>
                       </div>
                       <ArrowRight className="h-4 w-4 text-muted-foreground group-hover:text-primary ml-auto transition-colors" />
@@ -663,7 +650,7 @@ const SkinGuide = () => {
                 </div>
 
                 <p className="text-xs text-muted-foreground text-center">
-                  This guide is for educational purposes. Consult a dermatologist for personalised advice.
+                  This guide is general information, not medical advice. Patch test new products and see a dermatologist for advice on your skin.
                 </p>
 
               </motion.div>
@@ -671,8 +658,8 @@ const SkinGuide = () => {
           </div>
         </section>
 
-      </main>
-      <Footer />
+      </Main>
+      {!embedded && <Footer />}
     </div>
   );
 };

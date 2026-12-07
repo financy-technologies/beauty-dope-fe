@@ -11,7 +11,7 @@ import { Eye, EyeOff, Sparkles, ShieldCheck, Star } from "lucide-react";
 
 const PERKS = [
   { icon: Star,         text: "Save your favourite dupes" },
-  { icon: ShieldCheck,  text: "Ingredient-verified matches" },
+  { icon: ShieldCheck,  text: "Matches based on the ingredient list" },
   { icon: Sparkles,     text: "Personalised recommendations" },
 ];
 
@@ -46,7 +46,7 @@ const Auth = () => {
       navigate("/");
     } catch (err: any) {
       toast({
-        title: isLogin ? "Login failed" : "Registration failed",
+        title: isLogin ? "Sign-in failed" : "Couldn't create your account",
         description: err.message || "Please try again",
         variant: "destructive",
       });
@@ -62,7 +62,7 @@ const Auth = () => {
         await signInWithGoogle(tokenResponse.access_token);
         toast({
           title: "Signed in with Google",
-          description: "Welcome to Skinevora!",
+          description: "Welcome to Skinevora.",
         });
         navigate("/");
       } catch (err: any) {
@@ -97,10 +97,10 @@ const Auth = () => {
   return (
     <div className="min-h-screen flex bg-background">
       <SEO
-        title={isLogin ? "Sign In" : "Create Account"}
+        title={isLogin ? "Sign in" : "Create account"}
         description={
           isLogin
-            ? "Sign in to your Skinevora account to access your saved favourites and dupe recommendations."
+            ? "Sign in to your Skinevora account to see your saved favourites and dupe recommendations."
             : "Create a free Skinevora account to save your favourite dupes and submit reviews."
         }
         noIndex
@@ -121,11 +121,11 @@ const Auth = () => {
         <div className="relative space-y-8">
           <div>
             <h2 className="font-display text-4xl font-semibold leading-tight text-white">
-              Luxury skincare.<br />
-              <span className="text-white/70 italic">Half the price.</span>
+              Same formula.<br />
+              <span className="text-white/70 italic">Lower price.</span>
             </h2>
             <p className="mt-4 text-base text-white/60 leading-relaxed max-w-xs">
-              Discover ingredient-verified dupes for your favourite luxury products — curated by science, loved by thousands.
+              See what's inside the products you use, and find cheaper ones with the same formula.
             </p>
           </div>
 
@@ -144,7 +144,7 @@ const Auth = () => {
 
         {/* Bottom quote */}
         <p className="relative text-xs text-white/40">
-          Trusted by 10,000+ beauty lovers
+          Used by 10,000+ people
         </p>
       </div>
 
@@ -163,8 +163,8 @@ const Auth = () => {
             </h1>
             <p className="mt-1.5 text-sm font-body text-muted-foreground">
               {isLogin
-                ? "Sign in to access your favourites and reviews"
-                : "Join thousands finding luxury dupes for less"}
+                ? "Sign in to see your saved products and reviews."
+                : "Save products, compare formulas and write reviews."}
             </p>
           </div>
 
@@ -200,11 +200,11 @@ const Auth = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             {!isLogin && (
               <div className="space-y-1.5">
-                <Label htmlFor="displayName" className="text-sm font-medium">Display Name</Label>
+                <Label htmlFor="displayName" className="text-sm font-medium">Display name</Label>
                 <Input
                   id="displayName"
                   type="text"
-                  placeholder="Beauty Lover"
+                  placeholder="Your name"
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   className="h-11"
@@ -266,7 +266,7 @@ const Auth = () => {
                   <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />
                   Please wait…
                 </span>
-              ) : isLogin ? "Sign In" : "Create Account"}
+              ) : isLogin ? "Sign in" : "Create account"}
             </Button>
           </form>
 

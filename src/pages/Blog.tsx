@@ -18,7 +18,7 @@ const BLOG_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "Blog",
   "name": "Skinevora Blog",
-  "description": "Science-backed skincare guides, ingredient explainers and practical routine tips.",
+  "description": "Skincare guides, ingredient explainers and practical routine advice.",
   "url": "https://skinevora.com/blog",
   "publisher": {
     "@type": "Organization",
@@ -79,8 +79,8 @@ const Blog = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <SEO
-        title="The Skin Edit — Ingredient Guides & Routines"
-        description="Science-backed skincare guides, ingredient deep dives, and practical routine tips from Skinevora's editorial team."
+        title="The Skin Edit: ingredient guides and routines"
+        description="Ingredient explainers, skincare guides and practical routine advice from Skinevora."
         canonical="/blog"
         ogType="website"
         jsonLd={BLOG_JSON_LD}
@@ -101,7 +101,7 @@ const Blog = () => {
                 The Skin Edit
               </h1>
               <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-                Ingredient deep dives, routine frameworks, and science-backed guidance — written to help you make better decisions with confidence.
+                Ingredient explainers, routine guides and practical advice to help you decide what to buy and how to use it.
               </p>
 
               {/* Search */}
@@ -124,9 +124,9 @@ const Blog = () => {
             <div className="mx-auto max-w-5xl">
               {isLoading ? (
                 <div className="space-y-6">
-                  <Skeleton className="h-56 w-full rounded-2xl" />
+                  <Skeleton className="h-56 w-full rounded-none" />
                   <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                    {[0, 1, 2].map((i) => <Skeleton key={i} className="h-64 rounded-xl" />)}
+                    {[0, 1, 2].map((i) => <Skeleton key={i} className="h-64 rounded-none" />)}
                   </div>
                 </div>
               ) : isError ? (
@@ -153,7 +153,7 @@ const Blog = () => {
                     transition={{ duration: 0.4 }}
                     className="mb-10"
                   >
-                    <Link to={`/blog/${filtered[0].slug}`} className="group block rounded-2xl border border-border bg-card overflow-hidden hover:border-primary/30 transition-colors">
+                    <Link to={`/blog/${filtered[0].slug}`} className="group block rounded-none border border-border bg-card overflow-hidden hover:border-primary/30 transition-colors">
                       <div className="flex flex-col md:flex-row">
                         {/* Cover */}
                         <Cover
@@ -199,7 +199,7 @@ const Blog = () => {
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.4, delay: i * 0.08 }}
                         >
-                          <Link to={`/blog/${post.slug}`} className="group block rounded-xl border border-border bg-card overflow-hidden hover:border-primary/30 transition-colors h-full">
+                          <Link to={`/blog/${post.slug}`} className="group block rounded-none border border-border bg-card overflow-hidden hover:border-primary/30 transition-colors h-full">
                             {/* Cover */}
                             <Cover
                               post={post}

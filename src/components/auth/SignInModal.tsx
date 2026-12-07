@@ -23,9 +23,9 @@ export function useSignInModal() {
 
 // ─── Perks ────────────────────────────────────────────────────────────────────
 const PERKS = [
-  { icon: Star,        text: "Save & track your favourite dupes" },
+  { icon: Star,        text: "Save the products and dupes you want to come back to" },
   { icon: ShieldCheck, text: "Ingredient-verified comparisons" },
-  { icon: Sparkles,    text: "Personalised skin recommendations" },
+  { icon: Sparkles,    text: "Recommendations matched to your skin" },
 ];
 
 // ─── Modal inner content ──────────────────────────────────────────────────────
@@ -40,7 +40,7 @@ function ModalContent({ reason, onClose }: { reason: string; onClose: () => void
       setLoading(true);
       try {
         await signInWithGoogle(tokenResponse.access_token);
-        toast({ title: "Signed in!", description: "Welcome to Skinevora." });
+        toast({ title: "Signed in", description: "Welcome to Skinevora." });
         onClose();
       } catch (err: any) {
         toast({
@@ -77,7 +77,7 @@ function ModalContent({ reason, onClose }: { reason: string; onClose: () => void
 
       <h2 className="text-xl font-semibold text-foreground leading-snug">{reason}</h2>
       <p className="mt-2 text-sm text-muted-foreground max-w-xs">
-        Join thousands of beauty lovers finding luxury dupes for less.
+        A free account lets you save products and compare formulas.
       </p>
 
       <ul className="mt-5 mb-6 w-full space-y-2.5 text-left">
@@ -129,7 +129,7 @@ function ModalContent({ reason, onClose }: { reason: string; onClose: () => void
       <p className="mt-4 text-[11px] text-muted-foreground/60 leading-relaxed">
         By continuing you agree to our{" "}
         <a href="/terms" className="underline hover:text-foreground">Terms</a> &amp;{" "}
-        <a href="/privacy" className="underline hover:text-foreground">Privacy Policy</a>.
+        <a href="/privacy" className="underline hover:text-foreground">Privacy policy</a>.
       </p>
     </div>
   );
@@ -148,10 +148,10 @@ export function GuestWall({ reason }: { reason?: string }) {
           {reason ?? "Sign in required"}
         </h2>
         <p className="text-sm text-muted-foreground">
-          Create a free account to unlock this page.
+          Create a free account to see this page.
         </p>
         <Button className="w-full" onClick={() => openSignIn(reason)}>
-          Sign In
+          Sign in
         </Button>
       </div>
     </div>
@@ -168,7 +168,7 @@ function OneTapHandler() {
     onSuccess: async (credentialResponse) => {
       try {
         await signInWithGoogle(credentialResponse.credential!);
-        toast({ title: "Signed in!", description: "Welcome to Skinevora." });
+        toast({ title: "Signed in", description: "Welcome to Skinevora." });
         // Navigate to home — the current page may be /login or a guest-walled page
         navigate("/", { replace: true });
       } catch {
@@ -199,7 +199,7 @@ export function SignInModalProvider({ children }: { children: ReactNode }) {
       <OneTapHandler />
 
       <Dialog open={open} onOpenChange={(v) => { if (!v) setOpen(false); }}>
-        <DialogContent className="sm:max-w-sm p-6 rounded-2xl">
+        <DialogContent className="sm:max-w-sm p-6 rounded-none">
           {open && <ModalContent reason={reason} onClose={closeSignIn} />}
         </DialogContent>
       </Dialog>

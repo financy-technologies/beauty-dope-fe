@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Search, User, Heart, Menu, X, LogOut, FlaskConical, ChevronDown, GitCompareArrows, Sparkles, Gift, Activity, Zap } from "lucide-react";
+import { Search, User, Heart, Menu, X, LogOut, FlaskConical, ChevronDown, GitCompareArrows, Sparkles, Gift, Activity } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { motion, AnimatePresence } from "framer-motion";
@@ -15,13 +15,9 @@ import {
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 const TOOLS = [
-  { name: "Skin Story",             href: "/skin-story",           icon: Activity,         desc: "Deep personalised skin analysis" },
-  { name: "Dupe Finder",            href: "/dupes",                icon: Zap,              desc: "Find similar alternatives" },
-  { name: "Ingredient Analyzer",    href: "/ingredient-analyzer",  icon: FlaskConical,     desc: "Decode any ingredient list" },
-  { name: "Compare Products",       href: "/compare",              icon: GitCompareArrows, desc: "Side-by-side comparison" },
-  { name: "Ingredients Database",   href: "/ingredients",          icon: Search,           desc: "Browse skincare ingredients" },
-  { name: "Routine Builder",        href: "/routine-builder",      icon: Sparkles,         desc: "Build AM/PM routine" },
-  { name: "Skin Guide",             href: "/skin-guide",           icon: Sparkles,         desc: "Goal-based guidance" },
+  { name: "Skin Story",             href: "/skin-story",           icon: Activity,         desc: "Skin analysis, guides by goal and the ingredient index" },
+  { name: "Ingredient analyzer",    href: "/ingredient-analyzer",  icon: FlaskConical,     desc: "Check what any ingredient list contains" },
+  { name: "Compare products",       href: "/compare",              icon: GitCompareArrows, desc: "Two products, side by side" },
 ];
 
 /* ── Global Search Overlay ───────────────────────────────────────────────── */
@@ -59,7 +55,7 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -12 }}
         transition={{ duration: 0.2 }}
-        className="w-full max-w-xl rounded-2xl border border-border bg-card shadow-elevated overflow-hidden"
+        className="w-full max-w-xl rounded-none border border-border bg-card shadow-elevated overflow-hidden"
       >
         <form onSubmit={handleSubmit} className="flex items-center gap-3 px-4 py-3 border-b border-border">
           <Search className="h-5 w-5 text-muted-foreground flex-shrink-0" />
@@ -87,7 +83,7 @@ function SearchOverlay({ onClose }: { onClose: () => void }) {
             {[
               { label: "Browse all skincare dupes", href: "/browse?category=skin" },
               { label: "Browse all makeup dupes",   href: "/browse?category=makeup" },
-              { label: "Top trending dupes",        href: "/browse?sort=trending" },
+              { label: "Ingredient index",          href: "/skin-story?tab=ingredients" },
               { label: "Blog & ingredient guides",  href: "/blog" },
             ].map(({ label, href }) => (
               <Link
@@ -126,7 +122,6 @@ const Header = () => {
     { name: "Skincare",  href: "/browse?category=skin" },
     { name: "Makeup",    href: "/browse?category=makeup" },
     { name: "Skin Edit",  href: "/blog" },
-    { name: "Trending",  href: "/browse?sort=trending" },
   ];
 
   const handleSignOut = async () => {
@@ -152,11 +147,11 @@ const Header = () => {
         {searchOpen && <SearchOverlay onClose={() => setSearchOpen(false)} />}
       </AnimatePresence>
 
-      <header className={`sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 transition-[border-color,box-shadow,backdrop-filter] duration-200 ${scrolled ? "border-border shadow-soft backdrop-blur-lg" : "border-border/50"}`}>
-        <div className="container flex h-16 items-center justify-between px-4 md:px-6">
+      <header className={`sticky top-0 z-50 w-full border-b-[1.5px] bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 transition-[border-color,box-shadow,backdrop-filter] duration-200 ${scrolled ? "border-foreground backdrop-blur-lg" : "border-foreground"}`}>
+        <div className="mx-auto flex h-16 max-w-[88rem] items-center justify-between px-4 md:h-[4.5rem] md:px-10">
           {/* Logo */}
           <Link to="/" className="flex items-center">
-            <img src="/skinevora_final.png" alt="Skinevora" width={128} height={56} className="h-14 w-auto object-contain" />
+            <span className="text-[1.7rem] font-extrabold leading-none tracking-[-0.05em] text-foreground" aria-label="Skinevora">skinevora<span className="text-[var(--dt-cobalt)]">.</span></span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -166,7 +161,7 @@ const Header = () => {
               <Link
                 key={link.name}
                 to={link.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="text-sm font-medium text-foreground transition-colors hover:text-[var(--dt-cobalt)]"
               >
                 {link.name}
               </Link>
@@ -175,17 +170,17 @@ const Header = () => {
             {/* Haircare link */}
             <Link
               to="/browse?category=hair"
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="text-sm font-medium text-foreground transition-colors hover:text-[var(--dt-cobalt)]"
             >
               Haircare
             </Link>
 
-            {/* Remaining nav links (Blog, Trending) */}
+            {/* Remaining nav links */}
             {navLinks.slice(2).map((link) => (
               <Link
                 key={link.name}
                 to={link.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="text-sm font-medium text-foreground transition-colors hover:text-[var(--dt-cobalt)]"
               >
                 {link.name}
               </Link>
@@ -194,7 +189,7 @@ const Header = () => {
             {/* Tools dropdown */}
             <DropdownMenu open={toolsOpen} onOpenChange={setToolsOpen}>
               <DropdownMenuTrigger asChild>
-                <button className="flex items-center gap-1 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground outline-none">
+                <button className="flex items-center gap-1 text-sm font-medium text-foreground transition-colors hover:text-[var(--dt-cobalt)] outline-none">
                   Tools
                   <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${toolsOpen ? "rotate-180" : ""}`} />
                 </button>
@@ -203,8 +198,8 @@ const Header = () => {
                 {TOOLS.map(({ name, href, icon: Icon, desc }) => (
                   <DropdownMenuItem key={href} asChild>
                     <Link to={href} className="flex items-start gap-3 px-2 py-2.5 cursor-pointer rounded-lg">
-                      <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                        <Icon className="h-4 w-4 text-primary" />
+                      <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center bg-[var(--dt-dupe-soft)]">
+                        <Icon className="h-4 w-4 text-[var(--dt-cobalt)]" />
                       </div>
                       <div>
                         <p className="text-sm font-medium text-foreground">{name}</p>
@@ -256,7 +251,7 @@ const Header = () => {
                   <DropdownMenuItem asChild>
                     <Link to="/profile" className="cursor-pointer">
                       <User className="mr-2 h-4 w-4" />
-                      My Profile
+                      Profile
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
@@ -274,7 +269,7 @@ const Header = () => {
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={handleSignOut} className="cursor-pointer text-destructive">
                     <LogOut className="mr-2 h-4 w-4" />
-                    Sign Out
+                    Sign out
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -374,14 +369,14 @@ const Header = () => {
                       </Button>
                       <Button size="sm" className="w-full" onClick={() => { handleSignOut(); setIsMenuOpen(false); }}>
                         <LogOut className="h-4 w-4 mr-2" />
-                        Sign Out
+                        Sign out
                       </Button>
                     </>
                   ) : (
                     <Button size="sm" className="flex-1" asChild>
                       <Link to="/login" onClick={() => setIsMenuOpen(false)}>
                         <User className="h-4 w-4 mr-2" />
-                        Sign In
+                        Sign in
                       </Link>
                     </Button>
                   )}

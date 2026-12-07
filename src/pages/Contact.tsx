@@ -20,21 +20,21 @@ const CHANNELS = [
   {
     icon: Twitter,
     title: "X (Twitter)",
-    description: "DMs open for quick questions and feedback.",
+    description: "Message us with quick questions or feedback.",
     value: "@skinevora",
     href: "https://x.com/skinevora",
   },
   {
     icon: Linkedin,
     title: "LinkedIn",
-    description: "Follow us for brand news, partnerships and updates.",
+    description: "Company news and updates.",
     value: "Skinevora",
     href: "https://www.linkedin.com/company/skinevora/",
   },
   {
     icon: MessageSquare,
     title: "Instagram",
-    description: "Tag us in your dupe finds and skincare wins.",
+    description: "Tag us when you find a dupe that works for you.",
     value: "@skinevora",
     href: "https://www.instagram.com/skinevora/",
   },
@@ -63,7 +63,7 @@ const Contact = () => {
     <div className="min-h-screen flex flex-col">
       <SEO
         title="Contact Us"
-        description="Get in touch with the Skinevora team. Report a bug, suggest a dupe, or ask about partnerships — we'd love to hear from you."
+        description="Contact the Skinevora team to report a bug, suggest a dupe or ask about partnerships."
         canonical="/contact"
       />
       <Header />
@@ -78,10 +78,10 @@ const Contact = () => {
             >
               <p className="dt-section-label mb-2">Get in touch</p>
               <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-                We'd love to hear from you
+                Contact us
               </h1>
               <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-                Whether you've found a great dupe, spotted a bug, or want to partner with us — reach out.
+                Tell us about a dupe we've missed, a bug you've found, or a partnership you'd like to discuss.
               </p>
             </motion.div>
           </div>
@@ -95,8 +95,8 @@ const Contact = () => {
               <div className="space-y-6">
                 <h2 className="font-display text-2xl font-semibold tracking-tight">Other ways to reach us</h2>
                 {CHANNELS.map((c) => (
-                  <div key={c.title} className="flex gap-4 rounded-2xl border border-border bg-card p-5">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+                  <div key={c.title} className="flex gap-4 rounded-none border border-border bg-card p-5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none bg-primary/10">
                       <c.icon className="h-5 w-5 text-primary" />
                     </div>
                     <div>
@@ -120,7 +120,7 @@ const Contact = () => {
               </div>
 
               {/* Form */}
-              <div className="rounded-2xl border border-border bg-card p-6 md:p-8 shadow-soft">
+              <div className="rounded-none border border-border bg-card p-6 md:p-8 shadow-soft">
                 <h2 className="font-display text-2xl font-semibold tracking-tight mb-6">Send a message</h2>
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -144,7 +144,7 @@ const Contact = () => {
                       required
                       {...field("message")}
                       rows={5}
-                      placeholder="Tell us more..."
+                      placeholder="Your message"
                       className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring resize-none"
                     />
                   </div>

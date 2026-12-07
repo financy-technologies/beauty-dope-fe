@@ -396,10 +396,10 @@ export const QUIZ_SECTIONS: QuizSection[] = [
   // ══════════════════════════════════════════════════════════════════════════
   {
     id: 'biology',
-    title: 'Your Biology',
-    tagline: 'The inside story',
+    title: 'Health and lifestyle',
+    tagline: 'Sleep, stress, diet and hormones',
     description:
-      "Your skin is a mirror of what's happening inside. Sleep, stress, diet, and hormones all shape how your skin looks and behaves — and knowing this lets us give you recommendations that actually work.",
+      "Sleep, stress, diet and hormones all affect how your skin looks and behaves. Your answers here shape the recommendations.",
     emoji: '🧬',
     gradient: 'from-violet-50 to-purple-50',
     estimatedMinutes: 5,
@@ -408,9 +408,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 1.1 Sleep & Recovery ─────────────────────────────────────────────
       {
         id: 'sleep_recovery',
-        title: 'Sleep & Recovery',
+        title: 'Sleep',
         description:
-          'Your skin repairs itself while you sleep. This section helps us understand how well your body gets to do that work.',
+          'Skin repairs itself overnight. These questions cover how much and how well you sleep.',
         questions: [
           {
             id: 'sleep_hours',
@@ -464,9 +464,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 1.2 Stress & Gut Health ───────────────────────────────────────────
       {
         id: 'stress_gut',
-        title: 'Stress & Gut Health',
+        title: 'Stress and gut health',
         description:
-          'Stress and digestion are two of the biggest — and most overlooked — drivers of skin issues like acne, dullness, and inflammation.',
+          'Stress and digestion can both play a part in acne, dullness and inflammation.',
         questions: [
           {
             id: 'stress_frequency',
@@ -531,9 +531,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 1.3 Diet & Nutrition ──────────────────────────────────────────────
       {
         id: 'diet_nutrition',
-        title: 'Diet & Nutrition',
+        title: 'Diet',
         description:
-          'What you eat shows up on your skin — sugar, dairy, and hydration levels directly affect breakouts, dullness, and skin texture.',
+          'For some people, sugar, dairy and how much water they drink affect breakouts, dullness and texture.',
         questions: [
           {
             id: 'diet_type',
@@ -611,9 +611,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 1.4 Hormonal Health ───────────────────────────────────────────────
       {
         id: 'hormonal',
-        title: 'Hormonal Health',
+        title: 'Hormones',
         description:
-          'Hormones are one of the most powerful forces behind acne, hair fall, oiliness, and pigmentation. This section is optional but gives us much deeper insight.',
+          'Hormones play a large part in acne, hair fall, oiliness and pigmentation. This section is optional.',
         questions: [
           {
             id: 'hormonal_acne',
@@ -670,9 +670,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 1.5 Body Constitution ─────────────────────────────────────────────
       {
         id: 'body_constitution',
-        title: 'Body Constitution',
+        title: 'Body type',
         description:
-          'Your body type and how it responds to seasons and temperature are subtle but powerful indicators of your internal balance.',
+          'How your body responds to seasons and temperature.',
         questions: [
           {
             id: 'body_temperature',
@@ -714,9 +714,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 1.6 Lifestyle & Environment ───────────────────────────────────────
       {
         id: 'lifestyle_environment',
-        title: 'Lifestyle & Environment',
+        title: 'Lifestyle and environment',
         description:
-          'Your daily environment, habits, and exposure levels directly affect how fast your skin ages, how congested it gets, and how well products work for you.',
+          'Sun, pollution and daily habits affect how skin ages, how congested it gets and how products work.',
         questions: [
           {
             id: 'exercise_frequency',
@@ -763,9 +763,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
   {
     id: 'skin',
     title: 'Your Skin',
-    tagline: 'Know exactly what you\'re working with',
+    tagline: 'Type, sensitivity and concerns',
     description:
-      'We go beyond "dry or oily" — understanding your barrier, sensitivity, and existing routine helps us find products that truly work for you.',
+      'Beyond dry or oily: your barrier, sensitivity and current routine all affect which products suit you.',
     emoji: '✨',
     gradient: 'from-rose-50 to-pink-50',
     estimatedMinutes: 7,
@@ -774,7 +774,7 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 2.1 Skin Type ─────────────────────────────────────────────────────
       {
         id: 'skin_type_id',
-        title: 'Skin Type',
+        title: 'Skin type',
         description:
           "The foundation of everything. How your skin behaves on its own — without any products — tells us more than any ingredient list ever could.",
         questions: [
@@ -840,9 +840,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 2.2 Sensitivity & Reactivity ──────────────────────────────────────
       {
         id: 'sensitivity',
-        title: 'Sensitivity & Reactivity',
+        title: 'Sensitivity',
         description:
-          'Some skin is naturally reactive — it flushes, stings, or breaks out in response to products, weather, or stress. Knowing this helps us filter out anything that could trigger your skin.',
+          'Some skin flushes, stings or breaks out in response to products, weather or stress. Knowing this helps us flag ingredients that may set it off.',
         questions: [
           {
             id: 'product_reaction',
@@ -896,9 +896,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 2.3 Skin Concerns & Goals ─────────────────────────────────────────
       {
         id: 'concerns',
-        title: 'Skin Concerns & Goals',
+        title: 'Concerns and goals',
         description:
-          'This is your skin on your terms — what bothers you most and what you most want to change.',
+          'What bothers you most, and what you want to change.',
         questions: [
           {
             id: 'skin_overall',
@@ -950,9 +950,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 2.4 Acne Deep Dive (conditional) ─────────────────────────────────
       {
         id: 'acne_dive',
-        title: 'Acne Deep Dive',
+        title: 'Acne',
         description:
-          'Acne is not one size fits all. Where it appears, when it appears, and how it heals all point to very different causes — and very different solutions.',
+          'Where acne appears, when it appears and how it heals point to different causes, and different treatments.',
         questions: [
           {
             id: 'breakout_frequency',
@@ -1021,9 +1021,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 2.5 Pigmentation & Skin Tone ─────────────────────────────────────
       {
         id: 'pigmentation',
-        title: 'Pigmentation & Skin Tone',
+        title: 'Pigmentation and skin tone',
         description:
-          'Skin tone and pigmentation affect which ingredients work best for you — even if your skin is currently clear, your tone helps us recommend the right brightening and protective options.',
+          'Skin tone and pigmentation affect which ingredients suit you, even if your skin is clear right now.',
         questions: [
           {
             id: 'uneven_tone',
@@ -1101,9 +1101,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 2.6 Current Routine & Actives ─────────────────────────────────────
       {
         id: 'routine',
-        title: 'Current Routine & Actives',
+        title: 'Current routine',
         description:
-          "Knowing what you already use helps us build on your routine rather than starting from scratch — and makes sure we never recommend something that clashes with what you're already doing.",
+          "Knowing what you already use lets us build on it, and flag combinations that can clash.",
         questions: [
           {
             id: 'routine_status',
@@ -1171,7 +1171,7 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 2.7 Product Preferences ───────────────────────────────────────────
       {
         id: 'preferences',
-        title: 'Product Preferences',
+        title: 'Product preferences',
         description:
           "Your preferences determine whether a recommendation actually fits into your life — the best product in the world is useless if you hate how it feels or how many steps it adds.",
         questions: [
@@ -1217,9 +1217,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
   {
     id: 'hair',
     title: 'Your Hair',
-    tagline: 'From root to tip',
+    tagline: 'Type, scalp and routine',
     description:
-      'Hair type, porosity, scalp health — these determine which products will actually work vs what will weigh your hair down or cause buildup.',
+      'Hair type, porosity and scalp health decide which products suit you and which will weigh hair down or build up.',
     emoji: '💇',
     gradient: 'from-amber-50 to-yellow-50',
     estimatedMinutes: 6,
@@ -1228,9 +1228,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 3.1 Hair Identity ─────────────────────────────────────────────────
       {
         id: 'hair_identity',
-        title: 'Hair Identity',
+        title: 'Hair type',
         description:
-          'This defines your natural hair blueprint — texture, curl pattern, density, and strand type. It helps us understand how your hair behaves naturally and what it fundamentally needs.',
+          'Texture, curl pattern, density and strand thickness: how your hair behaves without styling.',
         questions: [
           {
             id: 'hair_texture',
@@ -1287,9 +1287,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 3.2 Porosity & Elasticity ─────────────────────────────────────────
       {
         id: 'porosity_elasticity',
-        title: 'Porosity & Elasticity',
+        title: 'Porosity and elasticity',
         description:
-          'This reveals how your hair absorbs and retains moisture — the most critical factor for product selection and hydration strategy.',
+          'How your hair takes in and holds moisture. This matters most when choosing products.',
         questions: [
           {
             id: 'water_absorption',
@@ -1343,9 +1343,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 3.3 Scalp Health ──────────────────────────────────────────────────
       {
         id: 'scalp',
-        title: 'Scalp Health',
+        title: 'Scalp',
         description:
-          'Healthy hair starts at the scalp. This section identifies oil balance, buildup, and underlying scalp conditions affecting growth and hair fall.',
+          'Oil, buildup and scalp conditions that can affect growth and hair fall.',
         questions: [
           {
             id: 'scalp_day_after',
@@ -1403,9 +1403,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 3.4 Hair Concerns ─────────────────────────────────────────────────
       {
         id: 'hair_concerns',
-        title: 'Hair Concerns',
+        title: 'Hair concerns',
         description:
-          'This identifies what you actually want to fix — allowing us to prioritise treatments and personalise your routine.',
+          'What you want to fix, so we know what to prioritise.',
         questions: [
           {
             id: 'main_hair_concerns',
@@ -1430,9 +1430,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 3.5 Hair Fall Deep Dive (conditional) ─────────────────────────────
       {
         id: 'hair_fall_dive',
-        title: 'Hair Fall Deep Dive',
+        title: 'Hair fall',
         description:
-          'Hair fall is multi-factorial — this section helps identify whether it is due to stress, genetics, scalp issues, or lifestyle.',
+          'Hair fall has several possible causes: stress, genetics, scalp issues or lifestyle. These questions help narrow it down.',
         questions: [
           {
             id: 'hair_fall_severity',
@@ -1500,9 +1500,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 3.6 Hair Condition & Damage ───────────────────────────────────────
       {
         id: 'hair_condition',
-        title: 'Hair Condition & Damage',
+        title: 'Condition and damage',
         description:
-          'This reveals the current state of your hair fiber — dryness, breakage, frizz, and overall damage level.',
+          'Dryness, breakage, frizz and overall damage.',
         questions: [
           {
             id: 'hair_feel',
@@ -1566,9 +1566,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 3.7 Hair Care Routine ─────────────────────────────────────────────
       {
         id: 'hair_routine',
-        title: 'Hair Care Routine',
+        title: 'Hair care routine',
         description:
-          'Your current habits directly shape your hair condition. This helps identify gaps, overuse, or missing steps.',
+          'Your current habits, so we can spot gaps or overuse.',
         questions: [
           {
             id: 'wash_frequency',
@@ -1614,9 +1614,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
   {
     id: 'makeup',
     title: 'Your Makeup',
-    tagline: 'Find what actually suits you',
+    tagline: 'Tone, finish and budget',
     description:
-      'Your skin tone, undertone, and lifestyle shape which formulas and shades work for you — and which products are worth the investment.',
+      'Skin tone, undertone and lifestyle decide which formulas and shades suit you, and which products are worth the price.',
     emoji: '💄',
     gradient: 'from-purple-50 to-fuchsia-50',
     estimatedMinutes: 4,
@@ -1625,9 +1625,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 4.1 Skin Tone & Undertone ─────────────────────────────────────────
       {
         id: 'tone_undertone',
-        title: 'Skin Tone & Undertone',
+        title: 'Skin tone and undertone',
         description:
-          'This helps us match you with the right shades and avoid common issues like oxidation, ashiness, or mismatch.',
+          'For matching shades and avoiding oxidation or ashiness.',
         questions: [
           {
             id: 'skin_tone_range',
@@ -1692,9 +1692,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 4.2 Makeup Lifestyle & Preference ─────────────────────────────────
       {
         id: 'makeup_lifestyle',
-        title: 'Makeup Lifestyle & Preference',
+        title: 'How you wear makeup',
         description:
-          "This helps us understand how makeup fits into your daily life so we don't recommend unrealistic routines.",
+          "How makeup fits into your day, so suggestions stay realistic.",
         questions: [
           {
             id: 'makeup_frequency_makeup',
@@ -1746,9 +1746,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 4.3 Coverage & Finish Preferences ────────────────────────────────
       {
         id: 'coverage_finish',
-        title: 'Coverage & Finish Preferences',
+        title: 'Coverage and finish',
         description:
-          'Defines how your base should look and feel — this directly impacts product type and layering.',
+          'How you want your base to look and feel.',
         questions: [
           {
             id: 'coverage_preference',
@@ -1800,7 +1800,7 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 4.4 Product Behavior & Struggles ─────────────────────────────────
       {
         id: 'struggles',
-        title: 'Product Behavior & Struggles',
+        title: 'Problems with products',
         description:
           "This tells us where you face problems so we can fix technique, product type, or routine gaps.",
         questions: [
@@ -1855,9 +1855,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 4.5 Style Preferences ─────────────────────────────────────────────
       {
         id: 'style_preferences',
-        title: 'Style Preferences',
+        title: 'Style',
         description:
-          'Helps personalise your look — whether you lean natural, bold, or feature-focused.',
+          'Natural, bold or somewhere in between.',
         questions: [
           {
             id: 'lip_shades',
@@ -1898,9 +1898,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 4.6 Skin Compatibility with Makeup ───────────────────────────────
       {
         id: 'skin_makeup_compat',
-        title: 'Skin Compatibility',
+        title: 'Skin compatibility',
         description:
-          'This is critical — it ensures makeup recommendations do not damage your skin or worsen existing concerns.',
+          'So makeup suggestions do not make existing skin concerns worse.',
         questions: [
           {
             id: 'makeup_feel',
@@ -1964,9 +1964,9 @@ export const QUIZ_SECTIONS: QuizSection[] = [
       // ── 4.7 Budget & Buying Behaviour ─────────────────────────────────────
       {
         id: 'budget_buying',
-        title: 'Budget & Buying Behaviour',
+        title: 'Budget',
         description:
-          'Helps us recommend realistic options — not just ideal ones.',
+          'So suggestions fit what you want to spend.',
         questions: [
           {
             id: 'makeup_budget_range',

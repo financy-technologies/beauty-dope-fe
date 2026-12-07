@@ -8,30 +8,28 @@ import { useNewsletter } from "@/hooks/api/useNewsletter";
 // and the "brands can't pay" policy note in the bottom line. Same links as the site Footer.
 const LINKS = {
   Discover: [
-    { name: "Browse All Dupes", href: "/browse" },
+    { name: "Browse all dupes", href: "/browse" },
     { name: "Skincare", href: "/browse?category=skin" },
     { name: "Makeup", href: "/browse?category=makeup" },
-    { name: "By Brand", href: "/brands" },
-    { name: "Skin Guide", href: "/skin-guide" },
-    { name: "Trending", href: "/browse?sort=trending" },
+    { name: "By brand", href: "/brands" },
+    { name: "Skin guides", href: "/skin-story?tab=guide" },
   ],
   Tools: [
-    { name: "Dupe Finder", href: "/dupes" },
-    { name: "Ingredient Analyzer", href: "/ingredient-analyzer" },
-    { name: "Compare Products", href: "/compare" },
-    { name: "Routine Builder", href: "/routine-builder" },
-    { name: "Ingredients Database", href: "/ingredients" },
-    { name: "Skin Type Quiz", href: "/quiz" },
+    { name: "Ingredient analyzer", href: "/ingredient-analyzer" },
+    { name: "Compare products", href: "/compare" },
+    { name: "Skin Story", href: "/skin-story" },
+    { name: "Ingredient index", href: "/skin-story?tab=ingredients" },
+    { name: "Skin type quiz", href: "/quiz" },
   ],
   Company: [
-    { name: "About Us", href: "/about" },
+    { name: "About us", href: "/about" },
     { name: "Methodology", href: "/methodology" },
     { name: "Community", href: "/community" },
     { name: "Blog", href: "/blog" },
     { name: "Newsletter", href: "/newsletter" },
     { name: "Contact", href: "/contact" },
-    { name: "Privacy Policy", href: "/privacy" },
-    { name: "Terms of Service", href: "/terms" },
+    { name: "Privacy policy", href: "/privacy" },
+    { name: "Terms of service", href: "/terms" },
     { name: "Disclaimer", href: "/disclaimer" },
   ],
 };
@@ -74,8 +72,8 @@ function NewsletterBox() {
   return (
     <div>
       <h3 className="dt-serif text-xl text-white">Newsletter</h3>
-      <p className="mt-3 text-sm leading-relaxed text-white/80">Stay in the loop: new dupes and busted myths, once a week.</p>
-      <form onSubmit={submit} className="mt-4 flex overflow-hidden rounded border border-white/40 bg-transparent focus-within:border-white">
+      <p className="mt-3 text-sm leading-relaxed text-white/80">One email a week: new ingredient guides and the products worth their price.</p>
+      <form onSubmit={submit} className="mt-4 flex overflow-hidden border border-white/40 bg-transparent focus-within:border-white">
         <label htmlFor="footer-email" className="sr-only">Your email</label>
         <input
           id="footer-email"
@@ -89,7 +87,7 @@ function NewsletterBox() {
           placeholder="Enter your email"
           className="min-h-11 min-w-0 flex-1 bg-transparent px-4 text-sm text-white placeholder:text-white/70 focus:outline-none"
         />
-        <button type="submit" className="m-1 inline-flex min-h-9 items-center gap-1.5 rounded-[3px] bg-[#ffffff] px-4 text-sm font-semibold text-[var(--dt-teal-deep)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+        <button type="submit" className="m-1 inline-flex min-h-9 items-center gap-1.5 rounded-none bg-[#ffffff] px-4 text-sm font-semibold text-[var(--dt-teal-deep)] hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
           Subscribe <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </button>
       </form>
@@ -103,7 +101,7 @@ function NewsletterBox() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={s.label}
-            className="grid h-11 w-11 place-items-center rounded-full bg-[#ffffff] text-[var(--dt-teal-deep)] transition-transform hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="grid h-11 w-11 place-items-center border border-white/40 text-white transition-colors hover:border-white hover:bg-white hover:text-[var(--dt-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d={s.d} /></svg>
           </a>
@@ -114,14 +112,15 @@ function NewsletterBox() {
 }
 
 const HomeFooter = () => (
-  <footer className="mt-16 bg-[var(--dt-teal-footer)] text-white">
-    <div className="mx-auto max-w-6xl px-4 pb-8 pt-14 md:px-8 md:pt-16">
+  <footer className="bg-[var(--dt-teal-footer)] text-white">
+    <div className="mx-auto max-w-[88rem] px-4 pb-8 pt-14 md:px-10 md:pt-16">
       {/* no logo here: one centred line that names the brand */}
-      <p className="mx-auto max-w-2xl text-center text-base leading-relaxed text-white/90">
-        <span className="dt-serif text-lg text-white">Skinevora</span> finds affordable alternatives to expensive skincare and makeup, matched ingredient by ingredient and verified by our community.
+      <p className="text-[clamp(3rem,9vw,7rem)] font-extrabold leading-none tracking-[-0.06em]" aria-hidden="true">skinevora<span className="text-[#8ccad6]">.</span></p>
+      <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85">
+        <span className="font-semibold text-white">Skinevora</span> reads the ingredient list of the products you’re thinking of buying, and shows you what you’re really paying for.
       </p>
 
-      <div className="mt-10 grid gap-10 border-t border-white/20 pt-10 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.4fr]">
+      <div className="mt-10 grid gap-10 border-t-[1.5px] border-white/40 pt-10 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1.4fr]">
         {Object.entries(LINKS).map(([heading, items]) => (
           <div key={heading}>
             <h3 className="dt-serif text-xl text-white">{heading}</h3>

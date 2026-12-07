@@ -137,7 +137,7 @@ const BlogPost = () => {
                   alt={post.coverImage.alt}
                   width={post.coverImage.width ?? undefined}
                   height={post.coverImage.height ?? undefined}
-                  className="mb-10 w-full h-auto rounded-2xl border border-border bg-muted"
+                  className="mb-10 w-full h-auto rounded-none border border-border bg-muted"
                 />
               )}
               <motion.div
@@ -175,13 +175,13 @@ const BlogPost = () => {
           <section className="py-10 bg-muted/30">
             <div className="container px-4 md:px-6">
               <div className="mx-auto max-w-3xl">
-                <h2 className="font-display text-xl font-semibold mb-6">Related Articles</h2>
+                <h2 className="font-display text-xl font-semibold mb-6">Related articles</h2>
                 <div className="grid gap-4 sm:grid-cols-2">
                   {post.related.map((rp) => (
                     <Link
                       key={rp.slug}
                       to={`/blog/${rp.slug}`}
-                      className="group flex gap-4 rounded-xl border border-border bg-card p-4 hover:border-primary/30 transition-colors"
+                      className="group flex gap-4 rounded-none border border-border bg-card p-4 hover:border-primary/30 transition-colors"
                     >
                       <span className="text-2xl flex-shrink-0 mt-0.5">{rp.coverEmoji ?? "🧴"}</span>
                       <div>

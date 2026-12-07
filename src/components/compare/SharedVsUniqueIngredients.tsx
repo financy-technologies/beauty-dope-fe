@@ -23,7 +23,7 @@ export const SharedVsUniqueIngredients: React.FC<SharedVsUniqueIngredientsProps>
       {shared.length > 0 && (
         <Card className="p-4 border-green-200 bg-green-50/30">
           <h4 className="font-semibold text-green-900 mb-3">
-            ✓ Shared Ingredients ({shared.length})
+            In both ({shared.length})
           </h4>
           <div className="space-y-2">
             {shared.map((ing) => (
@@ -54,7 +54,7 @@ export const SharedVsUniqueIngredients: React.FC<SharedVsUniqueIngredientsProps>
         {uniqueToProduct1.length > 0 && (
           <Card className="p-4 border-blue-200 bg-blue-50/30">
             <h4 className="font-semibold text-blue-900 mb-3">
-              {product1Name} Only ({uniqueToProduct1.length})
+              Only in {product1Name} ({uniqueToProduct1.length})
             </h4>
             <div className="space-y-2">
               {uniqueToProduct1.map((ing) => (
@@ -83,7 +83,7 @@ export const SharedVsUniqueIngredients: React.FC<SharedVsUniqueIngredientsProps>
         {uniqueToProduct2.length > 0 && (
           <Card className="p-4 border-orange-200 bg-orange-50/30">
             <h4 className="font-semibold text-orange-900 mb-3">
-              {product2Name} Only ({uniqueToProduct2.length})
+              Only in {product2Name} ({uniqueToProduct2.length})
             </h4>
             <div className="space-y-2">
               {uniqueToProduct2.map((ing) => (
@@ -112,7 +112,7 @@ export const SharedVsUniqueIngredients: React.FC<SharedVsUniqueIngredientsProps>
       {/* No ingredients */}
       {shared.length === 0 && uniqueToProduct1.length === 0 && uniqueToProduct2.length === 0 && (
         <Card className="p-4 text-center text-muted-foreground">
-          No ingredient data available for comparison
+          We don't have ingredient lists for these products yet, so they can't be compared.
         </Card>
       )}
     </div>

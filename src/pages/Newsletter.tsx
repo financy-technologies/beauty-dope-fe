@@ -10,8 +10,8 @@ import { useNewsletter } from "@/hooks/api/useNewsletter";
 
 const PERKS = [
   "New ingredient-matched dupes",
-  "Ingredient deep dives and routine tips",
-  "No sponsored picks. Science first.",
+  "Ingredient guides and routine tips",
+  "No sponsored picks",
 ];
 
 const Newsletter = () => {
@@ -22,7 +22,7 @@ const Newsletter = () => {
     <div className="min-h-screen flex flex-col">
       <SEO
         title="Newsletter"
-        description="Weekly skincare updates from Skinevora: new ingredient-matched dupes, ingredient deep dives and routine tips, in your inbox."
+        description="One email a week from Skinevora: new ingredient-matched dupes, ingredient guides and routine tips."
         canonical="/newsletter"
       />
       <Header />
@@ -36,7 +36,7 @@ const Newsletter = () => {
                   {enabled && data.title ? data.title : "The Skinevora newsletter"}
                 </h1>
                 <p className="mt-4 text-muted-foreground">
-                  One email a week with what's new on Skinevora, so you never pay luxury prices for a formula you can
+                  One email a week with what's new on Skinevora, so you don't pay luxury prices for a formula you can
                   get for less.
                 </p>
                 <ul className="mt-6 space-y-2.5">
@@ -49,10 +49,10 @@ const Newsletter = () => {
               </div>
 
               <div>
-                {isLoading && <Skeleton className="h-[320px] w-full rounded-xl" />}
+                {isLoading && <Skeleton className="h-[320px] w-full rounded-none" />}
                 {enabled && <NewsletterSignup variant="card" />}
                 {isError && (
-                  <div className="rounded-xl border border-border bg-card p-8 text-center">
+                  <div className="rounded-none border border-border bg-card p-8 text-center">
                     <p className="font-semibold">Couldn't load the signup form.</p>
                     <button
                       type="button"
@@ -64,10 +64,10 @@ const Newsletter = () => {
                   </div>
                 )}
                 {data && !enabled && (
-                  <div className="rounded-xl border border-border bg-card p-8 text-center">
-                    <p className="font-semibold">Our newsletter is launching soon.</p>
+                  <div className="rounded-none border border-border bg-card p-8 text-center">
+                    <p className="font-semibold">The newsletter is launching soon.</p>
                     <p className="mt-1 text-sm text-muted-foreground">
-                      In the meantime, catch up on <Link to="/blog" className="text-primary underline-offset-2 hover:underline">the blog</Link>.
+                      Until then, read <Link to="/blog" className="text-primary underline-offset-2 hover:underline">the blog</Link>.
                     </p>
                   </div>
                 )}

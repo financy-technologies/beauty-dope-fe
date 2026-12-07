@@ -39,9 +39,9 @@ const LABEL_STYLES: Record<string, string> = {
 };
 
 const LABEL_TEXT: Record<string, string> = {
-  'exact-match': 'Exact Match',
-  'close-dupe':  'Close Dupe',
-  'inspired-by': 'Inspired By',
+  'exact-match': 'Exact match',
+  'close-dupe':  'Close dupe',
+  'inspired-by': 'Inspired by',
 };
 
 const DupeCard = ({
@@ -65,69 +65,55 @@ const DupeCard = ({
     e.preventDefault();
     e.stopPropagation();
     if (!user) {
-      toast({ title: "Sign in required", description: "Please sign in to save favorites" });
+      toast({ title: "Sign in required", description: "Sign in to save dupes." });
       return;
     }
     try {
       await toggleFavorite.mutateAsync({ dupeId: id, isFavorite });
     } catch {
-      toast({ title: "Error", description: "Could not update favorite", variant: "destructive" });
+      toast({ title: "Couldn’t update your saved dupes", description: "Please try again.", variant: "destructive" });
     }
   };
 
   const labelStyle = dupeLabel ? (LABEL_STYLES[dupeLabel] ?? 'bg-[var(--dt-dupe)] text-white') : 'bg-[var(--dt-dupe)] text-white';
-  const labelText  = dupeLabel ? (LABEL_TEXT[dupeLabel] ?? dupeLabel) : `${similarityScore}% Match`;
+  const labelText  = dupeLabel ? (LABEL_TEXT[dupeLabel] ?? dupeLabel) : `${similarityScore}% match`;
 
-  // Same design as the homepage "this week's dupes" cards: soft white panel with both products,
-  // rose badges (solid label + soft saving), then "Original by / Dupe by" rows with prices.
+  const actives = sharedActives.map((a) => { const t = a.replace(/-/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); });
+
+  // Same card as the homepage "this week's dupes": white, no box, cobalt match line,
+  // the dupe on white, badges, name + prices, then a black rule and label-over-value rows.
   return (
     <Link
       to={`/dupe/${id}`}
-      className="group block min-w-0 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--dt-ink)]"
+      className="group flex min-w-0 flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--dt-cobalt)]"
     >
-      <span className="relative block rounded-2xl bg-white/60 p-3 transition-shadow group-hover:shadow-[0_24px_40px_-28px_rgba(18,16,22,.45)]">
-        <span className="absolute left-3 top-3 z-10 flex flex-col items-start gap-1">
-          <span className={cn("rounded-full px-2 py-0.5 text-sm font-semibold", labelStyle)}>{labelText}</span>
-          <span className="rounded-full bg-[var(--dt-dupe-soft)] px-2 py-0.5 text-sm font-semibold text-[var(--dt-dupe-deep)]">Save {savingsPercent}%</span>
-        </span>
+      <span className="flex items-center justify-between gap-3">
+        <span className="sv-match">{similarityScore}% ingredient match</span>
         <button
           type="button"
           onClick={handleFavoriteClick}
           disabled={toggleFavorite.isPending}
           aria-label={isFavorite ? "Remove from saved" : "Save this dupe"}
           aria-pressed={isFavorite}
-          className="absolute right-2 top-2 z-10 grid h-9 w-9 place-items-center rounded-full transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--dt-ink)] disabled:opacity-50"
+          className="-mr-2 grid h-9 w-9 shrink-0 place-items-center transition-colors hover:bg-[var(--dt-band)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--dt-cobalt)] disabled:opacity-50"
         >
-          <Heart aria-hidden="true" className={cn("h-4 w-4", isFavorite ? "fill-[var(--dt-dupe)] text-[var(--dt-dupe)]" : "text-[var(--dt-ink)]/70")} />
+          <Heart aria-hidden="true" className={cn("h-4 w-4", isFavorite ? "fill-[var(--dt-dupe)] text-[var(--dt-dupe)]" : "text-ink/60")} />
         </button>
-        <span className="grid aspect-[4/3] grid-cols-2 gap-1 pt-6">
-          <img src={original.image || "/placeholder.svg"} alt={original.name} loading="lazy" width={200} height={150} className="h-full w-full object-contain mix-blend-multiply" onError={(e) => { (e.target as HTMLImageElement).src = "/placeholder.svg"; }} />
-          <img src={dupe.image || "/placeholder.svg"} alt={dupe.name} loading="lazy" width={200} height={150} className="h-full w-full object-contain mix-blend-multiply" onError={(e) => { (e.target as HTMLImageElement).src = "/placeholder.svg"; }} />
-        </span>
-        <span className="mt-2 block text-xs font-medium capitalize text-[var(--dt-ink)]/70">{category}</span>
       </span>
-      <span className="mt-4 flex items-start justify-between gap-3">
-        <span className="min-w-0">
-          <span className="block text-xs font-medium text-[var(--dt-ink)]/70">Original by {original.brand}</span>
-          <span className="mt-0.5 line-clamp-2 text-sm leading-snug text-[var(--dt-ink)]/85">{nameWithoutBrand(original.brand, original.name)}</span>
-        </span>
-        <span className="shrink-0 text-sm text-[var(--dt-ink)]/70 line-through">{formatPrice(original)}</span>
+      <span className="mt-1 flex h-48 items-center justify-center">
+        <img src={dupe.image || "/placeholder.svg"} alt={dupe.name} loading="lazy" width={200} height={200} className="h-44 w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transition-none" onError={(e) => { (e.target as HTMLImageElement).src = "/placeholder.svg"; }} />
       </span>
-      <span className="mt-3 flex items-start justify-between gap-3 border-t border-[var(--dt-ink)]/10 pt-3">
-        <span className="min-w-0">
-          <span className="block text-xs font-medium text-[var(--dt-ink)]/70">Dupe by {dupe.brand}</span>
-          <span className="mt-0.5 line-clamp-2 text-sm font-semibold leading-snug">{nameWithoutBrand(dupe.brand, dupe.name)}</span>
-        </span>
-        <span className="shrink-0 text-base font-bold">{formatPrice(dupe)}</span>
+      <span className="mt-3 flex flex-wrap gap-1.5">
+        <span className={cn("px-1.5 py-0.5 text-xs font-semibold", labelStyle)}>{labelText}</span>
+        <span className="bg-[var(--dt-dupe-soft)] px-1.5 py-0.5 text-xs font-semibold text-[var(--dt-dupe-deep)]">Save {savingsPercent}%</span>
       </span>
-      {sharedActives.length > 0 && (
-        <span className="mt-3 flex flex-wrap gap-1.5">
-          {sharedActives.slice(0, 3).map((act) => (
-            <span key={act} className="rounded-full border border-[var(--dt-ink)]/15 px-2 py-0.5 text-xs capitalize text-[var(--dt-ink)]/80">{act.replace(/-/g, " ")}</span>
-          ))}
-          {sharedActives.length > 3 && <span className="px-1 py-0.5 text-xs text-[var(--dt-ink)]/70">+{sharedActives.length - 3}</span>}
-        </span>
-      )}
+      <span className="mt-3 block text-xs font-medium capitalize text-ink/70">{category} · Dupe by {dupe.brand}</span>
+      <span className="mt-0.5 line-clamp-2 text-base font-semibold leading-snug tracking-[-0.01em] group-hover:underline group-hover:underline-offset-4">{nameWithoutBrand(dupe.brand, dupe.name)}</span>
+      <span className="mt-1 text-sm"><b className="font-semibold">{formatPrice(dupe)}</b> <s className="text-ink/60">{formatPrice(original)}</s></span>
+      <dl className="sv-spec mt-4">
+        {actives.length > 0 && <div><dt>Key ingredients</dt><dd>{actives.slice(0, 4).join(", ")}{actives.length > 4 ? ` +${actives.length - 4}` : ""}</dd></div>}
+        <div><dt>Same formula as</dt><dd className="line-clamp-2">{original.brand} {nameWithoutBrand(original.brand, original.name)}</dd></div>
+      </dl>
     </Link>
   );
 };

@@ -128,7 +128,7 @@ function PhotoPanel() {
     <div className="flex h-full flex-col">
       <div className="relative min-h-[420px] flex-1 overflow-hidden bg-[var(--m-teal-light)]">
         <img src="/home/browse-skin.jpg" alt="Close-up of moisturiser being smoothed onto a cheek" className="absolute inset-0 h-full w-full object-cover" />
-        <Link to="/methodology" className="absolute right-5 top-5 rounded-full border border-[var(--m-ink)] bg-white px-4 py-2 text-sm font-medium hover:bg-[var(--m-mist)]">
+        <Link to="/methodology" className="absolute right-5 top-5 rounded-none border border-[var(--m-ink)] bg-white px-4 py-2 text-sm font-medium hover:bg-[var(--m-mist)]">
           How we match
         </Link>
       </div>

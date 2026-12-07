@@ -50,16 +50,16 @@ const ReviewSection = ({ dupeId }: Props) => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (rating === 0) {
-      toast({ title: "Please select a star rating", variant: "destructive" });
+      toast({ title: "Choose a star rating first", variant: "destructive" });
       return;
     }
     try {
       await createReview.mutateAsync({ dupeId, rating, comment });
       setRating(0);
       setComment("");
-      toast({ title: "Review submitted!" });
+      toast({ title: "Review posted" });
     } catch {
-      toast({ title: "Failed to submit review", variant: "destructive" });
+      toast({ title: "Couldn't post your review. Try again.", variant: "destructive" });
     }
   };
 
@@ -68,18 +68,18 @@ const ReviewSection = ({ dupeId }: Props) => {
       await deleteReview.mutateAsync(dupeId);
       toast({ title: "Review deleted" });
     } catch {
-      toast({ title: "Failed to delete review", variant: "destructive" });
+      toast({ title: "Couldn't delete your review. Try again.", variant: "destructive" });
     }
   };
 
   return (
     <div className="space-y-8">
-      <h2 className="font-display text-2xl font-semibold">Community Reviews</h2>
+      <h2 className="font-display text-2xl font-semibold">Reviews</h2>
 
       {/* Write a review */}
       {user ? (
         myReview ? (
-          <div className="rounded-xl border border-border bg-card p-6">
+          <div className="rounded-none border border-border bg-card p-6">
             <p className="text-sm font-medium mb-1">Your review</p>
             <div className="flex gap-1 mb-2">
               {[1, 2, 3, 4, 5].map((s) => (
@@ -92,25 +92,25 @@ const ReviewSection = ({ dupeId }: Props) => {
             </Button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="rounded-xl border border-border bg-card p-6 space-y-4">
+          <form onSubmit={handleSubmit} className="rounded-none border border-border bg-card p-6 space-y-4">
             <p className="text-sm font-medium">Write a review</p>
             <StarRating value={rating} onChange={setRating} />
             <Textarea
-              placeholder="Share your experience with this dupe… (optional)"
+              placeholder="How did this dupe work for you? (optional)"
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               rows={3}
             />
             <Button type="submit" disabled={createReview.isPending || rating === 0}>
-              {createReview.isPending ? "Submitting…" : "Submit Review"}
+              {createReview.isPending ? "Posting…" : "Post review"}
             </Button>
           </form>
         )
       ) : (
-        <div className="rounded-xl border border-border bg-card p-6 text-center">
+        <div className="rounded-none border border-border bg-card p-6 text-center">
           <p className="text-muted-foreground mb-3">Sign in to leave a review</p>
           <Button variant="outline" onClick={() => openSignIn("Sign in to leave a review")}>
-            Sign In
+            Sign in
           </Button>
         </div>
       )}
@@ -127,12 +127,12 @@ const ReviewSection = ({ dupeId }: Props) => {
         </div>
       ) : reviews?.length === 0 ? (
         <p className="text-muted-foreground text-center py-8">
-          No reviews yet. Be the first!
+          No reviews yet.
         </p>
       ) : (
         <div className="space-y-4">
           {reviews?.map((review) => (
-            <div key={review.id} className="rounded-xl border border-border bg-card p-5">
+            <div key={review.id} className="rounded-none border border-border bg-card p-5">
               <div className="flex items-center justify-between mb-2">
                 <div>
                   <p className="text-sm font-medium">

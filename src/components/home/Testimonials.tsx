@@ -66,7 +66,7 @@ const Testimonials = () => {
             <motion.div
               key={t.name}
               variants={staggerChild}
-              className="rounded-2xl border border-border bg-card p-5 shadow-soft flex flex-col"
+              className="rounded-none border border-border bg-card p-5 shadow-soft flex flex-col"
             >
               <motion.div
                 initial={{ scale: 0 }}

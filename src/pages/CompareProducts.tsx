@@ -134,7 +134,7 @@ function ProductSlot({
   // ── Filled slot ──────────────────────────────────────────────────────────────
   if (product) {
     return (
-      <div className="rounded-2xl border border-border bg-card overflow-hidden">
+      <div className="rounded-none border border-border bg-card overflow-hidden">
         <div className="relative bg-secondary px-5 pt-5 pb-4">
           <button
             onClick={onRemove}
@@ -147,11 +147,11 @@ function ProductSlot({
             <img
               src={product.imageUrl}
               alt={product.name}
-              className="mx-auto h-28 w-28 object-cover rounded-xl shadow-soft"
+              className="mx-auto h-28 w-28 object-cover rounded-none shadow-soft"
               onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }}
             />
           ) : (
-            <div className="mx-auto h-28 w-28 rounded-xl bg-secondary flex items-center justify-center">
+            <div className="mx-auto h-28 w-28 rounded-none bg-secondary flex items-center justify-center">
               <span className="text-3xl font-display font-bold text-muted-foreground">
                 {product.brand.charAt(0)}
               </span>
@@ -186,8 +186,8 @@ function ProductSlot({
   const showDropdown = isDropOpen && inputValue.trim().length >= 2;
 
   return (
-    <div className="rounded-2xl border-2 border-dashed border-border bg-secondary p-5 flex flex-col items-center gap-4">
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
+    <div className="rounded-none border-2 border-dashed border-border bg-secondary p-5 flex flex-col items-center gap-4">
+      <div className="flex h-14 w-14 items-center justify-center rounded-none bg-primary/10">
         <Plus className="h-7 w-7 text-primary" />
       </div>
       <p className="text-sm font-semibold text-foreground">Add product {index + 1}</p>
@@ -201,7 +201,7 @@ function ProductSlot({
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           )}
           <Input
-            placeholder="Search brand or product name…"
+            placeholder="Search by brand or product name"
             value={inputValue}
             onChange={(e) => handleChange(e.target.value)}
             onFocus={() => setIsDropOpen(true)}
@@ -213,6 +213,7 @@ function ProductSlot({
             <button
               type="button"
               onClick={() => { setInputValue(""); setDebouncedQ(""); setIsDropOpen(false); }}
+              aria-label="Clear search"
               className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
             >
               <X className="h-3.5 w-3.5" />
@@ -228,7 +229,7 @@ function ProductSlot({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.15 }}
-              className="absolute left-0 right-0 top-[calc(100%+4px)] z-40 rounded-xl border border-border bg-background shadow-elevated overflow-hidden max-h-60 overflow-y-auto"
+              className="absolute left-0 right-0 top-[calc(100%+4px)] z-40 rounded-none border border-border bg-background shadow-elevated overflow-hidden max-h-60 overflow-y-auto"
             >
               {/* Loading */}
               {isFetching && (
@@ -243,7 +244,7 @@ function ProductSlot({
                 <div className="py-5 px-4 text-center">
                   <p className="text-sm font-medium text-foreground">No products found</p>
                   <p className="text-xs text-muted-foreground mt-1">
-                    Try a different brand or product name.
+                    Check the spelling or try the brand name on its own.
                   </p>
                 </div>
               )}
@@ -273,7 +274,7 @@ function ProductSlot({
                         </p>
                       </div>
                       {p.category && (
-                        <span className="text-xs rounded-full border border-border px-2 py-0.5 text-muted-foreground flex-shrink-0">
+                        <span className="text-xs rounded-none border border-border px-2 py-0.5 text-muted-foreground flex-shrink-0">
                           {p.category}
                         </span>
                       )}
@@ -287,7 +288,7 @@ function ProductSlot({
       </div>
 
       <p className="text-xs text-muted-foreground text-center">
-        Type at least 2 characters to search
+        Type at least 2 characters
       </p>
     </div>
   );
@@ -343,8 +344,8 @@ const CompareProducts = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <SEO
-        title="Compare Skincare Products Side by Side"
-        description="Compare up to 4 skincare products side-by-side on Skinevora. See shared ingredients, unique actives, and an ingredient similarity score to find your best match."
+        title="Compare skincare products side by side"
+        description="Compare skincare products side by side on Skinevora. See which ingredients they share, which they don't, how similar the formulas are, and the price difference."
         canonical="/compare"
       />
       <Header />
@@ -359,15 +360,15 @@ const CompareProducts = () => {
               transition={{ duration: 0.5 }}
               className="mx-auto max-w-3xl text-center"
             >
-              <p className="dt-section-label mb-2">Compare Products</p>
+              <p className="dt-section-label mb-2">Compare products</p>
               <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
                 Side-by-side
                 <br />
                 <span>ingredient comparison</span>
               </h1>
               <p className="mx-auto mt-5 max-w-xl text-base text-muted-foreground">
-                Add up to 4 products and instantly see shared ingredients, unique actives,
-                and a similarity score to find your best match.
+                Add up to 4 products. See the ingredients they share, the ones only one of
+                them has, how similar the formulas are, and which costs less.
               </p>
             </motion.div>
           </div>
@@ -420,15 +421,15 @@ const CompareProducts = () => {
                   className="mt-10 space-y-6"
                 >
                   <h2 className="font-display text-xl font-semibold text-foreground text-center">
-                    Comparison Results
+                    Results
                   </h2>
 
                   {/* Price comparison */}
-                  <div className="rounded-2xl border border-border bg-card p-5">
-                    <h3 className="text-sm font-semibold text-foreground mb-4">Price Comparison</h3>
+                  <div className="rounded-none border border-border bg-card p-5">
+                    <h3 className="text-sm font-semibold text-foreground mb-4">Price</h3>
                     <div className="grid grid-cols-2 gap-4">
                       {filled.slice(0, 2).map((p, i) => (
-                        <div key={p.id} className={`rounded-xl p-4 text-center ${i === cheaperIdx ? "bg-green-50 border border-green-200" : "bg-secondary border border-border"}`}>
+                        <div key={p.id} className={`rounded-none p-4 text-center ${i === cheaperIdx ? "bg-green-50 border border-green-200" : "bg-secondary border border-border"}`}>
                           <p className="text-xs text-muted-foreground truncate">{p.brand}</p>
                           <p className="text-sm font-semibold truncate">{p.name}</p>
                           <p className="font-display text-2xl font-bold mt-1 text-primary">
@@ -444,14 +445,14 @@ const CompareProducts = () => {
                     </div>
                     {priceDiff > 0 && (
                       <p className="text-xs text-muted-foreground text-center mt-3">
-                        You save {Math.round((priceDiff / filled[1 - cheaperIdx].price) * 100)}% by choosing {filled[cheaperIdx].brand} {filled[cheaperIdx].name}
+                        {filled[cheaperIdx].brand} {filled[cheaperIdx].name} costs {Math.round((priceDiff / filled[1 - cheaperIdx].price) * 100)}% less
                       </p>
                     )}
                   </div>
 
                   {/* Category & type comparison */}
-                  <div className="rounded-2xl border border-border bg-card p-5">
-                    <h3 className="text-sm font-semibold text-foreground mb-4">Product Details</h3>
+                  <div className="rounded-none border border-border bg-card p-5">
+                    <h3 className="text-sm font-semibold text-foreground mb-4">Product details</h3>
                     <div className="divide-y divide-border">
                       {[
                         { label: "Brand", values: filled.slice(0, 2).map((p) => p.brand) },
@@ -475,7 +476,7 @@ const CompareProducts = () => {
                   {/* Ingredient similarity */}
                   {bothHaveIngredients && (
                     <>
-                      <div className="rounded-2xl border border-primary/20 bg-primary/5 px-6 py-5 flex flex-col sm:flex-row items-center gap-4">
+                      <div className="rounded-none border border-primary/20 bg-primary/5 px-6 py-5 flex flex-col sm:flex-row items-center gap-4">
                         <div className="flex items-center gap-4">
                           <div className="relative h-16 w-16 flex-shrink-0">
                             <svg className="h-full w-full -rotate-90" viewBox="0 0 36 36">
@@ -492,9 +493,9 @@ const CompareProducts = () => {
                             </span>
                           </div>
                           <div>
-                            <p className="font-semibold text-foreground">Ingredient Similarity</p>
+                            <p className="font-semibold text-foreground">Ingredient overlap</p>
                             <p className="text-sm text-muted-foreground">
-                              {sharedIngs.length} shared · {uniqueA.length} unique to Product 1 · {uniqueB.length} unique to Product 2
+                              {sharedIngs.length} in both · {uniqueA.length} only in product 1 · {uniqueB.length} only in product 2
                             </p>
                           </div>
                         </div>
@@ -502,18 +503,18 @@ const CompareProducts = () => {
 
                       {/* Shared ingredients */}
                       {sharedIngs.length > 0 && (
-                        <div className="rounded-2xl border border-border bg-card p-5">
+                        <div className="rounded-none border border-border bg-card p-5">
                           <div className="flex items-center gap-2 mb-3">
                             <GitCompareArrows className="h-4 w-4 text-primary" />
                             <h3 className="text-sm font-semibold text-foreground">
-                              Shared Ingredients ({sharedIngs.length})
+                              In both ({sharedIngs.length})
                             </h3>
                           </div>
                           <div className="flex flex-wrap gap-1.5">
                             {sharedIngs.map((ing) => (
                               <span
                                 key={ing.normalized}
-                                className={`rounded-full px-2.5 py-1 text-[11px] font-medium capitalize border ${
+                                className={`rounded-none px-2.5 py-1 text-[11px] font-medium capitalize border ${
                                   ing.rating === "good"
                                     ? "bg-green-50 border-green-200 text-green-700"
                                     : ing.rating === "caution"
@@ -536,7 +537,7 @@ const CompareProducts = () => {
                           { label: filled[0].name, items: uniqueA },
                           { label: filled[1].name, items: uniqueB },
                         ].map(({ label, items }, idx) => (
-                          <div key={idx} className="rounded-2xl border border-border bg-card p-5">
+                          <div key={idx} className="rounded-none border border-border bg-card p-5">
                             <div className="flex items-center gap-2 mb-3">
                               <FlaskConical className="h-4 w-4 text-primary" />
                               <h3 className="text-sm font-semibold text-foreground truncate">
@@ -547,13 +548,13 @@ const CompareProducts = () => {
                               </Badge>
                             </div>
                             {items.length === 0 ? (
-                              <p className="text-xs text-muted-foreground">No unique ingredients</p>
+                              <p className="text-xs text-muted-foreground">Nothing the other product doesn't also have</p>
                             ) : (
                               <div className="flex flex-wrap gap-1.5">
                                 {items.map((ing) => (
                                   <span
                                     key={ing.normalized}
-                                    className={`rounded-full px-2 py-0.5 text-[11px] capitalize border ${
+                                    className={`rounded-none px-2 py-0.5 text-[11px] capitalize border ${
                                       ing.rating === "good"
                                         ? "bg-green-50 border-green-200 text-green-700"
                                         : ing.rating === "caution"
@@ -573,8 +574,8 @@ const CompareProducts = () => {
                       </div>
 
                       {/* Quick summary */}
-                      <div className="rounded-2xl border border-border bg-card p-5">
-                        <h3 className="text-sm font-semibold text-foreground mb-4">Ingredient Breakdown</h3>
+                      <div className="rounded-none border border-border bg-card p-5">
+                        <h3 className="text-sm font-semibold text-foreground mb-4">How the ingredients are rated</h3>
                         <div className="grid grid-cols-2 gap-4">
                           {filled.slice(0, 2).map((p, i) => {
                             const ings = parsedLists[i];
@@ -617,17 +618,17 @@ const CompareProducts = () => {
 
                   {/* No ingredients message */}
                   {!bothHaveIngredients && (
-                    <div className="rounded-2xl border border-border bg-secondary p-6 text-center">
+                    <div className="rounded-none border border-border bg-secondary p-6 text-center">
                       <FlaskConical className="h-8 w-8 text-muted-foreground mx-auto mb-2" />
-                      <p className="text-sm font-medium text-foreground">Ingredient data not available</p>
+                      <p className="text-sm font-medium text-foreground">No ingredient list yet</p>
                       <p className="text-xs text-muted-foreground mt-1">
-                        One or both products don't have ingredient lists in our database yet. Price and category comparison is shown above.
+                        We don't have the ingredient list for one or both of these products yet. The price and category comparison above still applies.
                       </p>
                     </div>
                   )}
 
                   <p className="text-xs text-muted-foreground text-center pt-2">
-                    Comparison is for informational purposes only. Ingredient positions may not reflect exact concentrations.
+                    For information only. An ingredient's place in the list gives a rough idea of how much is in the product, not the exact amount.
                   </p>
                 </motion.div>
               )}

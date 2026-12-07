@@ -21,7 +21,7 @@ function IngredientCard({ item }: { item: IngredientItem }) {
   const showInci =
     !!inci && inci.toLowerCase() !== item.name.toLowerCase() && !item.name.toLowerCase().startsWith(inci.toLowerCase());
   return (
-    <div className="rounded-xl border border-primary/20 bg-primary/5 p-4 my-1">
+    <div className="rounded-none border border-primary/20 bg-primary/5 p-4 my-1">
       <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
         <div>
           <h4 className="font-semibold text-foreground">{item.name}</h4>
@@ -29,7 +29,7 @@ function IngredientCard({ item }: { item: IngredientItem }) {
         </div>
         <div className="flex flex-wrap gap-1">
           {(item.skinTypes ?? []).map((st) => (
-            <span key={st} className="text-xs rounded-full bg-secondary px-2 py-0.5 text-secondary-foreground font-medium">
+            <span key={st} className="text-xs rounded-none bg-secondary px-2 py-0.5 text-secondary-foreground font-medium">
               {st}
             </span>
           ))}
@@ -60,14 +60,14 @@ export function IngredientCards({ value }: { value: { layout?: "stack" | "grid";
 export function Callout({ value }: { value: { tone?: "tip" | "warning"; text?: string } }) {
   if (value.tone === "warning") {
     return (
-      <div className="my-6 rounded-xl border border-amber-200 bg-amber-50 px-5 py-4 flex gap-3">
+      <div className="my-6 rounded-none border border-amber-200 bg-amber-50 px-5 py-4 flex gap-3">
         <AlertTriangle className="h-4 w-4 text-amber-600 flex-shrink-0 mt-0.5" />
         <p className="text-sm text-amber-800 leading-relaxed">{value.text}</p>
       </div>
     );
   }
   return (
-    <div className="my-6 rounded-xl border border-primary/20 bg-primary/5 px-5 py-4 flex gap-3">
+    <div className="my-6 rounded-none border border-primary/20 bg-primary/5 px-5 py-4 flex gap-3">
       <Lightbulb className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
       <p className="text-sm text-foreground leading-relaxed">{value.text}</p>
     </div>
@@ -76,7 +76,7 @@ export function Callout({ value }: { value: { tone?: "tip" | "warning"; text?: s
 
 export function DataTable({ value }: { value: { headers?: string[]; rows?: { _key?: string; cells?: string[] }[] } }) {
   return (
-    <div className="my-6 overflow-x-auto rounded-xl border border-border">
+    <div className="my-6 overflow-x-auto rounded-none border border-border">
       <table className="w-full text-sm">
         <thead>
           <tr className="bg-muted/60">
@@ -111,14 +111,14 @@ export function ProductPicks({
   return (
     <div className="my-6 grid gap-3 sm:grid-cols-2">
       {(value.products ?? []).map((product, i) => (
-        <div key={product._key ?? i} className="rounded-xl border border-[var(--dt-dupe)]/20 bg-accent/5 p-4">
+        <div key={product._key ?? i} className="rounded-none border border-[var(--dt-dupe)]/20 bg-accent/5 p-4">
           <div className="flex items-start justify-between gap-2 mb-1.5">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-[var(--dt-dupe)]">{product.brand}</p>
               <h4 className="font-semibold text-foreground text-sm leading-snug">{product.name}</h4>
             </div>
             {product.price && (
-              <span className="shrink-0 rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-bold text-[var(--dt-dupe)]">
+              <span className="shrink-0 rounded-none bg-accent/15 px-2.5 py-0.5 text-xs font-bold text-[var(--dt-dupe)]">
                 {product.price}
               </span>
             )}
@@ -162,7 +162,7 @@ export function BodyImage({
         width={value.width}
         height={value.height}
         loading="lazy"
-        className="w-full h-auto rounded-xl border border-border bg-muted"
+        className="w-full h-auto rounded-none border border-border bg-muted"
         style={value.lqip ? { backgroundImage: `url(${value.lqip})`, backgroundSize: "cover" } : undefined}
       />
       {value.caption && <figcaption className="mt-2 text-center text-xs text-muted-foreground">{value.caption}</figcaption>}

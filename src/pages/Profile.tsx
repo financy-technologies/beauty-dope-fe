@@ -142,7 +142,7 @@ function ProfileTab() {
       toast({ title: "Profile updated" });
       setEditing(false);
     } catch {
-      toast({ title: "Failed to update profile", variant: "destructive" });
+      toast({ title: "Could not update your profile. Please try again", variant: "destructive" });
     }
   };
 
@@ -215,12 +215,12 @@ function ProfileTab() {
       {editing ? (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Edit Profile</CardTitle>
+            <CardTitle className="text-base">Edit profile</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
               <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1.5 block">
-                Display Name
+                Display name
               </label>
               <Input
                 value={form.displayName}
@@ -245,7 +245,7 @@ function ProfileTab() {
               <Textarea
                 value={form.bio}
                 onChange={(e) => setForm({ ...form, bio: e.target.value })}
-                placeholder="Tell us about your skincare journey…"
+                placeholder="A line or two about your skin and routine"
                 rows={3}
               />
             </div>
@@ -274,7 +274,7 @@ function ProfileTab() {
         <Card>
           <CardContent className="pt-5 text-center">
             <p className="font-display text-3xl font-bold text-primary">{profile?.points ?? 0}</p>
-            <p className="text-xs text-muted-foreground mt-1">Available Points</p>
+            <p className="text-xs text-muted-foreground mt-1">Available points</p>
           </CardContent>
         </Card>
         <Card>
@@ -282,7 +282,7 @@ function ProfileTab() {
             <p className="font-display text-3xl font-bold text-foreground">
               {profile?.pointsEarnedTotal ?? 0}
             </p>
-            <p className="text-xs text-muted-foreground mt-1">Points Earned</p>
+            <p className="text-xs text-muted-foreground mt-1">Points earned</p>
           </CardContent>
         </Card>
       </div>
@@ -309,28 +309,28 @@ function SavingsTracker() {
     <Card className="border-green-200 bg-gradient-to-br from-green-50 to-emerald-50">
       <CardContent className="pt-5 pb-5">
         <div className="flex items-center gap-3 mb-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-green-100">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none bg-green-100">
             <PiggyBank className="h-5 w-5 text-green-600" />
           </div>
           <div>
-            <p className="text-sm font-semibold text-foreground">Your Savings Tracker</p>
-            <p className="text-xs text-muted-foreground">Based on your {favDupes.length} saved dupe{favDupes.length !== 1 ? "s" : ""}</p>
+            <p className="text-sm font-semibold text-foreground">Your savings</p>
+            <p className="text-xs text-muted-foreground">Based on the {favDupes.length} cheaper match{favDupes.length !== 1 ? "es" : ""} you saved</p>
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-xl bg-white/70 border border-green-200 px-4 py-3 text-center">
+          <div className="rounded-none bg-white/70 border border-green-200 px-4 py-3 text-center">
             <div className="flex items-center justify-center gap-0.5">
               <IndianRupee className="h-4 w-4 text-green-600" />
               <p className="font-display text-2xl font-bold text-green-700">{totalSaved.toLocaleString("en-IN")}</p>
             </div>
-            <p className="text-[10px] text-green-600 font-medium mt-0.5">Total Saved</p>
+            <p className="text-[10px] text-green-600 font-medium mt-0.5">Total saved</p>
           </div>
-          <div className="rounded-xl bg-white/70 border border-green-200 px-4 py-3 text-center">
+          <div className="rounded-none bg-white/70 border border-green-200 px-4 py-3 text-center">
             <div className="flex items-center justify-center gap-0.5">
               <IndianRupee className="h-4 w-4 text-green-600" />
               <p className="font-display text-2xl font-bold text-green-700">{avgSavings.toLocaleString("en-IN")}</p>
             </div>
-            <p className="text-[10px] text-green-600 font-medium mt-0.5">Avg per Dupe</p>
+            <p className="text-[10px] text-green-600 font-medium mt-0.5">Average per match</p>
           </div>
         </div>
       </CardContent>
@@ -357,18 +357,18 @@ function SkinStoryCard() {
       <Card className="border-primary/20 bg-gradient-to-br from-primary/5 to-primary/2">
         <CardContent className="pt-5 pb-5">
           <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none bg-primary/10">
               <Sparkles className="h-5 w-5 text-primary" />
             </div>
             <div className="flex-1">
-              <p className="text-sm font-semibold text-foreground">Take your Skin Story quiz</p>
+              <p className="text-sm font-semibold text-foreground">Take the skin story quiz</p>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Get a deep analysis of your skin, hair, and biology — plus personalised ingredient recommendations.
+                Answer questions about your skin, hair and lifestyle to get a skin profile and a list of ingredients to look for and avoid.
               </p>
               <Button size="sm" className="mt-3 gap-1.5" asChild>
                 <Link to="/skin-story">
                   <Sparkles className="h-3.5 w-3.5" />
-                  Start Skin Story
+                  Start skin story
                 </Link>
               </Button>
             </div>
@@ -387,21 +387,20 @@ function SkinStoryCard() {
       <div className="bg-gradient-to-r from-rose-50 to-pink-50 px-5 py-4 border-b border-border">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-xs text-rose-400 font-semibold uppercase tracking-wide mb-0.5">Skin Story Results</p>
+            <p className="text-xs text-rose-400 font-semibold uppercase tracking-wide mb-0.5">Skin story results</p>
             <h3 className="text-lg font-bold text-foreground">
-              {skinTypeLabel[insights.skinType] ?? insights.skinType} Skin
+              {skinTypeLabel[insights.skinType] ?? insights.skinType} skin
               {insights.isSensitive ? ' + Sensitive' : ''}
             </h3>
           </div>
-          <span className="text-2xl">✨</span>
         </div>
       </div>
       <CardContent className="pt-4 space-y-4">
         {/* Quick stats */}
         <div className="grid grid-cols-2 gap-2">
           {[
-            { label: "Barrier Health", value: insights.barrierHealth },
-            { label: "Acne Risk", value: insights.acneRisk },
+            { label: "Barrier health", value: insights.barrierHealth },
+            { label: "Acne risk", value: insights.acneRisk },
             { label: "Sensitivity", value: insights.sensitivityLevel },
             { label: "Pigmentation", value: insights.pigmentationLevel },
           ].map((item) => (
@@ -415,7 +414,7 @@ function SkinStoryCard() {
         {/* Concerns */}
         {insights.primaryConcerns?.length > 0 && (
           <div>
-            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1.5">Top Concerns</p>
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1.5">Top concerns</p>
             <div className="flex flex-wrap gap-1.5">
               {insights.primaryConcerns.map((c: string) => (
                 <Badge key={c} variant="secondary" className="text-xs rounded-full bg-primary/10 text-primary border-0">
@@ -430,7 +429,7 @@ function SkinStoryCard() {
         {insights.ingredientsToSeek?.length > 0 && (
           <div>
             <p className="text-xs font-semibold text-emerald-600 mb-1.5 flex items-center gap-1">
-              <Leaf className="h-3 w-3" /> Ingredients to seek
+              <Leaf className="h-3 w-3" /> Ingredients to look for
             </p>
             <div className="flex flex-wrap gap-1.5">
               {insights.ingredientsToSeek.map((i: string) => (
@@ -454,7 +453,7 @@ function SkinStoryCard() {
 
         <Button variant="outline" size="sm" className="w-full gap-1.5" asChild>
           <Link to="/skin-story">
-            View full Skin Story
+            View full skin story
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </Button>
@@ -501,7 +500,7 @@ function SkinTab() {
       toast({ title: "Skin profile updated" });
       setEditing(false);
     } catch {
-      toast({ title: "Failed to save", variant: "destructive" });
+      toast({ title: "Could not save. Please try again", variant: "destructive" });
     }
   };
 
@@ -533,12 +532,12 @@ function SkinTab() {
 
         {/* Banner if not set */}
         {!profile?.skinType && (
-          <div className="rounded-2xl border border-primary/20 bg-primary/5 p-5 flex items-start gap-3">
+          <div className="rounded-none border border-primary/20 bg-primary/5 p-5 flex items-start gap-3">
             <AlertCircle className="h-5 w-5 text-primary flex-shrink-0 mt-0.5" />
             <div>
               <p className="text-sm font-medium text-foreground">Set up your skin profile</p>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Tell us about your skin to get personalised product recommendations and earn{" "}
+                Tell us about your skin to get product suggestions that suit it, and earn{" "}
                 <span className="font-semibold text-primary">+25 points</span>.
               </p>
               <Button size="sm" className="mt-3 gap-1.5" onClick={startEdit}>
@@ -554,7 +553,7 @@ function SkinTab() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex items-center justify-between">
-                <CardTitle className="text-base">Skin Type</CardTitle>
+                <CardTitle className="text-base">Skin type</CardTitle>
                 <Button variant="ghost" size="sm" onClick={startEdit} className="h-8 text-xs">
                   Edit
                 </Button>
@@ -562,7 +561,6 @@ function SkinTab() {
             </CardHeader>
             <CardContent>
               <div className="flex items-center gap-3">
-                <span className="text-3xl">{activeSkinType.emoji}</span>
                 <div>
                   <p className="font-semibold text-foreground">{activeSkinType.label}</p>
                   <p className="text-xs text-muted-foreground">{activeSkinType.desc}</p>
@@ -576,7 +574,7 @@ function SkinTab() {
         {(profile?.skinConcerns?.length ?? 0) > 0 && (
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-base">Skin Concerns</CardTitle>
+              <CardTitle className="text-base">Skin concerns</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex flex-wrap gap-2">
@@ -594,7 +592,7 @@ function SkinTab() {
         {(profile?.skinSensitivities?.length ?? 0) > 0 && (
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-base">Ingredient Preferences</CardTitle>
+              <CardTitle className="text-base">Ingredient preferences</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="flex flex-wrap gap-2">
@@ -625,7 +623,7 @@ function SkinTab() {
         {profile?.skinType && (
           <Button variant="outline" size="sm" onClick={startEdit} className="w-full gap-2">
             <Sparkles className="h-4 w-4" />
-            Update Skin Profile
+            Update skin profile
           </Button>
         )}
       </div>
@@ -647,13 +645,12 @@ function SkinTab() {
               <button
                 key={st.value}
                 onClick={() => setSkinType(st.value)}
-                className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-all ${
+                className={`flex items-center gap-3 rounded-none border px-4 py-3 text-left text-sm transition-all ${
                   skinType === st.value
                     ? "border-primary bg-primary/8 text-foreground"
                     : "border-border bg-card hover:border-primary/40 hover:bg-primary/5"
                 }`}
               >
-                <span className="text-xl flex-shrink-0">{st.emoji}</span>
                 <div>
                   <p className="font-medium">{st.label}</p>
                   <p className="text-xs text-muted-foreground">{st.desc}</p>
@@ -670,8 +667,8 @@ function SkinTab() {
       {/* Age range */}
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">Age Range</CardTitle>
-          <CardDescription>Helps us give age-appropriate recommendations.</CardDescription>
+          <CardTitle className="text-base">Age range</CardTitle>
+          <CardDescription>Helps us suggest products suited to your age.</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex flex-wrap gap-2">
@@ -679,7 +676,7 @@ function SkinTab() {
               <button
                 key={ar.value}
                 onClick={() => setAgeRange(ageRange === ar.value ? null : ar.value)}
-                className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-all ${
+                className={`rounded-none border px-4 py-1.5 text-sm font-medium transition-all ${
                   ageRange === ar.value
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-card hover:border-primary/40 text-muted-foreground"
@@ -695,7 +692,7 @@ function SkinTab() {
       {/* Skin concerns */}
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">Skin Concerns</CardTitle>
+          <CardTitle className="text-base">Skin concerns</CardTitle>
           <CardDescription>Select all that apply.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -704,7 +701,7 @@ function SkinTab() {
               <button
                 key={concern}
                 onClick={() => toggleItem(concerns, concern, setConcerns)}
-                className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-all ${
+                className={`rounded-none border px-3 py-1.5 text-xs font-medium transition-all ${
                   concerns.includes(concern)
                     ? "border-primary bg-primary/10 text-primary"
                     : "border-border bg-card hover:border-primary/40 text-muted-foreground"
@@ -721,7 +718,7 @@ function SkinTab() {
       {/* Sensitivities */}
       <Card>
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">Ingredient Preferences</CardTitle>
+          <CardTitle className="text-base">Ingredient preferences</CardTitle>
           <CardDescription>Choose ingredients you'd prefer to avoid.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -730,7 +727,7 @@ function SkinTab() {
               <button
                 key={s}
                 onClick={() => toggleItem(sensitivities, s, setSensitivities)}
-                className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-all ${
+                className={`rounded-none border px-3 py-1.5 text-xs font-medium transition-all ${
                   sensitivities.includes(s)
                     ? "border-primary bg-primary/10 text-primary"
                     : "border-border bg-card hover:border-primary/40 text-muted-foreground"
@@ -771,7 +768,7 @@ function RewardsTab() {
   const handleRedeem = async (rewardId: string, rewardName: string, needed: number) => {
     if (points < needed) {
       toast({
-        title: `Not enough points`,
+        title: "Not enough points",
         description: `You need ${needed - points} more points.`,
         variant: "destructive",
       });
@@ -780,13 +777,13 @@ function RewardsTab() {
     try {
       const result = await redeemReward.mutateAsync(rewardId);
       toast({
-        title: `${rewardName} redeemed!`,
+        title: `${rewardName} redeemed`,
         description: result.redemptionCode
           ? `Your code: ${result.redemptionCode}`
           : "Check your redemptions below.",
       });
     } catch (e: any) {
-      toast({ title: e.message ?? "Failed to redeem", variant: "destructive" });
+      toast({ title: e.message ?? "Could not redeem. Please try again", variant: "destructive" });
     }
   };
 
@@ -798,7 +795,7 @@ function RewardsTab() {
           <div className="flex items-end justify-between mb-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-primary mb-1">
-                Available Points
+                Available points
               </p>
               <p className="font-display text-5xl font-bold text-foreground">
                 {points.toLocaleString()}
@@ -852,7 +849,7 @@ function RewardsTab() {
       {/* Rewards shop */}
       <div>
         <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">
-          Rewards Shop
+          Available rewards
         </h3>
         {rewardsLoading ? (
           <div className="flex justify-center py-8">
@@ -870,12 +867,12 @@ function RewardsTab() {
                 <motion.div
                   key={reward.id}
                   whileHover={{ y: -2 }}
-                  className={`rounded-2xl border p-4 transition-colors ${
+                  className={`rounded-none border p-4 transition-colors ${
                     canAfford ? "border-primary/30 bg-card" : "border-border bg-card/50 opacity-70"
                   }`}
                 >
                   <div className="flex items-start gap-3 mb-3">
-                    <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-primary/10">
+                    <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-none bg-primary/10">
                       <IconComp className="h-4.5 w-4.5 text-primary" />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -938,13 +935,13 @@ function RewardsTab() {
       {(myRedemptions?.length ?? 0) > 0 && (
         <div>
           <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3">
-            My Redemptions
+            My redemptions
           </h3>
           <div className="space-y-2">
             {myRedemptions?.map((r) => (
               <div
                 key={r.id}
-                className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3"
+                className="flex items-center justify-between rounded-none border border-border bg-card px-4 py-3"
               >
                 <div>
                   <p className="text-sm font-medium">{r.reward.name}</p>
@@ -983,7 +980,7 @@ function RewardsTab() {
         <div>
           <h3 className="text-sm font-semibold uppercase tracking-wide text-muted-foreground mb-3 flex items-center gap-2">
             <History className="h-3.5 w-3.5" />
-            Points History
+            Points history
           </h3>
           <div className="space-y-2">
             {historyData?.transactions?.map((tx) => {
@@ -993,7 +990,7 @@ function RewardsTab() {
               return (
                 <div
                   key={tx.id}
-                  className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3"
+                  className="flex items-center justify-between rounded-none border border-border bg-card px-4 py-3"
                 >
                   <div className="flex items-center gap-3">
                     <div className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary flex-shrink-0">
@@ -1058,7 +1055,7 @@ const ProfilePage = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <SEO
-        title="My Profile — Skinevora"
+        title="My profile | Skinevora"
         description="Manage your skin profile, track your points and redeem rewards."
         noIndex
       />
@@ -1078,7 +1075,7 @@ const ProfilePage = () => {
                 Your <span>Skinevora</span> profile
               </h1>
               <p className="mt-3 text-sm text-muted-foreground">
-                Manage your skin profile, earn points for every action, and redeem rewards.
+                Manage your skin profile, earn points and redeem rewards.
               </p>
             </motion.div>
           </div>

@@ -30,7 +30,7 @@ function Pill({ children, onClick }: { children: React.ReactNode; onClick: () =>
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/80 px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
+      className="inline-flex items-center gap-1.5 rounded-none border border-border bg-background/80 px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
     >
       {children}
     </button>
@@ -43,7 +43,7 @@ function SimilarityBadge({ score }: { score: number }) {
     score >= 75 ? "bg-primary/10 text-primary border-primary/20" :
                   "bg-amber-100 text-amber-700 border-amber-200";
   return (
-    <span className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold leading-none ${color}`}>
+    <span className={`rounded-none border px-2 py-0.5 text-[10px] font-semibold leading-none ${color}`}>
       {score}% match
     </span>
   );
@@ -51,7 +51,7 @@ function SimilarityBadge({ score }: { score: number }) {
 
 function SavingsBadge({ pct }: { pct: number }) {
   return (
-    <span className="rounded-full bg-rose-100 border border-rose-200 px-2 py-0.5 text-[10px] font-semibold leading-none text-rose-700">
+    <span className="rounded-none bg-rose-100 border border-rose-200 px-2 py-0.5 text-[10px] font-semibold leading-none text-rose-700">
       Save {pct}%
     </span>
   );
@@ -155,7 +155,7 @@ function ProductSuggestionItem({
         <p className="text-sm font-medium text-foreground truncate leading-tight">{product.brand} {product.name}</p>
         <p className="text-xs text-muted-foreground mt-0.5">{price}</p>
       </div>
-      <span className="text-[10px] font-semibold rounded-full bg-secondary text-secondary-foreground px-2 py-0.5 shrink-0">Product</span>
+      <span className="text-[10px] font-semibold rounded-none bg-secondary text-secondary-foreground px-2 py-0.5 shrink-0">Product</span>
     </button>
   );
 }
@@ -224,7 +224,7 @@ function SuggestionsDropdown({
                 <Link
                   key={c.href}
                   to={c.href}
-                  className="flex-1 rounded-xl border border-border bg-muted/40 px-3 py-2 text-center text-xs font-medium text-foreground hover:border-primary/30 hover:bg-primary/5 hover:text-primary transition-colors"
+                  className="flex-1 rounded-none border border-border bg-muted/40 px-3 py-2 text-center text-xs font-medium text-foreground hover:border-primary/30 hover:bg-primary/5 hover:text-primary transition-colors"
                 >
                   <span className="block text-base mb-0.5">{c.emoji}</span>
                   {c.label}

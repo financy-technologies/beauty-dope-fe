@@ -84,18 +84,18 @@ export const IngredientPreferencesPanel: React.FC<IngredientPreferencesPanelProp
   return (
     <Card className="p-4 space-y-4">
       <p className="text-sm text-muted-foreground">
-        💡 Dupes will be re-ranked to prioritize your ingredient preferences.
+        Dupes are re-ordered so the ones that match these ingredient choices come first.
       </p>
 
       {/* Include Ingredients */}
       <div className="space-y-2">
         <label className="text-sm font-semibold text-foreground">
-          ✓ Want to Include
+          Must include
         </label>
         <div className="space-y-2">
           <div className="flex gap-2">
             <Input
-              placeholder="Search ingredient..."
+              placeholder="Search ingredients"
               value={includeInput}
               onChange={(e) => handleIncludeInputChange(e.target.value)}
               onKeyDown={(e) => {
@@ -106,6 +106,7 @@ export const IngredientPreferencesPanel: React.FC<IngredientPreferencesPanelProp
             <Button
               size="sm"
               onClick={() => addIncludeIngredient()}
+              aria-label="Add ingredient to include"
               className="px-3"
             >
               <Plus className="w-4 h-4" />
@@ -139,6 +140,7 @@ export const IngredientPreferencesPanel: React.FC<IngredientPreferencesPanelProp
                   <span className="capitalize">{ing.replace(/-/g, ' ')}</span>
                   <button
                     onClick={() => removeInclude(ing)}
+                    aria-label={`Remove ${ing.replace(/-/g, ' ')}`}
                     className="ml-1 hover:text-green-900"
                   >
                     <X className="w-3 h-3" />
@@ -153,12 +155,12 @@ export const IngredientPreferencesPanel: React.FC<IngredientPreferencesPanelProp
       {/* Exclude Ingredients */}
       <div className="space-y-2 pt-2 border-t border-border">
         <label className="text-sm font-semibold text-foreground">
-          ✗ Want to Exclude
+          Must not include
         </label>
         <div className="space-y-2">
           <div className="flex gap-2">
             <Input
-              placeholder="Search ingredient to avoid..."
+              placeholder="Search ingredients to avoid"
               value={excludeInput}
               onChange={(e) => handleExcludeInputChange(e.target.value)}
               onKeyDown={(e) => {
@@ -169,6 +171,7 @@ export const IngredientPreferencesPanel: React.FC<IngredientPreferencesPanelProp
             <Button
               size="sm"
               onClick={() => addExcludeIngredient()}
+              aria-label="Add ingredient to avoid"
               className="px-3"
             >
               <Plus className="w-4 h-4" />
@@ -202,6 +205,7 @@ export const IngredientPreferencesPanel: React.FC<IngredientPreferencesPanelProp
                   <span className="capitalize">{ing.replace(/-/g, ' ')}</span>
                   <button
                     onClick={() => removeExclude(ing)}
+                    aria-label={`Remove ${ing.replace(/-/g, ' ')}`}
                     className="ml-1 hover:text-red-900"
                   >
                     <X className="w-3 h-3" />

@@ -27,9 +27,9 @@ const Picks = () => {
   };
 
   return (
-    <section ref={frameRef} id="picks" className="sv-section mx-auto max-w-6xl scroll-mt-24 px-4 md:px-8">
-      <div className="mb-10 flex justify-center">
-        <div className="inline-flex rounded border border-[var(--dt-ink)]/25 bg-white p-1" role="tablist" aria-label="Dupes and products">
+    <section ref={frameRef} id="picks" className="sv-section mx-auto max-w-[88rem] scroll-mt-24 px-4 md:px-10">
+      <div className="mb-10 border-b-[1.5px] border-[var(--dt-ink)]">
+        <div className="flex gap-8" role="tablist" aria-label="Dupes and products">
           {SIDES.map((s, i) => (
             <button
               key={s.id}
@@ -48,8 +48,8 @@ const Picks = () => {
                 go(next.id);
                 document.getElementById(`picks-tab-${next.id}`)?.focus();
               }}
-              className={`min-h-11 rounded-[3px] px-4 py-2 text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dt-ink)] sm:px-6 ${
-                side === s.id ? "bg-[var(--dt-teal)] text-white" : "text-[var(--dt-ink)]/80 hover:text-[var(--dt-ink)]"
+              className={`-mb-[1.5px] min-h-12 border-b-[3px] pb-2 text-base font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dt-cobalt)] ${
+                side === s.id ? "border-[var(--dt-cobalt)] text-[var(--dt-ink)]" : "border-transparent text-ink/60 hover:text-[var(--dt-ink)]"
               }`}
             >
               {s.label}

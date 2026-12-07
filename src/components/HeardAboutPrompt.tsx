@@ -62,7 +62,7 @@ const HeardAboutPrompt = () => {
       await api.post("/heard-about", { channel, detail: detail.trim() || undefined });
       clearHeardAboutPending();
       setOpen(false);
-      toast({ title: "Thank you!", description: "That really helps us." });
+      toast({ title: "Thank you", description: "Your answer has been saved." });
     } catch {
       toast({ title: "Couldn't save your answer", description: "Please try again.", variant: "destructive" });
     } finally {
@@ -72,10 +72,10 @@ const HeardAboutPrompt = () => {
 
   return (
     <Dialog open={open} onOpenChange={(v) => !v && skip()}>
-      <DialogContent className="sm:max-w-md rounded-2xl">
+      <DialogContent className="sm:max-w-md rounded-none">
         <form onSubmit={submit} className="space-y-5">
           <DialogHeader className="text-left">
-            <DialogTitle className="font-display text-xl">Welcome! One quick question</DialogTitle>
+            <DialogTitle className="font-display text-xl">Welcome. One quick question</DialogTitle>
             <DialogDescription>How did you hear about Skinevora?</DialogDescription>
           </DialogHeader>
 
@@ -93,7 +93,7 @@ const HeardAboutPrompt = () => {
               <ToggleGroupItem
                 key={o.value}
                 value={o.value}
-                className="h-auto justify-start rounded-xl border border-border px-3 py-2.5 text-left text-sm font-normal hover:bg-muted data-[state=on]:border-primary data-[state=on]:bg-primary/10 data-[state=on]:text-primary data-[state=on]:font-medium"
+                className="h-auto justify-start rounded-none border border-border px-3 py-2.5 text-left text-sm font-normal hover:bg-muted data-[state=on]:border-primary data-[state=on]:bg-primary/10 data-[state=on]:text-primary data-[state=on]:font-medium"
               >
                 {o.label}
               </ToggleGroupItem>

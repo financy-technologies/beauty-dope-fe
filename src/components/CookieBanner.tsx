@@ -34,27 +34,27 @@ const CookieBanner = () => {
           transition={{ duration: 0.35, ease: "easeOut" }}
           role="region"
           aria-label="Cookie consent"
-          className="fixed inset-x-0 bottom-0 z-50 border-t border-[#2a2a2d]/15 bg-white/95 text-[#2a2a2d] backdrop-blur"
+          className="fixed inset-x-0 bottom-0 z-50 border-t border-[#121212]/15 bg-white/95 text-[#121212] backdrop-blur"
         >
           <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between md:px-8">
             <p className="text-sm leading-snug">
-              We use cookies to improve your experience and analyse usage.{" "}
-              <a href="/privacy" className="rounded-sm underline underline-offset-2 hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2a2a2d]">
-                Privacy Policy
+              We use cookies to run the site and see how it is used.{" "}
+              <a href="/privacy" className="rounded-sm underline underline-offset-2 hover:no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212]">
+                Privacy policy
               </a>
             </p>
             <div className="flex shrink-0 gap-2">
               <button
                 type="button"
                 onClick={decline}
-                className="h-9 flex-1 rounded-full border border-[#2a2a2d]/30 px-5 text-sm font-medium transition-colors hover:border-[#2a2a2d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2a2a2d] sm:flex-none"
+                className="h-9 flex-1 rounded-none border border-[#121212]/30 px-5 text-sm font-medium transition-colors hover:border-[#121212] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212] sm:flex-none"
               >
                 Decline
               </button>
               <button
                 type="button"
                 onClick={accept}
-                className="h-9 flex-1 rounded-full bg-[#2a2a2d] px-5 text-sm font-semibold text-white transition-colors hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2a2a2d] sm:flex-none"
+                className="h-9 flex-1 rounded-none bg-[#121212] px-5 text-sm font-semibold text-white transition-colors hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#121212] sm:flex-none"
               >
                 Accept all
               </button>

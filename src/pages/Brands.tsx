@@ -47,8 +47,8 @@ const Brands = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <SEO
-        title="Browse Brands"
-        description="Browse skincare and makeup brands on Skinevora and discover ingredient-matched alternatives by brand."
+        title="Browse brands"
+        description="Skincare and makeup brands on Skinevora. Pick a brand to see its products and cheaper options with matching ingredients."
         canonical="/brands"
       />
       <Header />
@@ -56,9 +56,9 @@ const Brands = () => {
         <section className="bg-gradient-hero py-16 md:py-20">
           <div className="container px-4 md:px-6 text-center">
             <p className="dt-section-label mb-2">Browse</p>
-            <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">Brands Directory</h1>
+            <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">All brands</h1>
             <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
-              Explore brands across skincare and makeup, then jump directly into dupe results.
+              Every skincare and makeup brand we cover. Pick one to see its products and their dupes.
             </p>
           </div>
         </section>
@@ -78,13 +78,13 @@ const Brands = () => {
             <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {isLoading
                 ? Array.from({ length: 9 }).map((_, index) => (
-                    <div key={index} className="h-24 rounded-xl border border-border bg-card animate-pulse" />
+                    <div key={index} className="h-24 rounded-none border border-border bg-card animate-pulse" />
                   ))
                 : brands.map((brand) => (
                     <Link
                       key={brand.name}
                       to={`/browse?q=${encodeURIComponent(brand.name)}`}
-                      className="rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/40"
+                      className="rounded-none border border-border bg-card p-4 transition-colors hover:border-primary/40"
                     >
                       <p className="font-semibold text-foreground">{brand.name}</p>
                       <p className="mt-1 text-xs text-muted-foreground">

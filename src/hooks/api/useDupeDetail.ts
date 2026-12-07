@@ -1,3 +1,4 @@
+import type { FormulaAnalysis, FormulaComparison } from '@/types/formula';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '@/integrations/api/client';
 
@@ -53,6 +54,7 @@ export interface DupeProduct {
   skinTypeSuitability: SkinTypeSuitability | null;
   skinTypeRecommendedFor: string[];
   parsedIngredients: ParsedIngredient[];
+  formula?: FormulaAnalysis;
 }
 
 export interface DupeDetail {
@@ -71,6 +73,8 @@ export interface DupeDetail {
   createdAt: string;
   original: DupeProduct;
   dupe: DupeProduct;
+  /** formula-by-formula comparison; missing until the new backend is deployed */
+  comparison?: FormulaComparison;
 }
 
 export function useDupeDetail(dupeId: string | undefined) {

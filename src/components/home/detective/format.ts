@@ -21,3 +21,16 @@ export const nameWithoutBrand = (brand: string, name: string) => {
 export const fallbackImg = (e: React.SyntheticEvent<HTMLImageElement>) => {
   if (!e.currentTarget.src.endsWith("/placeholder.svg")) e.currentTarget.src = "/placeholder.svg";
 };
+
+/** "hyaluronic-acid" -> "Hyaluronic acid" for the shared-actives row. */
+// "vitamin-e" -> "Vitamin E", "zinc-pca" -> "Zinc PCA": single letters and short acronyms in capitals
+const ACRONYMS = new Set(["pca", "aha", "bha", "pha", "spf", "uv", "dna", "nmf"]);
+export const activeLabel = (slug: string) => {
+  const s = slug
+    .replace(/-/g, " ")
+    .trim()
+    .split(/\s+/)
+    .map((w) => (w.length === 1 || ACRONYMS.has(w.toLowerCase()) ? w.toUpperCase() : w))
+    .join(" ");
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};

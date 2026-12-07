@@ -19,8 +19,8 @@ interface Props {
  * Renders nothing until SUBSTACK_URL is configured on the API.
  */
 const NewsletterSignup = ({
-  heading = "Stay ingredient-literate",
-  description = "New guides and dupes every week. No sponsored content. Science first.",
+  heading = "The weekly newsletter",
+  description = "New ingredient guides and dupes every week. No sponsored content.",
   variant = "section",
   className,
 }: Props) => {
@@ -28,7 +28,7 @@ const NewsletterSignup = ({
   if (!data?.enabled) return null;
 
   const form = hasDeclinedTracking() ? (
-    <Button asChild className="rounded-full px-6 font-semibold">
+    <Button asChild className="rounded-none px-6 font-semibold">
       <a href={data.subscribeUrl} target="_blank" rel="noopener noreferrer">
         Subscribe on Substack <ExternalLink className="ml-1.5 h-4 w-4" />
       </a>
@@ -38,7 +38,7 @@ const NewsletterSignup = ({
       <iframe
         src={data.embedUrl}
         title="Subscribe to the Skinevora newsletter"
-        className="h-[320px] w-full rounded-xl border border-border bg-white"
+        className="h-[320px] w-full rounded-none border border-border bg-white"
         loading="lazy"
         frameBorder={0}
         scrolling="no"

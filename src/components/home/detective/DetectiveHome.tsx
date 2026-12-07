@@ -1,23 +1,21 @@
 import Hero from "./Hero";
-import { BeautyMyths, Departments, TheMethod } from "./Sections";
-import Picks from "./Picks";
+import { BeautyMyths } from "./Sections";
+import HowWeRead from "./HowWeRead";
+import Famous from "./Famous";
+import Mission from "./Mission";
 import SkinEdit from "./SkinEdit";
 
-// Homepage order (29 Nov): hook (mascot hero + search) → what we do (this week's dupes ⇄
-// most-loved) → the problem (beauty myths) → browse (departments) → the proof (how we match) → read more (The Skin Edit, the blog) → footer.
+// Homepage order (7 Dec 2026, ingredient-first): hero + search → famous products by what's inside →
+// mission → reading the label (myths) → how we read a product → The Skin Edit → footer. No lifestyle photos.
 const DetectiveHome = () => (
   <>
     <Hero />
-    <Picks />
-    <section id="beauty-myths" aria-label="Beauty myths" className="scroll-mt-24">
-      <div className="sv-section mx-auto max-w-6xl px-4 md:px-8">
-        <BeautyMyths />
-      </div>
+    <Famous />
+    <Mission />
+    <section id="beauty-myths" aria-label="Reading the label" className="sv-section mx-auto max-w-[88rem] scroll-mt-24 px-4 md:px-10">
+      <BeautyMyths />
     </section>
-    <Departments />
-    <section id="how-we-match" aria-label="How we match" className="sv-section mx-auto max-w-6xl scroll-mt-24 px-4 md:px-8">
-      <TheMethod />
-    </section>
+    <HowWeRead />
     <SkinEdit />
   </>
 );

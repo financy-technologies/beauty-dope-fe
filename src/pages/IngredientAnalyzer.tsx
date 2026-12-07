@@ -90,7 +90,7 @@ function IngredientCard({ ingredient }: { ingredient: ParsedIngredient }) {
 
   if (!ingredient.found || !ingredient.info) {
     return (
-      <div className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3">
+      <div className="flex items-center justify-between rounded-none border border-border bg-card px-4 py-3">
         <span className="text-sm text-muted-foreground">{ingredient.raw}</span>
         <Badge variant="outline" className="text-xs text-muted-foreground">No data</Badge>
       </div>
@@ -103,7 +103,7 @@ function IngredientCard({ ingredient }: { ingredient: ParsedIngredient }) {
   return (
     <motion.div
       layout
-      className={`rounded-xl border px-4 py-3 ${RATING_STYLES[info.rating]}`}
+      className={`rounded-none border px-4 py-3 ${RATING_STYLES[info.rating]}`}
     >
       <div
         className="flex items-center justify-between cursor-pointer"
@@ -119,7 +119,7 @@ function IngredientCard({ ingredient }: { ingredient: ParsedIngredient }) {
         <div className="flex items-center gap-2 flex-shrink-0">
           {!info.fungalAcneSafe && (
             <Badge variant="outline" className="text-xs border-orange-300 text-orange-600 bg-orange-50">
-              FA Risk
+              Fungal acne risk
             </Badge>
           )}
           {info.comedogenic && (
@@ -189,8 +189,8 @@ const IngredientAnalyzer = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <SEO
-        title="Ingredient Analyzer — Decode Your Skincare"
-        description="Paste any skincare ingredient list and instantly see what each ingredient does, which are beneficial, which to be cautious of, and fungal acne safety flags."
+        title="Ingredient analyzer: what each ingredient does"
+        description="Paste a skincare ingredient list to see what each ingredient does, which ones need care, and which may be a problem for fungal acne."
         canonical="/ingredient-analyzer"
       />
       <Header />
@@ -207,13 +207,13 @@ const IngredientAnalyzer = () => {
             >
               <p className="dt-section-label mb-2">Ingredient Analyzer</p>
               <h1 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-                Decode your skincare
+                Check an ingredient list
                 <br />
-                <span>ingredient by ingredient</span>
+                <span>one ingredient at a time</span>
               </h1>
               <p className="mx-auto mt-5 max-w-xl text-base text-muted-foreground">
-                Paste the ingredient list from any product label. We'll flag actives, allergens,
-                fungal acne triggers, comedogenic ingredients, and more — in plain English.
+                Paste the ingredient list from any product label. We mark actives, common irritants,
+                possible fungal acne triggers and pore-clogging ingredients, in plain English.
               </p>
             </motion.div>
           </div>
@@ -223,24 +223,24 @@ const IngredientAnalyzer = () => {
         <section className="py-12 md:py-16">
           <div className="container px-4 md:px-6">
             <div className="mx-auto max-w-3xl">
-              <form onSubmit={handleAnalyze} className="rounded-2xl border border-border bg-card p-6 shadow-soft">
+              <form onSubmit={handleAnalyze} className="rounded-none border border-border bg-card p-6 shadow-soft">
                 <label className="block text-sm font-semibold text-foreground mb-2">
                   Paste ingredient list
                 </label>
                 <p className="text-xs text-muted-foreground mb-3">
-                  Separate ingredients with commas or line breaks. Copy directly from a product label or website.
+                  Separate ingredients with commas or line breaks. You can copy it straight from the label or a product page.
                 </p>
                 <textarea
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   rows={6}
                   placeholder="Water, Niacinamide, Glycerin, Hyaluronic Acid, Retinol, Fragrance..."
-                  className="w-full rounded-xl border border-input bg-background px-4 py-3 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring resize-none"
+                  className="w-full rounded-none border border-input bg-background px-4 py-3 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring resize-none"
                 />
                 <div className="mt-4 flex gap-3">
                   <Button type="submit" className="flex-1 font-semibold gap-2">
                     <Sparkles className="h-4 w-4" />
-                    Analyze Ingredients
+                    Check ingredients
                   </Button>
                   {results && (
                     <Button type="button" variant="outline" onClick={handleClear}>
@@ -255,13 +255,13 @@ const IngredientAnalyzer = () => {
                 <motion.div
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="mt-6 rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 flex items-center justify-between gap-3"
+                  className="mt-6 rounded-none border border-primary/20 bg-primary/5 px-4 py-3 flex items-center justify-between gap-3"
                 >
                   <p className="text-sm text-primary">
-                    <span className="font-semibold">Sample analysis below</span> — paste your own ingredient list above to get started.
+                    <span className="font-semibold">This is a sample.</span> Paste your own ingredient list above to check it.
                   </p>
                   <Button size="sm" variant="outline" onClick={handleTryExample} className="flex-shrink-0 text-xs">
-                    Copy example to editor
+                    Copy sample into the box
                   </Button>
                 </motion.div>
               )}
@@ -279,11 +279,11 @@ const IngredientAnalyzer = () => {
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                       {[
                         { label: "Beneficial", value: goodCount, className: "bg-green-50 border-green-200 text-green-700" },
-                        { label: "Use Caution", value: cautionCount, className: "bg-amber-50 border-amber-200 text-amber-700" },
+                        { label: "Use with care", value: cautionCount, className: "bg-amber-50 border-amber-200 text-amber-700" },
                         { label: "Unknown", value: unknownCount, className: "bg-secondary border-border text-muted-foreground" },
-                        { label: "Fungal Acne Risk", value: fungalRisk, className: "bg-orange-50 border-orange-200 text-orange-700" },
+                        { label: "Fungal acne risk", value: fungalRisk, className: "bg-orange-50 border-orange-200 text-orange-700" },
                       ].map(({ label, value, className }) => (
-                        <div key={label} className={`rounded-xl border px-4 py-3 text-center ${className}`}>
+                        <div key={label} className={`rounded-none border px-4 py-3 text-center ${className}`}>
                           <p className="font-display text-2xl font-bold">{value}</p>
                           <p className="text-xs font-medium mt-0.5">{label}</p>
                         </div>
@@ -294,11 +294,11 @@ const IngredientAnalyzer = () => {
                     <div>
                       <div className="flex items-center justify-between mb-3">
                         <h2 className="font-display text-lg font-semibold text-foreground">
-                          {results.length} ingredient{results.length !== 1 ? "s" : ""} analysed
+                          {results.length} ingredient{results.length !== 1 ? "s" : ""} checked
                         </h2>
                         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                           <Info className="h-3.5 w-3.5" />
-                          Click any ingredient for details
+                          Select an ingredient for details
                         </div>
                       </div>
                       <div className="space-y-2">
@@ -316,7 +316,7 @@ const IngredientAnalyzer = () => {
                     </div>
 
                     <p className="text-xs text-muted-foreground text-center pt-2">
-                      Analysis is for educational purposes only. Consult a dermatologist for personalised advice.
+                      This is general information, not medical advice. Patch test new products and see a dermatologist for advice on your skin.
                     </p>
                   </motion.div>
                 )}

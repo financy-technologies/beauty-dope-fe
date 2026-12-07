@@ -28,7 +28,7 @@ const Favorites = () => {
           <Skeleton className="h-8 w-48 mb-6" />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[...Array(4)].map((_, i) => (
-              <Skeleton key={i} className="aspect-square rounded-xl" />
+              <Skeleton key={i} className="aspect-square rounded-none" />
             ))}
           </div>
         </main>
@@ -47,19 +47,19 @@ const Favorites = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <SEO title="Your Favourites" description="Your saved skincare and makeup dupes on Skinevora." noIndex />
+      <SEO title="Your favourites" description="The skincare and makeup dupes you have saved on Skinevora." noIndex />
       <Header />
       <main className="flex-1 container px-4 py-10 md:px-6">
         <div className="mb-8 flex items-center gap-3">
           <Heart className="h-6 w-6 text-rose fill-rose" />
-          <h1 className="font-display text-3xl font-semibold tracking-tight">Your Favorites</h1>
+          <h1 className="font-display text-3xl font-semibold tracking-tight">Your favourites</h1>
         </div>
 
         {isLoading ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[...Array(4)].map((_, i) => (
               <div key={i} className="space-y-4">
-                <Skeleton className="aspect-square rounded-xl" />
+                <Skeleton className="aspect-square rounded-none" />
                 <Skeleton className="h-4 w-3/4" />
                 <Skeleton className="h-4 w-1/2" />
               </div>
@@ -68,13 +68,13 @@ const Favorites = () => {
         ) : !favDupes?.length ? (
           <div className="py-20 text-center space-y-4">
             <Heart className="mx-auto h-12 w-12 text-muted-foreground" />
-            <p className="text-muted-foreground">No favorites yet.</p>
+            <p className="text-muted-foreground">No saved dupes yet. Tap the heart on any dupe to keep it here.</p>
             <Button asChild variant="outline">
-              <Link to="/browse">Browse Dupes</Link>
+              <Link to="/browse">Browse dupes</Link>
             </Button>
           </div>
         ) : (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {favDupes.map((dupe) => (
               <DupeCard
                 key={dupe.id}

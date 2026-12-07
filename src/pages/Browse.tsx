@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { FamousCard, type FamousProduct } from "@/components/home/detective/Famous";
 import { useSearchParams, Link } from "react-router-dom";
 import { nameWithoutBrand } from "@/components/home/detective/format";
 import Header from "@/components/layout/Header";
@@ -19,10 +20,10 @@ import { cn } from "@/lib/utils";
 // ─── Constants ─────────────────────────────────────────────────────────────────
 
 const SORT_OPTIONS = [
-  { value: "similarity",  label: "Best Match" },
-  { value: "savings",     label: "Most Savings" },
-  { value: "confidence",  label: "High Confidence" },
-  { value: "rating",      label: "Top Rated" },
+  { value: "similarity",  label: "Best match" },
+  { value: "savings",     label: "Biggest saving" },
+  { value: "confidence",  label: "High confidence" },
+  { value: "rating",      label: "Top rated" },
   { value: "created_at",  label: "Newest" },
 ] as const;
 
@@ -41,6 +42,9 @@ interface ProductItem {
   imageUrl?: string;
   category: string;
   subcategory?: string;
+  size?: string;
+  ingredients?: string | string[];
+  ingredientBreakdown?: FamousProduct["ingredientBreakdown"];
 }
 
 function formatPrice(price: number, currency?: string, normalizedInr?: number): string {
@@ -51,43 +55,16 @@ function formatPrice(price: number, currency?: string, normalizedInr?: number): 
 
 // ─── Product card ──────────────────────────────────────────────────────────────
 
+// Same card as the homepage "what's really inside" shelf: ingredient count and actives on top,
+// key ingredients and price per ml underneath (7 Dec 2026).
 function ProductCard({ product }: { product: ProductItem }) {
-  // Same design as the homepage "most-loved products" cards.
-  return (
-    <Link
-      to={`/product/${product.id}`}
-      className="group block min-w-0 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--dt-ink)]"
-    >
-      <span className="text-xs font-medium capitalize text-[var(--dt-ink)]/70">{product.subcategory ?? product.category}</span>
-      <span className="relative mt-2 block aspect-square">
-        {product.imageUrl ? (
-          <img
-            src={product.imageUrl}
-            alt={product.name}
-            loading="lazy"
-            width={300}
-            height={300}
-            className="h-full w-full object-contain mix-blend-multiply transition-transform group-hover:-translate-y-1 motion-reduce:transition-none"
-            onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder.svg'; }}
-          />
-        ) : (
-          <span className="grid h-full w-full place-items-center rounded-2xl bg-white/60">
-            <Package aria-hidden="true" className="h-10 w-10 text-[var(--dt-ink)]/30" />
-          </span>
-        )}
-        <span className="absolute bottom-1 right-1 rounded-full bg-[var(--dt-dupe)] px-2 py-0.5 text-sm font-bold text-white">✦ Dupes</span>
-      </span>
-      <span className="mt-3 block text-xs font-medium text-[var(--dt-ink)]/70">{product.brand}</span>
-      <span className="mt-0.5 line-clamp-2 text-sm font-medium leading-snug">{nameWithoutBrand(product.brand, product.name)}</span>
-      <span className="mt-2 block text-sm font-bold">{formatPrice(product.price, product.currency, product.normalizedPriceInr)}</span>
-    </Link>
-  );
+  return <FamousCard p={product as FamousProduct} compact />;
 }
 
 function ProductSkeleton() {
   return (
     <div className="space-y-3">
-      <Skeleton className="aspect-square rounded-2xl" />
+      <Skeleton className="aspect-square rounded-none" />
       <Skeleton className="h-3 w-2/3" />
       <Skeleton className="h-4 w-full" />
       <Skeleton className="h-3 w-1/3" />
@@ -243,13 +220,13 @@ const Browse = () => {
 
   const pageTitle = mode === 'products'
     ? (categoryParam
-        ? `${categoryParam.charAt(0).toUpperCase() + categoryParam.slice(1)} Products`
-        : 'Browse All Products')
+        ? `${categoryParam.charAt(0).toUpperCase() + categoryParam.slice(1)} products`
+        : 'All products')
     : (subcategoryParam
-        ? subcategoryParam.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) + ' Dupes'
+        ? subcategoryParam.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase()) + ' dupes'
         : categoryParam
-        ? categoryParam.charAt(0).toUpperCase() + categoryParam.slice(1) + ' Dupes'
-        : 'Browse All Dupes');
+        ? categoryParam.charAt(0).toUpperCase() + categoryParam.slice(1) + ' dupes'
+        : 'All dupes');
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -257,8 +234,8 @@ const Browse = () => {
         title={pageTitle}
         description={
           mode === 'products'
-            ? 'Discover skincare and makeup products with ingredient analysis, SkinEvora scores, and affordable dupes on Skinevora.'
-            : 'Browse 2,500+ ingredient-matched dupes for luxury skincare and makeup on Skinevora.'
+            ? 'Skincare and makeup products with their ingredients explained, Skinevora scores, and cheaper products with the same formula.'
+            : '2,500+ cheaper alternatives to premium skincare and makeup, matched on ingredients, on Skinevora.'
         }
         canonical="/browse"
       />
@@ -270,7 +247,7 @@ const Browse = () => {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <h1 className="font-display text-3xl font-semibold tracking-tight">{pageTitle}</h1>
 
-            <div className="flex items-center bg-muted rounded-xl p-1 self-start sm:self-auto">
+            <div className="flex items-center bg-muted rounded-none p-1 self-start sm:self-auto">
               <button
                 type="button"
                 onClick={() => setMode('dupes')}
@@ -310,8 +287,8 @@ const Browse = () => {
                 ref={inputRef}
                 placeholder={
                   mode === 'products'
-                    ? "Search products by brand or name…"
-                    : "Search dupes by brand or product… (⌘K)"
+                    ? "Search by brand or product name"
+                    : "Search dupes by brand or product (Ctrl+K)"
                 }
                 value={searchQuery}
                 onChange={(e) => handleChange(e.target.value)}
@@ -389,11 +366,11 @@ const Browse = () => {
         {/* ── Dupes Grid ─────────────────────────────────────── */}
         {mode === 'dupes' && (
           <>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {dupesLoading && displayDupes.length === 0
                 ? [...Array(PAGE_SIZE_DUPES)].map((_, i) => (
                     <div key={i} className="space-y-4">
-                      <Skeleton className="aspect-square rounded-xl" />
+                      <Skeleton className="aspect-square rounded-none" />
                       <Skeleton className="h-4 w-3/4" />
                       <Skeleton className="h-4 w-1/2" />
                     </div>
@@ -404,7 +381,7 @@ const Browse = () => {
                     <Search className="h-10 w-10 mx-auto mb-4 text-muted-foreground/40" />
                     <p className="text-muted-foreground font-medium">No dupes found.</p>
                     <p className="text-sm text-muted-foreground mt-1">
-                      Try a different search or browse by category.
+                      Try another product name, or browse by category.
                     </p>
                   </div>
                 )
@@ -429,7 +406,7 @@ const Browse = () => {
                 <Button
                   variant="outline"
                   size="lg"
-                  className="rounded-xl px-8 gap-2"
+                  className="rounded-none px-8 gap-2"
                   onClick={() => setDupeLimit((l) => l + PAGE_SIZE_DUPES)}
                 >
                   Load more dupes
@@ -448,7 +425,7 @@ const Browse = () => {
         {/* ── Products Grid ───────────────────────────────────── */}
         {mode === 'products' && (
           <>
-            <div className="grid gap-5 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            <div className="grid grid-cols-2 gap-x-5 gap-y-12 sm:gap-x-8 lg:grid-cols-3 xl:grid-cols-4">
               {productsLoading && displayProducts.length === 0
                 ? [...Array(PAGE_SIZE_PRODUCTS)].map((_, i) => <ProductSkeleton key={i} />)
                 : displayProducts.length === 0 && !productsLoading
@@ -457,7 +434,7 @@ const Browse = () => {
                     <Package className="h-10 w-10 mx-auto mb-4 text-muted-foreground/40" />
                     <p className="text-muted-foreground font-medium">No products found.</p>
                     <p className="text-sm text-muted-foreground mt-1">
-                      Try a different search term.
+                      Check the spelling or try the brand name on its own.
                     </p>
                   </div>
                 )
@@ -472,7 +449,7 @@ const Browse = () => {
                 <Button
                   variant="outline"
                   size="lg"
-                  className="rounded-xl px-8 gap-2"
+                  className="rounded-none px-8 gap-2"
                   onClick={() => setProductLimit((l) => l + PAGE_SIZE_PRODUCTS)}
                 >
                   Load more products

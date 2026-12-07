@@ -8,6 +8,7 @@ import {
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import ReviewSection from "@/components/dupe/ReviewSection";
+import HowTheyDiffer from "@/components/product/HowTheyDiffer";
 import { useDupeDetail, type DupeProduct, type IngredientBreakdown, type SkinTypeSuitability } from "@/hooks/api/useDupeDetail";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
@@ -24,9 +25,9 @@ const LABEL_STYLES: Record<string, string> = {
   'inspired-by': 'bg-[var(--dt-dupe-soft)] text-[var(--dt-dupe-deep)]',
 };
 const LABEL_TEXT: Record<string, string> = {
-  'exact-match': 'Exact Match',
-  'close-dupe':  'Close Dupe',
-  'inspired-by': 'Inspired By',
+  'exact-match': 'Exact match',
+  'close-dupe':  'Close dupe',
+  'inspired-by': 'Similar, not the same',
 };
 
 function formatPrice(price: number, currency?: string, normalizedPriceInr?: number): string {
@@ -67,28 +68,28 @@ const SKIN_TYPE_LABELS: Record<string, string> = {
 };
 
 const ACTIVE_BENEFITS: Record<string, string[]> = {
-  'hyaluronic acid': ['Deep Hydration', 'Plumping'],
-  'niacinamide': ['Pore Minimising', 'Brightening', 'Oil Control'],
-  'retinol': ['Anti-Aging', 'Cell Turnover'],
+  'hyaluronic acid': ['Hydration', 'Plumping'],
+  'niacinamide': ['Pore appearance', 'Brightening', 'Oil control'],
+  'retinol': ['Fine lines', 'Cell turnover'],
   'vitamin c': ['Brightening', 'Antioxidant'],
-  'salicylic acid': ['Exfoliation', 'Acne Control'],
+  'salicylic acid': ['Exfoliation', 'Acne'],
   'glycerin': ['Humectant', 'Hydration'],
-  'ceramides': ['Barrier Repair', 'Moisture Lock'],
-  'peptides': ['Firming', 'Anti-Aging'],
+  'ceramides': ['Barrier repair', 'Holds in moisture'],
+  'peptides': ['Firming', 'Fine lines'],
   'aha': ['Exfoliation', 'Brightening'],
-  'bha': ['Pore Cleansing', 'Exfoliation'],
-  'squalane': ['Emollient', 'Non-Comedogenic'],
-  'centella asiatica': ['Soothing', 'Barrier Repair'],
+  'bha': ['Clears pores', 'Exfoliation'],
+  'squalane': ['Emollient', 'Non-comedogenic'],
+  'centella asiatica': ['Soothing', 'Barrier repair'],
   'vitamin e': ['Antioxidant', 'Moisturising'],
-  'lactic acid': ['Gentle Exfoliation', 'Hydration'],
-  'azelaic acid': ['Brightening', 'Acne Control'],
+  'lactic acid': ['Gentle exfoliation', 'Hydration'],
+  'azelaic acid': ['Brightening', 'Acne'],
 };
 
 function getBenefitsForActives(actives: string[]): { active: string; benefits: string[] }[] {
   return actives
     .map((a) => ({
       active: a,
-      benefits: ACTIVE_BENEFITS[a.toLowerCase()] ?? ['Active Ingredient'],
+      benefits: ACTIVE_BENEFITS[a.toLowerCase()] ?? ['Active ingredient'],
     }))
     .filter((x) => x.benefits.length > 0);
 }
@@ -109,11 +110,11 @@ function EfficacyBadge({ score }: { score: number }) {
 function IrritancyBadge({ breakdown }: { breakdown: IngredientBreakdown | null }) {
   const { label, color, bg } = getIrritancyLevel(breakdown);
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${bg} ${color}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-none border px-3 py-1 text-xs font-semibold ${bg} ${color}`}>
       {label === 'Low' ? <CheckCircle2 className="h-3.5 w-3.5" /> :
        label === 'High' ? <XCircle className="h-3.5 w-3.5" /> :
        <AlertTriangle className="h-3.5 w-3.5" />}
-      {label} Irritancy
+      {label === 'Unknown' ? 'Irritation risk unknown' : `${label} irritation risk`}
     </span>
   );
 }
@@ -123,18 +124,18 @@ function SafetyFlags({ breakdown }: { breakdown: IngredientBreakdown | null }) {
   return (
     <div className="flex flex-wrap gap-2">
       {breakdown.fungalAcneSafe && (
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
-          <ShieldCheck className="h-3.5 w-3.5" /> Fungal Acne Safe
+        <span className="inline-flex items-center gap-1.5 rounded-none border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
+          <ShieldCheck className="h-3.5 w-3.5" /> Fungal acne safe
         </span>
       )}
       {breakdown.pregnancySafe && (
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
-          <ShieldCheck className="h-3.5 w-3.5" /> Pregnancy Safe
+        <span className="inline-flex items-center gap-1.5 rounded-none border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
+          <ShieldCheck className="h-3.5 w-3.5" /> Pregnancy safe
         </span>
       )}
       {!breakdown.fungalAcneSafe && (
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-700">
-          <AlertTriangle className="h-3.5 w-3.5" /> May Trigger Fungal Acne
+        <span className="inline-flex items-center gap-1.5 rounded-none border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-700">
+          <AlertTriangle className="h-3.5 w-3.5" /> May trigger fungal acne
         </span>
       )}
     </div>
@@ -188,14 +189,14 @@ function IngredientAnalysisPanel({ product, similarity }: { product: DupeProduct
 
       {/* Can It Cause Trouble? */}
       {breakdown && (breakdown.comedogenicCount > 0 || !breakdown.fungalAcneSafe) && (
-        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
+        <div className="rounded-none border border-amber-200 bg-amber-50 p-4">
           <h4 className="text-sm font-semibold text-amber-800 mb-2 flex items-center gap-2">
             <AlertTriangle className="h-4 w-4" />
-            Can It Cause Trouble?
+            Possible issues
           </h4>
           <div className="space-y-1.5 text-xs text-amber-700">
             {breakdown.comedogenicCount > 0 && (
-              <p>· Contains <strong>{breakdown.comedogenicCount}</strong> comedogenic ingredient{breakdown.comedogenicCount > 1 ? 's' : ''} (max rating: {breakdown.maxComedogenicity}/5). May clog pores for acne-prone skin.</p>
+              <p>· Contains <strong>{breakdown.comedogenicCount}</strong> comedogenic ingredient{breakdown.comedogenicCount > 1 ? 's' : ''} (max rating: {breakdown.maxComedogenicity}/5). These may clog pores if you are acne-prone.</p>
             )}
             {!breakdown.fungalAcneSafe && (
               <p>· Contains ingredients that may trigger pityrosporum (fungal) folliculitis.</p>
@@ -209,15 +210,15 @@ function IngredientAnalysisPanel({ product, similarity }: { product: DupeProduct
         <div>
           <h4 className="text-sm font-semibold mb-3 flex items-center gap-2">
             <Leaf className="h-4 w-4 text-primary" />
-            Works For
+            What the actives do
           </h4>
           <div className="grid grid-cols-1 gap-2">
             {benefits.map(({ active, benefits: bens }) => (
-              <div key={active} className="flex items-center justify-between rounded-xl border border-border bg-muted/30 px-4 py-2.5">
+              <div key={active} className="flex items-center justify-between rounded-none border border-border bg-muted/30 px-4 py-2.5">
                 <span className="text-sm font-medium capitalize">{active}</span>
                 <div className="flex flex-wrap gap-1 justify-end">
                   {bens.map((b) => (
-                    <span key={b} className="rounded-full bg-primary/10 border border-primary/20 px-2 py-0.5 text-[10px] font-medium text-primary">
+                    <span key={b} className="rounded-none bg-primary/10 border border-primary/20 px-2 py-0.5 text-[10px] font-medium text-primary">
                       {b}
                     </span>
                   ))}
@@ -233,7 +234,7 @@ function IngredientAnalysisPanel({ product, similarity }: { product: DupeProduct
         <div>
           <h4 className="text-sm font-semibold mb-3 flex items-center gap-2">
             <Droplets className="h-4 w-4 text-primary" />
-            Skin Type Suitability
+            Skin type fit
           </h4>
           <div className="space-y-2.5">
             {(Object.entries(product.skinTypeSuitability) as [string, number][]).map(([type, score]) => (
@@ -257,22 +258,22 @@ function IngredientAnalysisPanel({ product, similarity }: { product: DupeProduct
         <div>
           <h4 className="text-sm font-semibold mb-3 flex items-center gap-2">
             <FlaskConical className="h-4 w-4 text-primary" />
-            Ingredient Breakdown
+            Ingredients
           </h4>
           <Tabs value={tab} onValueChange={(v) => setTab(v as any)}>
             <TabsList className="w-full grid grid-cols-3 mb-4 h-9">
-              <TabsTrigger value="actives" className="text-xs">Key Actives</TabsTrigger>
+              <TabsTrigger value="actives" className="text-xs">Key actives</TabsTrigger>
               <TabsTrigger value="all" className="text-xs">All ({allIngredients.length})</TabsTrigger>
-              <TabsTrigger value="concerns" className="text-xs">Concerns</TabsTrigger>
+              <TabsTrigger value="concerns" className="text-xs">Watch for</TabsTrigger>
             </TabsList>
 
             <TabsContent value="actives" className="space-y-2">
               {breakdown.actives.length === 0 ? (
-                <p className="text-xs text-muted-foreground">No recognised actives detected.</p>
+                <p className="text-xs text-muted-foreground">No actives we recognise in this list.</p>
               ) : (
                 <div className="grid grid-cols-2 gap-2">
                   {breakdown.actives.map((a) => (
-                    <div key={a} className="rounded-xl border border-primary/20 bg-primary/5 px-3 py-2.5">
+                    <div key={a} className="rounded-none border border-primary/20 bg-primary/5 px-3 py-2.5">
                       <p className="text-xs font-semibold capitalize text-primary">{a}</p>
                       <p className="text-[10px] text-muted-foreground mt-0.5">Active ingredient</p>
                     </div>
@@ -284,7 +285,7 @@ function IngredientAnalysisPanel({ product, similarity }: { product: DupeProduct
                   <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mt-3 mb-2">Humectants</p>
                   <div className="flex flex-wrap gap-1.5">
                     {breakdown.humectants.map((h) => (
-                      <span key={h} className="rounded-full border border-border bg-secondary px-2.5 py-1 text-[10px] font-medium capitalize">{h}</span>
+                      <span key={h} className="rounded-none border border-border bg-secondary px-2.5 py-1 text-[10px] font-medium capitalize">{h}</span>
                     ))}
                   </div>
                 </div>
@@ -294,7 +295,7 @@ function IngredientAnalysisPanel({ product, similarity }: { product: DupeProduct
                   <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mt-3 mb-2">Emollients</p>
                   <div className="flex flex-wrap gap-1.5">
                     {breakdown.emollients.map((e) => (
-                      <span key={e} className="rounded-full border border-border bg-secondary px-2.5 py-1 text-[10px] font-medium capitalize">{e}</span>
+                      <span key={e} className="rounded-none border border-border bg-secondary px-2.5 py-1 text-[10px] font-medium capitalize">{e}</span>
                     ))}
                   </div>
                 </div>
@@ -304,7 +305,7 @@ function IngredientAnalysisPanel({ product, similarity }: { product: DupeProduct
                   <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mt-3 mb-2">Preservatives</p>
                   <div className="flex flex-wrap gap-1.5">
                     {breakdown.preservatives.map((p) => (
-                      <span key={p} className="rounded-full border border-border bg-secondary px-2.5 py-1 text-[10px] font-medium capitalize">{p}</span>
+                      <span key={p} className="rounded-none border border-border bg-secondary px-2.5 py-1 text-[10px] font-medium capitalize">{p}</span>
                     ))}
                   </div>
                 </div>
@@ -313,12 +314,12 @@ function IngredientAnalysisPanel({ product, similarity }: { product: DupeProduct
 
             <TabsContent value="all">
               {allIngredients.length === 0 ? (
-                <p className="text-xs text-muted-foreground">No ingredient data available.</p>
+                <p className="text-xs text-muted-foreground">We don't have the ingredient list for this product yet.</p>
               ) : (
                 <>
                   <div className="flex flex-wrap gap-1.5">
                     {displayIngredients.map((ing, i) => (
-                      <span key={ing + i} className="rounded-full border border-border bg-card px-2.5 py-1 text-[11px] font-medium capitalize">
+                      <span key={ing + i} className="rounded-none border border-border bg-card px-2.5 py-1 text-[11px] font-medium capitalize">
                         {i + 1}. {ing}
                       </span>
                     ))}
@@ -341,28 +342,28 @@ function IngredientAnalysisPanel({ product, similarity }: { product: DupeProduct
 
             <TabsContent value="concerns" className="space-y-3">
               {breakdown.comedogenicCount === 0 && breakdown.fungalAcneSafe && breakdown.pregnancySafe ? (
-                <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3">
+                <div className="flex items-center gap-2 rounded-none border border-emerald-200 bg-emerald-50 px-4 py-3">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 flex-shrink-0" />
-                  <p className="text-sm text-emerald-700">No significant concerns detected. This formula looks clean!</p>
+                  <p className="text-sm text-emerald-700">Nothing to flag. No pore-clogging ingredients, nothing known to trigger fungal acne, and nothing to avoid in pregnancy.</p>
                 </div>
               ) : (
                 <div className="space-y-2">
                   {breakdown.comedogenicCount > 0 && (
-                    <div className="rounded-xl border border-amber-200 bg-amber-50 p-3">
-                      <p className="text-xs font-semibold text-amber-800">Comedogenic Risk</p>
+                    <div className="rounded-none border border-amber-200 bg-amber-50 p-3">
+                      <p className="text-xs font-semibold text-amber-800">May clog pores</p>
                       <p className="text-xs text-amber-700 mt-1">{breakdown.comedogenicCount} comedogenic ingredient{breakdown.comedogenicCount > 1 ? 's' : ''} · highest rating {breakdown.maxComedogenicity}/5</p>
                     </div>
                   )}
                   {!breakdown.fungalAcneSafe && (
-                    <div className="rounded-xl border border-orange-200 bg-orange-50 p-3">
-                      <p className="text-xs font-semibold text-orange-800">Fungal Acne Trigger</p>
+                    <div className="rounded-none border border-orange-200 bg-orange-50 p-3">
+                      <p className="text-xs font-semibold text-orange-800">May trigger fungal acne</p>
                       <p className="text-xs text-orange-700 mt-1">Contains ingredients that may worsen pityrosporum folliculitis.</p>
                     </div>
                   )}
                   {!breakdown.pregnancySafe && (
-                    <div className="rounded-xl border border-red-200 bg-red-50 p-3">
-                      <p className="text-xs font-semibold text-red-800">Not Pregnancy Safe</p>
-                      <p className="text-xs text-red-700 mt-1">Contains ingredients not recommended during pregnancy. Consult your doctor.</p>
+                    <div className="rounded-none border border-red-200 bg-red-50 p-3">
+                      <p className="text-xs font-semibold text-red-800">Not recommended in pregnancy</p>
+                      <p className="text-xs text-red-700 mt-1">Contains ingredients not recommended during pregnancy. Check with your doctor before using it.</p>
                     </div>
                   )}
                 </div>
@@ -377,7 +378,7 @@ function IngredientAnalysisPanel({ product, similarity }: { product: DupeProduct
         <details className="group">
           <summary className="cursor-pointer text-xs text-muted-foreground hover:text-foreground flex items-center gap-1.5 list-none">
             <Info className="h-3.5 w-3.5" />
-            Full INCI ingredient list
+            Full ingredient list (INCI)
             <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" />
           </summary>
           <p className="mt-2 rounded-lg border border-border bg-muted/30 p-3 text-[11px] text-muted-foreground leading-relaxed font-mono">
@@ -392,19 +393,19 @@ function IngredientAnalysisPanel({ product, similarity }: { product: DupeProduct
 function HonestyCheck({ similarityScore, sharedActives }: { similarityScore: number; sharedActives: string[] }) {
   const score = similarityScore;
   const color = score >= 80 ? 'text-emerald-600' : score >= 60 ? 'text-amber-600' : 'text-red-500';
-  const label = score >= 80 ? 'Highly Accurate Dupe' : score >= 60 ? 'Close Alternative' : 'Inspired By';
+  const label = score >= 80 ? 'Very close match' : score >= 60 ? 'Close match' : 'Partial match';
   const description = score >= 80
-    ? 'The overall formulation — actives, base ingredients, and texture — closely mirrors the original.'
+    ? 'The actives, base ingredients and texture are very close to the original.'
     : score >= 60
-    ? 'Performs similarly for most use cases. Minor differences in supporting ingredients.'
-    : 'Inspired by the original. Expect a different but budget-friendly experience.';
+    ? 'Should work much the same for most people. The supporting ingredients differ slightly.'
+    : 'Shares part of the formula of the original, not all of it. Expect it to feel and perform differently, at a lower price.';
 
   return (
-    <div className="rounded-xl border bg-muted/30 p-5">
+    <div className="rounded-none border bg-muted/30 p-5">
       <h3 className="text-sm font-semibold mb-4 flex items-center gap-2">
         <ShieldCheck className="h-4 w-4 text-primary" />
-        Honesty Check
-        <span className="text-xs text-muted-foreground font-normal ml-1">— Does it deliver on its promise?</span>
+        How close is it
+        <span className="text-xs text-muted-foreground font-normal ml-1">How much of the original formula this product shares</span>
       </h3>
       <div className="flex items-center gap-5">
         <div className="text-center flex-shrink-0">
@@ -440,8 +441,8 @@ const DupeDetail = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <SEO
-        title={seoName ? `${seoName} Dupe — ${seoBrand} vs ${dupeBrand}` : "Dupe Comparison"}
-        description={seoName ? `Compare ${seoName} by ${seoBrand} with its affordable dupe by ${dupeBrand}. See ingredient similarity, savings, and community reviews on Skinevora.` : "Ingredient-matched dupe comparison on Skinevora."}
+        title={seoName ? `${seoName} dupe: ${seoBrand} vs ${dupeBrand}` : "Dupe comparison"}
+        description={seoName ? `${seoName} by ${seoBrand} next to a cheaper product by ${dupeBrand}. See how similar the ingredients are, the price difference, and reviews on Skinevora.` : "A product and a cheaper one with a similar formula, compared on Skinevora."}
         canonical={id ? `/dupe/${id}` : undefined}
         ogType="product"
       />
@@ -452,36 +453,36 @@ const DupeDetail = () => {
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mb-6"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to Browse
+          Back to browse
         </Link>
 
         {isLoading ? (
           <div className="space-y-6">
             <Skeleton className="h-8 w-64" />
             <div className="grid gap-6 md:grid-cols-2">
-              <Skeleton className="aspect-square rounded-2xl" />
-              <Skeleton className="aspect-square rounded-2xl" />
+              <Skeleton className="aspect-square rounded-none" />
+              <Skeleton className="aspect-square rounded-none" />
             </div>
           </div>
         ) : error || !dupe ? (
-          <div className="py-20 text-center text-muted-foreground">Dupe not found.</div>
+          <div className="py-20 text-center text-muted-foreground">We couldn't find this dupe. It may have been removed.</div>
         ) : (
           <div className="space-y-10">
 
             {/* ── Header ─────────────────────────────────────────────── */}
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-3">
-                <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
+                <span className="rounded-none bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
                   {dupe.category}
                 </span>
                 {dupe.dupeLabel && (
-                  <span className={cn("rounded-full px-3 py-1 text-xs font-semibold", LABEL_STYLES[dupe.dupeLabel] ?? 'bg-[var(--dt-dupe)] text-white')}>
+                  <span className={cn("rounded-none px-3 py-1 text-xs font-semibold", LABEL_STYLES[dupe.dupeLabel] ?? 'bg-[var(--dt-dupe)] text-white')}>
                     {LABEL_TEXT[dupe.dupeLabel] ?? dupe.dupeLabel}
                   </span>
                 )}
                 {dupe.dupeRank === 1 && (
-                  <span className="rounded-full bg-primary/10 border border-primary/30 px-3 py-1 text-xs font-medium text-gold-dark">
-                    #1 Best Dupe
+                  <span className="rounded-none bg-primary/10 border border-primary/30 px-3 py-1 text-xs font-medium text-gold-dark">
+                    Best dupe
                   </span>
                 )}
               </div>
@@ -517,23 +518,23 @@ const DupeDetail = () => {
 
             {/* ── Shared Key Actives ──────────────────────────────────── */}
             {dupe.sharedActives?.length > 0 && (
-              <div className="rounded-xl border border-primary/20 bg-primary/5 p-5">
+              <div className="rounded-none border border-primary/20 bg-primary/5 p-5">
                 <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
                   <Zap className="h-4 w-4 text-primary" />
-                  Shared Key Actives
+                  Key actives in both
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {dupe.sharedActives.map((active) => (
                     <span
                       key={active}
-                      className="rounded-full border border-primary/30 bg-white px-3 py-1 text-xs font-medium capitalize text-primary shadow-sm"
+                      className="rounded-none border border-primary/30 bg-white px-3 py-1 text-xs font-medium capitalize text-primary shadow-sm"
                     >
                       {active.replace(/-/g, ' ')}
                     </span>
                   ))}
                 </div>
                 <p className="mt-3 text-xs text-muted-foreground">
-                  These are the hero actives shared by both products. The overall match score also factors in base ingredients, emollients, and formulation structure.
+                  Both products contain these key actives. The match score also counts the base ingredients, emollients and how the formula is built.
                 </p>
               </div>
             )}
@@ -542,7 +543,7 @@ const DupeDetail = () => {
             <div className="grid gap-6 md:grid-cols-2">
 
               {/* Original */}
-              <div className="rounded-2xl border border-border bg-card overflow-hidden flex flex-col">
+              <div className="rounded-none border border-border bg-card overflow-hidden flex flex-col">
                 {dupe.original.image && (
                   <img src={dupe.original.image} alt={dupe.original.name} className="w-full aspect-square object-cover" />
                 )}
@@ -571,14 +572,14 @@ const DupeDetail = () => {
               </div>
 
               {/* Dupe */}
-              <div className="rounded-2xl border-2 border-primary/40 bg-card overflow-hidden relative flex flex-col">
+              <div className="rounded-none border-2 border-primary/40 bg-card overflow-hidden relative flex flex-col">
                 <div className="absolute top-3 left-3 z-10 flex flex-col gap-1.5">
                   {dupe.dupeLabel && (
-                    <span className={cn("rounded-full px-2.5 py-1 text-xs font-semibold shadow-sm", LABEL_STYLES[dupe.dupeLabel] ?? 'bg-[var(--dt-dupe)] text-white')}>
+                    <span className={cn("rounded-none px-2.5 py-1 text-xs font-semibold shadow-sm", LABEL_STYLES[dupe.dupeLabel] ?? 'bg-[var(--dt-dupe)] text-white')}>
                       {LABEL_TEXT[dupe.dupeLabel] ?? dupe.dupeLabel}
                     </span>
                   )}
-                  <span className="rounded-full bg-[var(--dt-dupe-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--dt-dupe-deep)] shadow-sm">
+                  <span className="rounded-none bg-[var(--dt-dupe-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--dt-dupe-deep)] shadow-sm">
                     Save {dupe.savingsPercent}%
                   </span>
                 </div>
@@ -586,7 +587,7 @@ const DupeDetail = () => {
                   <img src={dupe.dupe.image} alt={dupe.dupe.name} className="w-full aspect-square object-cover" />
                 )}
                 <div className="p-5 flex flex-col flex-1">
-                  <p className="text-xs text-muted-foreground mb-1">Dupe Pick</p>
+                  <p className="text-xs text-muted-foreground mb-1">Dupe</p>
                   <p className="text-sm text-muted-foreground">{dupe.dupe.brand}</p>
                   <h2 className="font-semibold text-foreground mt-0.5 flex-1">{dupe.dupe.name}</h2>
                   {dupe.dupe.size && (
@@ -610,13 +611,17 @@ const DupeDetail = () => {
               </div>
             </div>
 
+            {dupe.comparison && (
+              <HowTheyDiffer c={dupe.comparison} originalName={`${dupe.original.brand}`} dupeName={`${dupe.dupe.brand}`} />
+            )}
+
             {/* ── Score Breakdown ──────────────────────────────────────── */}
-            <div className="rounded-xl border bg-muted/30 p-5">
-              <h3 className="text-sm font-semibold mb-4">Score Breakdown</h3>
+            <div className="rounded-none border bg-muted/30 p-5">
+              <h3 className="text-sm font-semibold mb-4">How the score adds up</h3>
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                 <ScoreStat label="Similarity" value={`${dupe.similarityScore}%`} />
                 <ScoreStat label="Savings" value={`${dupe.savingsPercent}%`} />
-                {dupe.priceRatio && <ScoreStat label="Price Ratio" value={`${Number(dupe.priceRatio).toFixed(1)}×`} />}
+                {dupe.priceRatio && <ScoreStat label="Price ratio" value={`${Number(dupe.priceRatio).toFixed(1)}×`} />}
                 {dupe.scoreConfidence != null && (
                   <ScoreStat label="Confidence" value={`${Math.round(Number(dupe.scoreConfidence) * 100)}%`} />
                 )}
@@ -628,7 +633,7 @@ const DupeDetail = () => {
               <div>
                 <h2 className="font-display text-xl font-semibold mb-5 flex items-center gap-2">
                   <FlaskConical className="h-5 w-5 text-primary" />
-                  Ingredient Analysis
+                  Ingredients compared
                 </h2>
                 <Tabs defaultValue="original">
                   <TabsList className="w-full grid grid-cols-2 mb-6">
@@ -651,10 +656,10 @@ const DupeDetail = () => {
 
             {/* ── Side by side skin type suitability ───────────────────── */}
             {dupe.original.skinTypeSuitability && dupe.dupe.skinTypeSuitability && (
-              <div className="rounded-xl border bg-muted/30 p-5">
+              <div className="rounded-none border bg-muted/30 p-5">
                 <h3 className="text-sm font-semibold mb-5 flex items-center gap-2">
                   <Droplets className="h-4 w-4 text-primary" />
-                  Skin Type Comparison
+                  Skin type fit, side by side
                 </h3>
                 <div className="grid gap-6 sm:grid-cols-2">
                   <div>

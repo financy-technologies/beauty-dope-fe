@@ -19,7 +19,7 @@ const LatestIssues = ({ limit = 3, className, showLoading = false }: Props) => {
     return (
       <div className={cn("grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3", className)}>
         {Array.from({ length: Math.min(limit, 3) }, (_, i) => (
-          <Skeleton key={i} className="h-64 rounded-xl" />
+          <Skeleton key={i} className="h-64 rounded-none" />
         ))}
       </div>
     );
@@ -34,7 +34,7 @@ const LatestIssues = ({ limit = 3, className, showLoading = false }: Props) => {
           href={post.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/30"
+          className="group flex flex-col overflow-hidden rounded-none border border-border bg-card transition-colors hover:border-primary/30"
         >
           {post.imageUrl && (
             <img

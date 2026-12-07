@@ -23,7 +23,7 @@ const StartHere = () => {
   };
 
   return (
-    <section className="border-b border-[var(--dt-ink)]/10 py-16 text-[var(--dt-ink)] md:py-20">
+    <section className="border-b border-ink/10 py-16 text-[var(--dt-ink)] md:py-20">
       <div className="mx-auto grid max-w-6xl items-start gap-10 px-4 md:px-8 lg:grid-cols-[1.1fr_0.9fr]">
         {/* left: the picker */}
         <div>
@@ -42,7 +42,7 @@ const StartHere = () => {
                   role="tab"
                   aria-selected={on}
                   onClick={() => { setMode(m); setIdx(null); }}
-                  className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dt-ink)] ${on ? "border-[var(--dt-ink)] bg-[var(--dt-ink)] text-white" : "border-[var(--dt-ink)]/25 hover:border-[var(--dt-ink)]"}`}
+                  className={`inline-flex min-h-11 items-center gap-2 rounded-none border px-5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dt-ink)] ${on ? "border-[var(--dt-ink)] bg-[var(--dt-ink)] text-white" : "border-ink/25 hover:border-[var(--dt-ink)]"}`}
                 >
                   by {m}
                   {on && <ArrowRight aria-hidden="true" className="h-4 w-4" />}
@@ -60,7 +60,7 @@ const StartHere = () => {
                   type="button"
                   aria-pressed={on}
                   onClick={() => setIdx(on ? null : i)}
-                  className={`min-h-12 rounded-full border px-5 text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dt-ink)] ${on ? "border-[var(--dt-ink)] bg-[var(--dt-ink)] text-white" : "border-[var(--dt-ink)]/30 hover:border-[var(--dt-ink)]"}`}
+                  className={`min-h-12 rounded-none border px-5 text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dt-ink)] ${on ? "border-[var(--dt-ink)] bg-[var(--dt-ink)] text-white" : "border-ink/30 hover:border-[var(--dt-ink)]"}`}
                 >
                   {p.label}
                 </button>
@@ -69,15 +69,15 @@ const StartHere = () => {
             <button
               type="button"
               onClick={surprise}
-              className="inline-flex min-h-12 items-center gap-2 rounded-full border border-[var(--dt-ink)]/30 px-5 text-base transition-colors hover:border-[var(--dt-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dt-ink)]"
+              className="inline-flex min-h-12 items-center gap-2 rounded-none border border-ink/30 px-5 text-base transition-colors hover:border-[var(--dt-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dt-ink)]"
             >
-              <Sparkles aria-hidden="true" className="h-4 w-4" /> Surprise me
+              <Sparkles aria-hidden="true" className="h-4 w-4" /> Random pick
             </button>
           </div>
         </div>
 
         {/* right: the answer box (white, not grey) */}
-        <div className="rounded-3xl border border-[var(--dt-ink)]/10 bg-white p-6 shadow-[0_18px_40px_-30px_rgba(18,16,22,.35)] md:p-7">
+        <div className="rounded-none border border-ink/10 bg-white p-6 shadow-[0_18px_40px_-30px_rgba(18,16,22,.35)] md:p-7">
           <div className="flex items-start gap-4">
             <img
               src="/home/startbox-dropper.jpg"
@@ -85,7 +85,7 @@ const StartHere = () => {
               width={64}
               height={64}
               loading="lazy"
-              className="h-16 w-16 shrink-0 rounded-full object-cover ring-1 ring-[var(--dt-ink)]/10"
+              className="h-16 w-16 shrink-0 rounded-full object-cover ring-1 ring-ink/10"
             />
             <AnimatePresence mode="wait">
               <motion.p
@@ -94,10 +94,10 @@ const StartHere = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                className="mt-1 rounded-2xl rounded-tl-none border border-[var(--dt-ink)]/10 bg-white px-4 py-3 text-base leading-snug shadow-[0_8px_20px_-14px_rgba(18,16,22,.35)]"
+                className="mt-1 rounded-none rounded-tl-none border border-ink/10 bg-white px-4 py-3 text-base leading-snug shadow-[0_8px_20px_-14px_rgba(18,16,22,.35)]"
                 aria-live="polite"
               >
-                {pick ? pick.quip : "Tap one. I’ll tell you what actually works, minus the marketing."} <span aria-hidden="true">✦</span>
+                {pick ? pick.quip : "Pick one to see which ingredients do the work."}
               </motion.p>
             </AnimatePresence>
           </div>
@@ -110,7 +110,7 @@ const StartHere = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.22 }}
-                className="mt-6 border-t border-[var(--dt-ink)]/10 pt-5"
+                className="mt-6 border-t border-ink/10 pt-5"
               >
                 <p className="dt-eyebrow">
                   {mode === "active" ? `${pick.label} is good for` : mode === "category" ? `What to look for in a ${pick.label.toLowerCase()}` : `What actually works for ${pick.label.toLowerCase()}`}
@@ -118,23 +118,23 @@ const StartHere = () => {
                 <div className="mt-3 flex flex-wrap gap-2">
                   {pick.works.map((w) =>
                     mode === "skin goal" ? (
-                      <Link key={w} to={`/ingredients?q=${encodeURIComponent(w.toLowerCase())}`} className="inline-flex min-h-11 items-center rounded-full bg-[var(--dt-ink)] px-4 text-sm font-semibold text-white hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dt-ink)]">
+                      <Link key={w} to={`/skin-story?tab=ingredients&q=${encodeURIComponent(w.toLowerCase())}`} className="inline-flex min-h-11 items-center rounded-none bg-[var(--dt-ink)] px-4 text-sm font-semibold text-white hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dt-ink)]">
                         {w}
                       </Link>
                     ) : (
-                      <span key={w} className="inline-flex min-h-11 items-center rounded-full bg-[var(--dt-ink)] px-4 text-sm font-semibold text-white">{w}</span>
+                      <span key={w} className="inline-flex min-h-11 items-center rounded-none bg-[var(--dt-ink)] px-4 text-sm font-semibold text-white">{w}</span>
                     ),
                   )}
                 </div>
-                <p className="mt-4 text-sm leading-relaxed text-[var(--dt-ink)]/75">{pick.note}</p>
-                <Link to={pick.to} className="mt-6 flex min-h-12 items-center justify-between rounded-full bg-[var(--dt-ink)] px-6 text-base font-semibold text-white hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dt-ink)]">
+                <p className="mt-4 text-sm leading-relaxed text-ink/75">{pick.note}</p>
+                <Link to={pick.to} className="mt-6 flex min-h-12 items-center justify-between rounded-none bg-[var(--dt-ink)] px-6 text-base font-semibold text-white hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dt-ink)]">
                   {pick.cta} <ArrowRight aria-hidden="true" className="h-5 w-5" />
                 </Link>
               </motion.div>
             ) : (
-              <motion.p key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-6 flex items-start gap-3 border-t border-[var(--dt-ink)]/10 pt-5 text-sm leading-relaxed text-[var(--dt-ink)]/70">
+              <motion.p key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-6 flex items-start gap-3 border-t border-ink/10 pt-5 text-sm leading-relaxed text-ink/70">
                 <Lightbulb aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0" />
-                <span>Pick something on the left, or hit Surprise me if you just want to learn something.</span>
+                <span>Pick something on the left, or choose Random pick to see one at random.</span>
               </motion.p>
             )}
           </AnimatePresence>

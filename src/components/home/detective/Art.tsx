@@ -218,7 +218,7 @@ export function PinkStar({ className, mono }: { className?: string; mono?: boole
 /* ── Pink heart tile ────────────────────────────────────────────────────────── */
 export function HeartTile({ className }: { className?: string }) {
   return (
-    <span className={`grid place-items-center rounded-2xl bg-gradient-to-b from-[#f36db3] to-[#dc3c8e] shadow-[0_10px_24px_-8px_rgba(220,60,142,.6),inset_0_2px_0_rgba(255,255,255,.45)] ${className ?? ""}`}>
+    <span className={`grid place-items-center rounded-none bg-gradient-to-b from-[#f36db3] to-[#dc3c8e] shadow-[0_10px_24px_-8px_rgba(220,60,142,.6),inset_0_2px_0_rgba(255,255,255,.45)] ${className ?? ""}`}>
       <svg viewBox="0 0 100 90" className="w-1/2" aria-hidden="true">
         <path d="M50 84 C10 58 2 38 8 22 C16 2 42 4 50 22 C58 4 84 2 92 22 C98 38 90 58 50 84 Z" fill="#fff" />
       </svg>

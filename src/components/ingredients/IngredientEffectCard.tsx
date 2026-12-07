@@ -115,7 +115,7 @@ export const IngredientEffectCard: React.FC<IngredientEffectCardProps> = ({
           {ingredient.skinTypeScores && (
             <div className="space-y-2">
               <h4 className="text-sm font-semibold text-foreground">
-                Skin Type Compatibility
+                Fit by skin type
               </h4>
               <div className="grid grid-cols-5 gap-2">
                 {Object.entries(ingredient.skinTypeScores).map(([type, score]) => (

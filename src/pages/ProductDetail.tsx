@@ -10,6 +10,7 @@ import {
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SEO from "@/components/SEO";
+import FormulaReading from "@/components/product/FormulaReading";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -37,9 +38,9 @@ function scoreColor(score: number) {
 }
 
 function irritancyStyle(level: 'low' | 'medium' | 'high') {
-  if (level === 'low') return { bg: 'bg-emerald-50 border-emerald-200', text: 'text-emerald-700', icon: 'text-emerald-500', label: 'Low Irritancy — suitable for sensitive skin' };
-  if (level === 'medium') return { bg: 'bg-amber-50 border-amber-200', text: 'text-amber-700', icon: 'text-amber-500', label: 'Medium Irritancy — patch test recommended' };
-  return { bg: 'bg-red-50 border-red-200', text: 'text-red-700', icon: 'text-red-500', label: 'High Irritancy — not ideal for reactive skin' };
+  if (level === 'low') return { bg: 'bg-emerald-50 border-emerald-200', text: 'text-emerald-700', icon: 'text-emerald-500', label: 'Low irritation risk. Usually fine for sensitive skin.' };
+  if (level === 'medium') return { bg: 'bg-amber-50 border-amber-200', text: 'text-amber-700', icon: 'text-amber-500', label: 'Medium irritation risk. Patch test first.' };
+  return { bg: 'bg-red-50 border-red-200', text: 'text-red-700', icon: 'text-red-500', label: 'High irritation risk. Not a good choice for reactive skin.' };
 }
 
 const SKIN_TYPE_ICONS: Record<string, string> = {
@@ -51,13 +52,13 @@ const CONCERN_ICONS: Record<string, string> = {
 };
 
 const GROUP_META: Record<string, { label: string; icon: React.ReactNode; color: string }> = {
-  starActives:    { label: 'Star Actives',              icon: <Sparkles className="h-4 w-4" />, color: 'text-primary border-primary/30 bg-primary/5' },
-  hydrators:      { label: 'Hydrators & Humectants',    icon: <Droplets className="h-4 w-4" />, color: 'text-blue-600 border-blue-200 bg-blue-50' },
-  barrierBuilders:{ label: 'Barrier Builders',          icon: <ShieldCheck className="h-4 w-4" />, color: 'text-emerald-600 border-emerald-200 bg-emerald-50' },
-  botanicals:     { label: 'Botanical Extracts',        icon: <Leaf className="h-4 w-4" />, color: 'text-green-600 border-green-200 bg-green-50' },
-  watchList:      { label: 'Watch List',                icon: <AlertTriangle className="h-4 w-4" />, color: 'text-amber-600 border-amber-200 bg-amber-50' },
-  functional:     { label: 'Functional Ingredients',   icon: <FlaskConical className="h-4 w-4" />, color: 'text-slate-600 border-slate-200 bg-slate-50' },
-  other:          { label: 'Other Ingredients',         icon: <Package className="h-4 w-4" />, color: 'text-muted-foreground border-border bg-muted/30' },
+  starActives:    { label: 'Key actives',               icon: <Sparkles className="h-4 w-4" />, color: 'text-primary border-primary/30 bg-primary/5' },
+  hydrators:      { label: 'Hydrators and humectants',   icon: <Droplets className="h-4 w-4" />, color: 'text-blue-600 border-blue-200 bg-blue-50' },
+  barrierBuilders:{ label: 'Barrier support',           icon: <ShieldCheck className="h-4 w-4" />, color: 'text-emerald-600 border-emerald-200 bg-emerald-50' },
+  botanicals:     { label: 'Plant extracts',            icon: <Leaf className="h-4 w-4" />, color: 'text-green-600 border-green-200 bg-green-50' },
+  watchList:      { label: 'Watch for',                 icon: <AlertTriangle className="h-4 w-4" />, color: 'text-amber-600 border-amber-200 bg-amber-50' },
+  functional:     { label: 'Functional ingredients',   icon: <FlaskConical className="h-4 w-4" />, color: 'text-slate-600 border-slate-200 bg-slate-50' },
+  other:          { label: 'Other ingredients',         icon: <Package className="h-4 w-4" />, color: 'text-muted-foreground border-border bg-muted/30' },
 };
 
 const EVIDENCE_STYLES: Record<string, string> = {
@@ -126,19 +127,19 @@ function IngredientRow({ ing }: { ing: ParsedIngredient }) {
         <div className="flex items-center gap-2 min-w-0 flex-1">
           <span className="text-sm font-medium text-foreground capitalize truncate">{displayName}</span>
           {(ing.comedogenicity ?? 0) >= 3 && (
-            <span className="shrink-0 rounded-full bg-amber-100 text-amber-700 text-[10px] font-semibold px-1.5 py-0.5">
+            <span className="shrink-0 rounded-none bg-amber-100 text-amber-700 text-[10px] font-semibold px-1.5 py-0.5">
               Watch
             </span>
           )}
           {ing.fungalAcneSafe === false && (
-            <span className="shrink-0 rounded-full bg-red-100 text-red-700 text-[10px] font-semibold px-1.5 py-0.5">
-              Not FA Safe
+            <span className="shrink-0 rounded-none bg-red-100 text-red-700 text-[10px] font-semibold px-1.5 py-0.5">
+              Not fungal acne safe
             </span>
           )}
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
           {(ing.effects ?? []).slice(0, 2).map((e) => (
-            <span key={e} className="hidden sm:inline-block rounded-full bg-primary/10 text-primary text-[10px] font-medium px-2 py-0.5 capitalize">
+            <span key={e} className="hidden sm:inline-block rounded-none bg-primary/10 text-primary text-[10px] font-medium px-2 py-0.5 capitalize">
               {e.replace(/-/g, ' ')}
             </span>
           ))}
@@ -154,7 +155,7 @@ function IngredientRow({ ing }: { ing: ParsedIngredient }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
             {ing.canonicalName && ing.canonicalName !== displayName && (
               <div>
-                <p className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold mb-0.5">INCI Name</p>
+                <p className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold mb-0.5">INCI name</p>
                 <p className="text-foreground/80 capitalize">{ing.canonicalName}</p>
               </div>
             )}
@@ -167,14 +168,14 @@ function IngredientRow({ ing }: { ing: ParsedIngredient }) {
             <div className="flex flex-wrap items-center gap-4">
               <div>
                 <p className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold mb-1">Evidence</p>
-                <span className={cn('rounded-full text-[11px] font-semibold px-2.5 py-1 capitalize', EVIDENCE_STYLES[evidenceStr] ?? EVIDENCE_STYLES.limited)}>
+                <span className={cn('rounded-none text-[11px] font-semibold px-2.5 py-1 capitalize', EVIDENCE_STYLES[evidenceStr] ?? EVIDENCE_STYLES.limited)}>
                   {evidenceStr.charAt(0).toUpperCase() + evidenceStr.slice(1)}
                 </span>
               </div>
               {ing.comedogenicity !== undefined && (
                 <div>
                   <p className="text-[11px] uppercase tracking-wider text-muted-foreground font-semibold mb-1">Comedogenicity</p>
-                  <span className={cn('rounded-full text-[11px] font-semibold px-2.5 py-1',
+                  <span className={cn('rounded-none text-[11px] font-semibold px-2.5 py-1',
                     ing.comedogenicity >= 3 ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700')}>
                     {ing.comedogenicity}/5
                   </span>
@@ -211,7 +212,7 @@ function DupeCardCompact({ dupe, originalPrice, originalCurrency }: { dupe: Dupe
     'inspired-by': 'bg-[var(--dt-dupe-soft)] text-[var(--dt-dupe-deep)]',
   };
   const labelText: Record<string, string> = {
-    'exact-match': 'Exact Match', 'close-dupe': 'Close Dupe', 'inspired-by': 'Inspired By',
+    'exact-match': 'Exact match', 'close-dupe': 'Close dupe', 'inspired-by': 'Similar, not the same',
   };
   const priceRange = dupe.dupeProduct.normalizedPriceInr;
   const tier = priceRange < 500 ? 'budget' : priceRange < 1500 ? 'mid' : 'premium';
@@ -219,7 +220,7 @@ function DupeCardCompact({ dupe, originalPrice, originalCurrency }: { dupe: Dupe
   return (
     <Link
       to={`/product/${dupe.dupeProduct.id}`}
-      className="group flex flex-col overflow-hidden rounded-2xl bg-card border border-border hover:border-primary/30 hover:shadow-card transition-all duration-200"
+      className="group flex flex-col overflow-hidden rounded-none bg-card border border-border hover:border-primary/30 hover:shadow-card transition-all duration-200"
     >
       <div className="relative aspect-square bg-muted overflow-hidden">
         <img
@@ -230,16 +231,16 @@ function DupeCardCompact({ dupe, originalPrice, originalCurrency }: { dupe: Dupe
         />
         <div className="absolute top-2 left-2 flex flex-col gap-1">
           {dupe.dupeLabel && (
-            <span className={cn('rounded-full text-[10px] font-semibold px-2 py-0.5 shadow-sm', labelColors[dupe.dupeLabel] ?? 'bg-[var(--dt-dupe)] text-white')}>
+            <span className={cn('rounded-none text-[10px] font-semibold px-2 py-0.5 shadow-sm', labelColors[dupe.dupeLabel] ?? 'bg-[var(--dt-dupe)] text-white')}>
               {labelText[dupe.dupeLabel] ?? dupe.dupeLabel}
             </span>
           )}
-          <span className={cn('rounded-full text-[10px] font-semibold px-2 py-0.5 bg-background/90 text-foreground shadow-sm',
+          <span className={cn('rounded-none text-[10px] font-semibold px-2 py-0.5 bg-background/90 text-foreground shadow-sm',
             tier === 'budget' ? 'border border-emerald-300' : tier === 'mid' ? 'border border-blue-300' : 'border border-purple-300')}>
-            {tier === 'budget' ? 'Budget' : tier === 'mid' ? 'Mid-Range' : 'Premium Alt'}
+            {tier === 'budget' ? 'Under ₹500' : tier === 'mid' ? '₹500–1,500' : '₹1,500+'}
           </span>
         </div>
-        <div className="absolute top-2 right-2 bg-background/90 rounded-full px-2 py-0.5 text-[11px] font-bold text-primary shadow-sm">
+        <div className="absolute top-2 right-2 bg-background/90 rounded-none px-2 py-0.5 text-[11px] font-bold text-primary shadow-sm">
           {dupe.similarityScore}% match
         </div>
       </div>
@@ -250,14 +251,14 @@ function DupeCardCompact({ dupe, originalPrice, originalCurrency }: { dupe: Dupe
           <span className="text-base font-bold text-primary">
             {formatPrice(dupe.dupeProduct.price, dupe.dupeProduct.currency, dupe.dupeProduct.normalizedPriceInr)}
           </span>
-          <span className="text-[11px] font-semibold text-[var(--dt-dupe)] bg-accent/10 rounded-full px-2 py-0.5">
+          <span className="text-[11px] font-semibold text-[var(--dt-dupe)] bg-accent/10 rounded-none px-2 py-0.5">
             Save {dupe.savingsPercent}%
           </span>
         </div>
         {dupe.sharedActives.length > 0 && (
           <div className="flex flex-wrap gap-1 mt-1">
             {dupe.sharedActives.slice(0, 2).map((a) => (
-              <span key={a} className="rounded-full bg-primary/10 text-primary text-[10px] font-medium px-1.5 py-0.5 capitalize">
+              <span key={a} className="rounded-none bg-primary/10 text-primary text-[10px] font-medium px-1.5 py-0.5 capitalize">
                 {a}
               </span>
             ))}
@@ -286,12 +287,13 @@ function ReviewStars({ rating, size = 'sm' }: { rating: number; size?: 'sm' | 'm
 
 const ALL_SECTIONS = [
   { id: 'hero',        label: 'Overview' },
+  { id: 'formula',     label: 'Formula' },
   { id: 'scores',      label: 'Scores' },
   { id: 'summary',     label: 'Summary' },
   { id: 'ingredients', label: 'Ingredients' },
   { id: 'dupes',       label: 'Dupes' },
-  { id: 'worksfor',    label: 'Works For' },
-  { id: 'ethics',      label: 'Ethics' },
+  { id: 'worksfor',    label: 'Who it suits' },
+  { id: 'ethics',      label: 'Free-from' },
   { id: 'reviews',     label: 'Reviews' },
 ];
 
@@ -323,12 +325,12 @@ function StickyNav({ activeSection, visibleSections }: { activeSection: string; 
 // ─── Zone 8 — Ethics card ──────────────────────────────────────────────────────
 
 const ETHICS_META: Record<string, { icon: React.ReactNode; desc: string }> = {
-  'Fragrance Free':    { icon: <Leaf className="h-5 w-5" />,       desc: 'No synthetic fragrance or parfum' },
-  'Alcohol Free':      { icon: <Droplets className="h-5 w-5" />,   desc: 'No drying denatured alcohol' },
-  'Paraben Free':      { icon: <ShieldCheck className="h-5 w-5" />,desc: 'No parabens as preservatives' },
-  'Silicone Free':     { icon: <Sparkles className="h-5 w-5" />,   desc: 'No occlusive silicones' },
-  'Fungal Acne Safe':  { icon: <Award className="h-5 w-5" />,      desc: 'Safe for malassezia-prone skin' },
-  'Pregnancy Safe':    { icon: <Users className="h-5 w-5" />,      desc: 'No pregnancy-restricted ingredients' },
+  'Fragrance-free':    { icon: <Leaf className="h-5 w-5" />,       desc: 'No added fragrance or parfum' },
+  'Alcohol-free':      { icon: <Droplets className="h-5 w-5" />,   desc: 'No drying denatured alcohol' },
+  'Paraben-free':      { icon: <ShieldCheck className="h-5 w-5" />,desc: 'No parabens as preservatives' },
+  'Silicone-free':     { icon: <Sparkles className="h-5 w-5" />,   desc: 'No silicones' },
+  'Fungal acne safe':  { icon: <Award className="h-5 w-5" />,      desc: 'Nothing known to feed malassezia (fungal acne)' },
+  'Pregnancy safe':    { icon: <Users className="h-5 w-5" />,      desc: 'No pregnancy-restricted ingredients' },
 };
 
 function EthicsCard({ label, value }: { label: string; value: boolean | null }) {
@@ -339,21 +341,21 @@ function EthicsCard({ label, value }: { label: string; value: boolean | null }) 
 
   return (
     <div className={cn(
-      'relative flex flex-col gap-3 rounded-2xl border p-4 transition-all',
+      'relative flex flex-col gap-3 rounded-none border p-4 transition-all',
       isTrue    ? 'border-emerald-200 bg-emerald-50/60'  : '',
       isFalse   ? 'border-red-200 bg-red-50/40'          : '',
       isUnknown ? 'border-border bg-muted/30'             : '',
     )}>
       {/* Status badge top-right */}
       <div className="absolute top-3 right-3">
-        {isTrue    && <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 border border-emerald-200 px-2 py-0.5 text-[11px] font-semibold text-emerald-700"><CheckCircle2 className="h-3 w-3" />Yes</span>}
-        {isFalse   && <span className="inline-flex items-center gap-1 rounded-full bg-red-100 border border-red-200 px-2 py-0.5 text-[11px] font-semibold text-red-700"><XCircle className="h-3 w-3" />No</span>}
-        {isUnknown && <span className="inline-flex items-center gap-1 rounded-full bg-muted border border-border px-2 py-0.5 text-[11px] font-medium text-muted-foreground">Unknown</span>}
+        {isTrue    && <span className="inline-flex items-center gap-1 rounded-none bg-emerald-100 border border-emerald-200 px-2 py-0.5 text-[11px] font-semibold text-emerald-700"><CheckCircle2 className="h-3 w-3" />Yes</span>}
+        {isFalse   && <span className="inline-flex items-center gap-1 rounded-none bg-red-100 border border-red-200 px-2 py-0.5 text-[11px] font-semibold text-red-700"><XCircle className="h-3 w-3" />No</span>}
+        {isUnknown && <span className="inline-flex items-center gap-1 rounded-none bg-muted border border-border px-2 py-0.5 text-[11px] font-medium text-muted-foreground">Unknown</span>}
       </div>
 
       {/* Icon */}
       <div className={cn(
-        'flex h-9 w-9 items-center justify-center rounded-xl',
+        'flex h-9 w-9 items-center justify-center rounded-none',
         isTrue    ? 'bg-emerald-100 text-emerald-600' : '',
         isFalse   ? 'bg-red-100 text-red-500'         : '',
         isUnknown ? 'bg-muted text-muted-foreground'  : '',
@@ -376,7 +378,7 @@ function ProductDetailSkeleton() {
   return (
     <div className="container px-4 py-10 md:px-6 space-y-10">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-        <Skeleton className="aspect-square rounded-2xl" />
+        <Skeleton className="aspect-square rounded-none" />
         <div className="space-y-4">
           <Skeleton className="h-6 w-32" />
           <Skeleton className="h-10 w-3/4" />
@@ -388,8 +390,8 @@ function ProductDetailSkeleton() {
           </div>
         </div>
       </div>
-      <Skeleton className="h-48 w-full rounded-2xl" />
-      <Skeleton className="h-64 w-full rounded-2xl" />
+      <Skeleton className="h-48 w-full rounded-none" />
+      <Skeleton className="h-64 w-full rounded-none" />
     </div>
   );
 }
@@ -466,12 +468,17 @@ const ProductDetail = () => {
   const suitability = product.skinTypeSuitability;
 
   // Determine which sections are visible
-  const showScores = hasBreakdown;
+  // The formula reading (7 Dec 2026) replaces the old efficacy numbers, pairing lists and
+  // free-from cards, which were guesses from category names. They stay as a fallback until
+  // the backend that returns `formula` is live.
+  const formula = product.formula;
+  const showScores = hasBreakdown && !formula;
   const showWorksFor = !isHair;
-  const showEthics = !allEthicsNull;
+  const showEthics = !allEthicsNull && !formula;
   const showIngredients = hasIngredients;
 
   const visibleSections = new Set<string>(['hero', 'summary', 'dupes', 'reviews']);
+  if (formula) visibleSections.add('formula');
   if (showScores) visibleSections.add('scores');
   if (showWorksFor) visibleSections.add('worksfor');
   if (showEthics) visibleSections.add('ethics');
@@ -479,10 +486,10 @@ const ProductDetail = () => {
 
   // Verdict text — fix #4
   const getVerdictText = () => {
-    if (scores.efficacy >= 75) return 'Highly Recommended';
-    if (scores.efficacy >= 55) return 'Good Pick';
-    if (hasDupes) return 'Better Dupes Available';
-    return 'Needs More Analysis';
+    if (scores.efficacy >= 75) return 'Strong formula';
+    if (scores.efficacy >= 55) return 'Decent formula';
+    if (hasDupes) return 'Check the dupes';
+    return 'Not enough data yet';
   };
 
   // Favorites — fix #3
@@ -491,13 +498,13 @@ const ProductDetail = () => {
 
   const handleFavoriteClick = () => {
     if (!user) {
-      openSignIn("Sign in to save favorites");
+      openSignIn("Sign in to save dupes");
       return;
     }
     if (!firstDupeId) {
       toast({
-        title: "Favorites work on dupe comparisons",
-        description: "Find this product's dupes below to add to favorites.",
+        title: "You save dupes, not single products",
+        description: "Pick one of the dupes below and save that instead.",
       });
       return;
     }
@@ -514,24 +521,24 @@ const ProductDetail = () => {
     if (isHair) {
       cards.push({ label: 'What it is', value: [product.category, product.subcategory].filter(Boolean).join(' · ') || 'Hair care product', icon: <Package className="h-4 w-4" /> });
       cards.push({ label: 'Hair type', value: product.skinTypeRecommendedFor?.length ? product.skinTypeRecommendedFor.join(', ') : 'All hair types', icon: <Users className="h-4 w-4" /> });
-      cards.push({ label: 'How to use', value: 'Follow product instructions', icon: <Zap className="h-4 w-4" /> });
-      cards.push({ label: 'Size / Format', value: product.size ?? 'See product listing', icon: <Package className="h-4 w-4" /> });
+      cards.push({ label: 'How to use', value: 'See the directions on the pack', icon: <Zap className="h-4 w-4" /> });
+      cards.push({ label: 'Size / format', value: product.size ?? 'See the product listing', icon: <Package className="h-4 w-4" /> });
     } else if (isMakeup) {
       cards.push({ label: 'What it is', value: [product.category, product.subcategory].filter(Boolean).join(' · ') || 'Makeup product', icon: <Package className="h-4 w-4" /> });
-      cards.push({ label: 'Skin tone compatibility', value: product.skinTypeRecommendedFor?.length ? product.skinTypeRecommendedFor.join(', ') : 'All skin tones', icon: <Users className="h-4 w-4" /> });
+      cards.push({ label: 'Skin tones', value: product.skinTypeRecommendedFor?.length ? product.skinTypeRecommendedFor.join(', ') : 'All skin tones', icon: <Users className="h-4 w-4" /> });
       if (makeupAttrs?.finish) {
-        cards.push({ label: 'Finish type', value: makeupAttrs.finish, icon: <Sparkles className="h-4 w-4" /> });
+        cards.push({ label: 'Finish', value: makeupAttrs.finish, icon: <Sparkles className="h-4 w-4" /> });
       }
       if (makeupAttrs?.coverage) {
         cards.push({ label: 'Coverage', value: makeupAttrs.coverage, icon: <ShieldCheck className="h-4 w-4" /> });
       }
-      cards.push({ label: 'Size / Format', value: product.size ?? 'See product listing', icon: <Package className="h-4 w-4" /> });
+      cards.push({ label: 'Size / format', value: product.size ?? 'See the product listing', icon: <Package className="h-4 w-4" /> });
     } else {
       // Skincare (default)
       cards.push({ label: 'What it is', value: [product.category, product.subcategory].filter(Boolean).join(' · ') || 'Skincare product', icon: <Package className="h-4 w-4" /> });
-      cards.push({ label: 'Best for skin types', value: product.skinTypeRecommendedFor?.length ? product.skinTypeRecommendedFor.join(', ') : 'All skin types', icon: <Users className="h-4 w-4" /> });
-      cards.push({ label: 'Routine placement', value: 'AM / PM — check product instructions', icon: <Zap className="h-4 w-4" /> });
-      cards.push({ label: 'Size / Format', value: product.size ?? 'See product listing', icon: <Package className="h-4 w-4" /> });
+      cards.push({ label: 'Skin types', value: product.skinTypeRecommendedFor?.length ? product.skinTypeRecommendedFor.join(', ') : 'All skin types', icon: <Users className="h-4 w-4" /> });
+      cards.push({ label: 'When to use', value: 'Morning or night: see the directions on the pack', icon: <Zap className="h-4 w-4" /> });
+      cards.push({ label: 'Size / format', value: product.size ?? 'See the product listing', icon: <Package className="h-4 w-4" /> });
     }
 
     return cards;
@@ -541,7 +548,7 @@ const ProductDetail = () => {
     <div className="min-h-screen flex flex-col">
       <SEO
         canonical={`/product/${product.id}`}
-        description={`${product.brand} ${product.name} — SkinEvora analysis, ingredient breakdown, dupes and reviews.`}
+        description={`${product.brand} ${product.name} on Skinevora: what is in it, what each ingredient does, cheaper dupes and reviews.`}
       />
       <Header />
       <StickyNav activeSection={activeSection} visibleSections={visibleSections} />
@@ -567,7 +574,7 @@ const ProductDetail = () => {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.5 }}
               >
-                <div className="relative overflow-hidden rounded-2xl bg-muted aspect-square shadow-card">
+                <div className="relative overflow-hidden rounded-none bg-muted aspect-square shadow-card">
                   <img
                     src={product.imageUrl || '/placeholder.svg'}
                     alt={product.name}
@@ -575,11 +582,11 @@ const ProductDetail = () => {
                     onError={(e) => { (e.target as HTMLImageElement).src = '/placeholder.svg'; }}
                   />
                   {/* SkinEvora Verdict badge — only when breakdown exists (fix #1) */}
-                  {hasBreakdown && (
-                    <div className="absolute bottom-4 left-4 right-4 bg-background/95 backdrop-blur-sm rounded-xl p-3 shadow-elevated border border-border">
+                  {hasBreakdown && !formula && (
+                    <div className="absolute bottom-4 left-4 right-4 bg-background/95 backdrop-blur-sm rounded-none p-3 shadow-elevated border border-border">
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">SkinEvora Verdict</p>
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted-foreground">Our take</p>
                           <p className={cn("text-base font-bold mt-0.5",
                             scores.efficacy >= 75 ? 'text-emerald-600' :
                             scores.efficacy >= 55 ? 'text-amber-600' : 'text-red-600'
@@ -608,21 +615,32 @@ const ProductDetail = () => {
                 <div>
                   <p className="text-sm font-semibold uppercase tracking-[0.15em] text-primary mb-1">{product.brand}</p>
                   <h1 className="font-display text-3xl sm:text-4xl font-semibold leading-tight text-foreground">{product.name}</h1>
-                  {product.description && (
+                  {formula?.ingredientCount ? (
+                    <p className="mt-3 text-base leading-relaxed text-foreground">
+                      {formula.summary}{' '}
+                      <a href="#formula" className="font-semibold text-primary underline underline-offset-4">Read the formula</a>
+                    </p>
+                  ) : product.description && (
                     <p className="mt-3 text-muted-foreground text-sm leading-relaxed line-clamp-3">{product.description}</p>
                   )}
                 </div>
 
                 {/* Quick tags */}
                 <div className="flex flex-wrap gap-2">
-                  {product.ethics.fragranceFree === true && (
-                    <Badge variant="secondary" className="text-xs gap-1"><ShieldCheck className="h-3 w-3" />Fragrance Free</Badge>
+                  {formula && formula.attributes.filter((a) => a.value === 'yes' && ['fragrance-free', 'drying-alcohol-free', 'paraben-free'].includes(a.id)).map((a) => (
+                    <Badge key={a.id} variant="secondary" className="text-xs gap-1"><ShieldCheck className="h-3 w-3" />{a.label}</Badge>
+                  ))}
+                  {formula && formula.claims.filter((c) => c.status === 'certified').map((c) => (
+                    <Badge key={c.id} variant="secondary" className="text-xs gap-1"><CheckCircle2 className="h-3 w-3" />{c.label}: {c.certifier}</Badge>
+                  ))}
+                  {!formula && product.ethics.fragranceFree === true && (
+                    <Badge variant="secondary" className="text-xs gap-1"><ShieldCheck className="h-3 w-3" />Fragrance-free</Badge>
                   )}
-                  {product.ingredientBreakdown?.fungalAcneSafe && (
-                    <Badge variant="secondary" className="text-xs gap-1"><CheckCircle2 className="h-3 w-3" />Fungal Acne Safe</Badge>
+                  {!formula && product.ingredientBreakdown?.fungalAcneSafe && (
+                    <Badge variant="secondary" className="text-xs gap-1"><CheckCircle2 className="h-3 w-3" />Fungal acne safe</Badge>
                   )}
-                  {product.ingredientBreakdown?.pregnancySafe && (
-                    <Badge variant="secondary" className="text-xs gap-1"><CheckCircle2 className="h-3 w-3" />Pregnancy Safe</Badge>
+                  {!formula && product.ingredientBreakdown?.pregnancySafe && (
+                    <Badge variant="secondary" className="text-xs gap-1"><CheckCircle2 className="h-3 w-3" />Pregnancy safe</Badge>
                   )}
                   {product.category && (
                     <Badge variant="outline" className="text-xs capitalize">{product.category}</Badge>
@@ -640,13 +658,16 @@ const ProductDetail = () => {
                   {product.size && (
                     <span className="text-sm text-muted-foreground">{product.size}</span>
                   )}
+                  {product.unitPrice && product.unitPrice.unit !== 'piece' && (
+                    <span className="text-sm text-muted-foreground">· ₹{product.unitPrice.perUnit >= 100 ? Math.round(product.unitPrice.perUnit).toLocaleString('en-IN') : product.unitPrice.perUnit.toFixed(1)} per {product.unitPrice.unit}</span>
+                  )}
                 </div>
 
                 {topDupe && (
-                  <div className="flex items-center gap-2 text-sm bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2.5 text-emerald-700">
+                  <div className="flex items-center gap-2 text-sm bg-emerald-50 border border-emerald-200 rounded-none px-3 py-2.5 text-emerald-700">
                     <TrendingDown className="h-4 w-4 shrink-0" />
                     <span>
-                      Best dupe saves you <strong>{topDupe.savingsPercent}%</strong> —{' '}
+                      Best dupe costs <strong>{topDupe.savingsPercent}%</strong> less:{' '}
                       <span className="font-semibold">{topDupe.dupeProduct.brand} {topDupe.dupeProduct.name}</span>{' '}
                       at {formatPrice(topDupe.dupeProduct.price, topDupe.dupeProduct.currency, topDupe.dupeProduct.normalizedPriceInr)}
                     </span>
@@ -656,33 +677,33 @@ const ProductDetail = () => {
                 {/* CTAs — fix #3: real favorites */}
                 <div className="flex items-center gap-3">
                   {product.sourceUrl ? (
-                    <Button asChild className="flex-1 gap-2 h-12 rounded-xl font-semibold shadow-teal">
+                    <Button asChild className="flex-1 gap-2 h-12 rounded-none font-semibold shadow-teal">
                       <a href={product.sourceUrl} target="_blank" rel="noopener noreferrer">
                         <ExternalLink className="h-4 w-4" />
-                        Buy Original
+                        Buy original
                       </a>
                     </Button>
                   ) : (
-                    <Button disabled className="flex-1 gap-2 h-12 rounded-xl font-semibold opacity-60">
+                    <Button disabled className="flex-1 gap-2 h-12 rounded-none font-semibold opacity-60">
                       <ExternalLink className="h-4 w-4" />
-                      Buy Original
+                      Buy original
                     </Button>
                   )}
                   <Button
                     variant="outline"
                     size="icon"
-                    className={cn("h-12 w-12 rounded-xl", isFavorited && "border-rose text-rose")}
+                    className={cn("h-12 w-12 rounded-none", isFavorited && "border-rose text-rose")}
                     onClick={handleFavoriteClick}
                     disabled={toggleFavorite.isPending}
-                    aria-label="Wishlist"
+                    aria-label={isFavorited ? "Remove top dupe from saved" : "Save top dupe"}
                   >
                     <Heart className={cn("h-5 w-5 transition-colors", isFavorited && "fill-rose text-rose")} />
                   </Button>
                   <Button
                     variant="outline"
                     size="icon"
-                    className="h-12 w-12 rounded-xl"
-                    aria-label="Share"
+                    className="h-12 w-12 rounded-none"
+                    aria-label="Share this product"
                     onClick={() => navigator.share?.({ title: `${product.brand} ${product.name}`, url: window.location.href })}
                   >
                     <Share2 className="h-5 w-5" />
@@ -693,7 +714,7 @@ const ProductDetail = () => {
                 {product.dupes.length > 0 && (
                   <a href="#dupes" className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline underline-offset-4">
                     <Zap className="h-4 w-4" />
-                    View {product.dupes.length} ingredient-matched dupes
+                    See {product.dupes.length} dupes with matching ingredients
                     <ArrowRight className="h-3.5 w-3.5" />
                   </a>
                 )}
@@ -702,47 +723,49 @@ const ProductDetail = () => {
           </div>
         </section>
 
+        {formula && <FormulaReading f={formula} />}
+
         {/* ───────────────────────────────── ZONE 2 — SCORES ──── */}
         {/* Fix #1: Hide entire scores section when no ingredientBreakdown */}
         {showScores ? (
           <section id="scores" className="py-12 bg-background">
             <div className="container px-4 md:px-6">
               <div className="mb-8">
-                <h2 className="font-display text-2xl font-semibold text-foreground">SkinEvora Score Card</h2>
-                <p className="text-muted-foreground text-sm mt-1">Science-backed analysis across four dimensions</p>
+                <h2 className="font-display text-2xl font-semibold text-foreground">Skinevora scores</h2>
+                <p className="text-muted-foreground text-sm mt-1">Four measures, worked out from the ingredient list</p>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Circle scores */}
-                <div className="bg-card rounded-2xl border border-border p-6">
+                <div className="bg-card rounded-none border border-border p-6">
                   <div className="flex items-center justify-around">
-                    <ScoreCircle score={scores.efficacy} label="Efficacy Score" />
-                    <ScoreCircle score={scores.value} label="Value Score" />
-                    <ScoreCircle score={scores.clean} label="Clean Score" />
+                    <ScoreCircle score={scores.efficacy} label="Efficacy" />
+                    <ScoreCircle score={scores.value} label="Value" />
+                    <ScoreCircle score={scores.clean} label="Additives" />
                   </div>
                   <p className="text-xs text-muted-foreground text-center mt-4">
-                    Scores are derived from ingredient analysis and dupe availability
+                    Based on the ingredient list and on whether cheaper dupes exist
                   </p>
                 </div>
 
                 {/* Irritancy + metric bars */}
                 <div className="space-y-4">
                   {/* Irritancy banner */}
-                  <div className={cn('flex items-center gap-3 rounded-2xl border px-5 py-4', irritStyle.bg)}>
+                  <div className={cn('flex items-center gap-3 rounded-none border px-5 py-4', irritStyle.bg)}>
                     <AlertTriangle className={cn("h-5 w-5 shrink-0", irritStyle.icon)} />
                     <div>
                       <p className={cn("text-sm font-semibold", irritStyle.text)}>{irritStyle.label}</p>
-                      <p className="text-xs text-muted-foreground mt-0.5 capitalize">Irritancy level: <strong>{scores.irritancy}</strong></p>
+                      <p className="text-xs text-muted-foreground mt-0.5 capitalize">Irritation risk: <strong>{scores.irritancy}</strong></p>
                     </div>
                   </div>
 
                   {/* Score bars */}
                   {[
-                    { label: 'Efficacy', score: scores.efficacy, hint: 'Does it work as claimed?' },
-                    { label: 'Value', score: scores.value, hint: 'Worth the price vs. dupes?' },
-                    { label: 'Clean Formula', score: scores.clean, hint: 'Free from unnecessary additives?' },
+                    { label: 'Efficacy', score: scores.efficacy, hint: 'Do the ingredients support what it claims?' },
+                    { label: 'Value', score: scores.value, hint: 'Is it worth the price, next to its dupes?' },
+                    { label: 'Additives', score: scores.clean, hint: 'Higher means fewer unnecessary additives' },
                   ].map(({ label, score, hint }) => (
-                    <div key={label} className="bg-card rounded-xl border border-border px-4 py-3">
+                    <div key={label} className="bg-card rounded-none border border-border px-4 py-3">
                       <div className="flex items-center justify-between mb-2">
                         <div>
                           <p className="text-sm font-medium text-foreground">{label}</p>
@@ -757,13 +780,13 @@ const ProductDetail = () => {
               </div>
             </div>
           </section>
-        ) : (
+        ) : !formula && (
           <section id="scores" className="py-12 bg-background">
             <div className="container px-4 md:px-6">
-              <div className="text-center py-10 bg-muted/20 rounded-2xl border border-border">
+              <div className="text-center py-10 bg-muted/20 rounded-none border border-border">
                 <FlaskConical className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
-                <p className="font-medium text-foreground mb-1">No ingredient data available</p>
-                <p className="text-sm text-muted-foreground">Scores will appear once ingredient analysis is complete for this product.</p>
+                <p className="font-medium text-foreground mb-1">No ingredient list yet</p>
+                <p className="text-sm text-muted-foreground">Scores appear once we have this product's full ingredient list.</p>
               </div>
             </div>
           </section>
@@ -772,11 +795,11 @@ const ProductDetail = () => {
         {/* ───────────────────────────────── ZONE 3 — SUMMARY ──── */}
         <section id="summary" className="py-12 bg-secondary/20">
           <div className="container px-4 md:px-6">
-            <h2 className="font-display text-2xl font-semibold text-foreground mb-8">Product Summary</h2>
+            <h2 className="font-display text-2xl font-semibold text-foreground mb-8">Summary</h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {getSummaryCards().map(({ label, value, icon }) => (
-                <div key={label} className="bg-card rounded-xl border border-border p-4 flex items-start gap-3">
+                <div key={label} className="bg-card rounded-none border border-border p-4 flex items-start gap-3">
                   <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0 mt-0.5">{icon}</div>
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
@@ -787,16 +810,16 @@ const ProductDetail = () => {
 
               {/* Key actives */}
               {hasActives && (
-                <div className="bg-card rounded-xl border border-border p-4 md:col-span-2">
+                <div className="bg-card rounded-none border border-border p-4 md:col-span-2">
                   <div className="flex items-center gap-2 mb-3">
                     <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
                       <Sparkles className="h-4 w-4" />
                     </div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Key Actives</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Key actives</p>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {product.ingredientBreakdown!.actives.map((a) => (
-                      <span key={a} className="rounded-full border border-primary/30 bg-primary/8 text-primary text-sm font-medium px-3 py-1 capitalize">
+                      <span key={a} className="rounded-none border border-primary/30 bg-primary/8 text-primary text-sm font-medium px-3 py-1 capitalize">
                         {a}
                       </span>
                     ))}
@@ -805,25 +828,25 @@ const ProductDetail = () => {
               )}
 
               {/* Pairs well / Do not mix — fix #1: only when actives exist */}
-              {hasActives && (
+              {hasActives && !formula && (
                 <>
-                  <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+                  <div className="bg-emerald-50 border border-emerald-200 rounded-none p-4">
                     <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700 mb-2">Pairs well with</p>
                     <div className="flex flex-wrap gap-1.5">
                       {getPairsWell(product.ingredientBreakdown!.actives).map((i) => (
-                        <span key={i} className="rounded-full bg-emerald-100 text-emerald-700 text-xs font-medium px-2.5 py-1 capitalize">{i}</span>
+                        <span key={i} className="rounded-none bg-emerald-100 text-emerald-700 text-xs font-medium px-2.5 py-1 capitalize">{i}</span>
                       ))}
                     </div>
                   </div>
-                  <div className="bg-red-50 border border-red-200 rounded-xl p-4">
+                  <div className="bg-red-50 border border-red-200 rounded-none p-4">
                     <p className="text-xs font-semibold uppercase tracking-wider text-red-700 mb-2">Do not mix with</p>
                     <div className="flex flex-wrap gap-1.5">
                       {getDoNotMix(product.ingredientBreakdown!.actives).map((i) => (
-                        <span key={i} className="rounded-full bg-red-100 text-red-700 text-xs font-medium px-2.5 py-1 capitalize">{i}</span>
+                        <span key={i} className="rounded-none bg-red-100 text-red-700 text-xs font-medium px-2.5 py-1 capitalize">{i}</span>
                       ))}
                     </div>
                     {getDoNotMix(product.ingredientBreakdown!.actives).length === 0 && (
-                      <p className="text-xs text-muted-foreground">No known conflicts</p>
+                      <p className="text-xs text-muted-foreground">Nothing known to clash with these actives</p>
                     )}
                   </div>
                 </>
@@ -838,16 +861,16 @@ const ProductDetail = () => {
             <div className="container px-4 md:px-6">
               <div className="mb-6 flex items-start justify-between gap-4">
                 <div>
-                  <h2 className="font-display text-2xl font-semibold text-foreground">Ingredient Analysis</h2>
+                  <h2 className="font-display text-2xl font-semibold text-foreground">Ingredients</h2>
                   <p className="text-sm text-muted-foreground mt-1">
-                    {product.parsedIngredients.length} ingredients identified and categorised
+                    {product.parsedIngredients.length} ingredients, grouped by what they do
                   </p>
                 </div>
               </div>
 
               {/* Irritancy banner */}
               {hasBreakdown && (
-                <div className={cn('flex items-center gap-3 rounded-xl border px-4 py-3.5 mb-6', irritStyle.bg)}>
+                <div className={cn('flex items-center gap-3 rounded-none border px-4 py-3.5 mb-6', irritStyle.bg)}>
                   <AlertTriangle className={cn("h-5 w-5 shrink-0", irritStyle.icon)} />
                   <p className={cn("text-sm font-medium", irritStyle.text)}>{irritStyle.label}</p>
                 </div>
@@ -860,14 +883,14 @@ const ProductDetail = () => {
                   const meta = GROUP_META[key] ?? GROUP_META.other;
                   const isOpen = openIngGroup === key;
                   return (
-                    <div key={key} className="mb-3 rounded-2xl border border-border overflow-hidden">
+                    <div key={key} className="mb-3 rounded-none border border-border overflow-hidden">
                       <button
                         type="button"
                         onClick={() => setOpenIngGroup(isOpen ? null : key)}
                         className={cn('w-full flex items-center justify-between px-5 py-4 text-left transition-colors', isOpen ? 'bg-muted/50' : 'hover:bg-muted/30')}
                       >
                         <div className="flex items-center gap-3">
-                          <div className={cn('flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold', meta.color)}>
+                          <div className={cn('flex items-center gap-2 rounded-none border px-3 py-1.5 text-xs font-semibold', meta.color)}>
                             {meta.icon}
                             {meta.label}
                           </div>
@@ -895,16 +918,16 @@ const ProductDetail = () => {
           <div className="container px-4 md:px-6">
             <div className="mb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
               <div>
-                <h2 className="font-display text-2xl font-semibold text-foreground">Ingredient-Matched Dupes</h2>
+                <h2 className="font-display text-2xl font-semibold text-foreground">Dupes</h2>
                 <p className="text-sm text-muted-foreground mt-1">
                   {hasDupes
-                    ? `${product.dupes.length} verified alternatives ranked by formula similarity`
-                    : 'No dupes found yet for this product'}
+                    ? `${product.dupes.length} cheaper products, ranked by how closely the formula matches`
+                    : 'No dupes for this product yet'}
                 </p>
               </div>
               {/* Tier filter — fix #5: only show when dupes exist */}
               {hasDupes && (
-                <div className="flex items-center gap-1.5 bg-background rounded-xl border border-border p-1 self-start">
+                <div className="flex items-center gap-1.5 bg-background rounded-none border border-border p-1 self-start">
                   {(['all', 'budget', 'mid', 'premium'] as const).map((t) => (
                     <button
                       key={t}
@@ -915,7 +938,7 @@ const ProductDetail = () => {
                         dupeTier === t ? 'bg-primary text-white shadow-sm' : 'text-muted-foreground hover:text-foreground'
                       )}
                     >
-                      {t === 'all' ? 'All' : t === 'budget' ? 'Under ₹500' : t === 'mid' ? '₹500–1500' : 'Premium'}
+                      {t === 'all' ? 'All' : t === 'budget' ? 'Under ₹500' : t === 'mid' ? '₹500–1,500' : '₹1,500+'}
                     </button>
                   ))}
                 </div>
@@ -924,14 +947,14 @@ const ProductDetail = () => {
 
             {/* Fix #5: Handle no dupes vs filtered empty */}
             {!hasDupes ? (
-              <div className="text-center py-12 bg-background rounded-2xl border border-border">
+              <div className="text-center py-12 bg-background rounded-none border border-border">
                 <Zap className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
-                <p className="text-muted-foreground mb-3">No dupes found yet for this product.</p>
+                <p className="text-muted-foreground mb-3">We haven't found a cheaper product with a similar formula yet.</p>
                 <Link
                   to={`/browse?q=${encodeURIComponent(product.brand)}`}
                   className="text-sm text-primary underline underline-offset-4"
                 >
-                  Find similar {product.brand} products
+                  See other {product.brand} products
                 </Link>
               </div>
             ) : filteredDupes.length > 0 ? (
@@ -946,9 +969,9 @@ const ProductDetail = () => {
                 ))}
               </div>
             ) : (
-              <div className="text-center py-12 bg-background rounded-2xl border border-border">
+              <div className="text-center py-12 bg-background rounded-none border border-border">
                 <Zap className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
-                <p className="text-muted-foreground">No dupes found in this price range.</p>
+                <p className="text-muted-foreground">No dupes in this price range.</p>
                 <button
                   type="button"
                   onClick={() => setDupeTier('all')}
@@ -961,11 +984,11 @@ const ProductDetail = () => {
 
             {/* Formula comparison (top dupe) */}
             {topDupe && (
-              <div className="mt-8 bg-background rounded-2xl border border-border p-6">
-                <h3 className="font-display text-lg font-semibold mb-4">Side-by-Side Formula Comparison</h3>
+              <div className="mt-8 bg-background rounded-none border border-border p-6">
+                <h3 className="font-display text-lg font-semibold mb-4">Key actives, side by side</h3>
                 <div className="grid grid-cols-2 gap-6">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">{product.brand} — Original</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">{product.brand} (original)</p>
                     <div className="space-y-1.5">
                       {(product.ingredientBreakdown?.actives ?? []).slice(0, 5).map((a) => (
                         <div key={a} className="flex items-center gap-2 text-sm">
@@ -976,7 +999,7 @@ const ProductDetail = () => {
                     </div>
                   </div>
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">{topDupe.dupeProduct.brand} — Top Dupe</p>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">{topDupe.dupeProduct.brand} (best dupe)</p>
                     <div className="space-y-1.5">
                       {(topDupe.sharedActives ?? []).slice(0, 5).map((a) => (
                         <div key={a} className="flex items-center gap-2 text-sm">
@@ -1003,25 +1026,25 @@ const ProductDetail = () => {
         {showWorksFor && (
           <section id="worksfor" className="py-12 bg-background">
             <div className="container px-4 md:px-6">
-              <h2 className="font-display text-2xl font-semibold text-foreground mb-8">Works For</h2>
+              <h2 className="font-display text-2xl font-semibold text-foreground mb-8">Who it suits</h2>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Skin types — fix #6: handle null suitability */}
                 {suitability ? (
-                  <div className="bg-card rounded-2xl border border-border p-6">
+                  <div className="bg-card rounded-none border border-border p-6">
                     <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
                       <Users className="h-4 w-4 text-primary" />
-                      {isMakeup ? 'Skin Tone & Type Compatibility' : 'Skin Types'}
+                      {isMakeup ? 'Skin tone and type' : 'Skin types'}
                     </h3>
                     <div className="space-y-3">
                       {Object.entries(suitability).map(([type, score]) => (
                         <div key={type}>
                           <div className="flex items-center justify-between mb-1">
                             <span className="text-sm font-medium capitalize flex items-center gap-1.5">
-                              <span>{SKIN_TYPE_ICONS[type] ?? '🌿'}</span> {type}
+                              {type}
                             </span>
                             <span className={cn('text-xs font-semibold', score >= 70 ? 'text-emerald-600' : score >= 40 ? 'text-amber-600' : 'text-red-500')}>
-                              {score >= 70 ? 'Great fit' : score >= 40 ? 'Suitable' : 'Avoid'}
+                              {score >= 70 ? 'Good fit' : score >= 40 ? 'Suitable' : 'Poor fit'}
                             </span>
                           </div>
                           <Progress value={score} className="h-2" />
@@ -1030,25 +1053,25 @@ const ProductDetail = () => {
                     </div>
                   </div>
                 ) : (
-                  <div className="bg-card rounded-2xl border border-border p-6">
+                  <div className="bg-card rounded-none border border-border p-6">
                     <h3 className="font-semibold text-foreground mb-4 flex items-center gap-2">
-                      <Users className="h-4 w-4 text-primary" /> Skin Types
+                      <Users className="h-4 w-4 text-primary" /> Skin types
                     </h3>
-                    <p className="text-sm text-muted-foreground">Suitability data not available for this product.</p>
+                    <p className="text-sm text-muted-foreground">We don't have skin type data for this product yet.</p>
                   </div>
                 )}
 
                 {/* Skin concerns + recommended for */}
                 <div className="space-y-4">
                   {product.skinTypeRecommendedFor?.length > 0 && (
-                    <div className="bg-card rounded-2xl border border-border p-6">
+                    <div className="bg-card rounded-none border border-border p-6">
                       <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-emerald-500" /> Best Suited For
+                        <CheckCircle2 className="h-4 w-4 text-emerald-500" /> Best for
                       </h3>
                       <div className="flex flex-wrap gap-2">
                         {product.skinTypeRecommendedFor.map((s) => (
-                          <span key={s} className="rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium px-3 py-1.5 capitalize">
-                            {SKIN_TYPE_ICONS[s.toLowerCase()] ?? '✓'} {s}
+                          <span key={s} className="rounded-none bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm font-medium px-3 py-1.5 capitalize">
+                            {s}
                           </span>
                         ))}
                       </div>
@@ -1056,20 +1079,20 @@ const ProductDetail = () => {
                   )}
 
                   {/* Concerns list from actives */}
-                  <div className="bg-card rounded-2xl border border-border p-6">
+                  <div className="bg-card rounded-none border border-border p-6">
                     <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2">
                       <Sparkles className="h-4 w-4 text-primary" />
-                      {isMakeup ? 'Key Benefits' : 'Key Skin Concerns Addressed'}
+                      {isMakeup ? 'What it does' : 'Skin concerns it targets'}
                     </h3>
                     <div className="flex flex-wrap gap-2">
                       {getConcernsFromActives(product.ingredientBreakdown?.actives ?? []).map((c) => (
-                        <span key={c.concern} className="rounded-full bg-secondary text-secondary-foreground text-sm font-medium px-3 py-1.5 capitalize flex items-center gap-1.5">
-                          <span>{c.icon}</span> {c.concern}
+                        <span key={c.concern} className="rounded-none bg-secondary text-secondary-foreground text-sm font-medium px-3 py-1.5 capitalize flex items-center gap-1.5">
+                          {c.concern}
                         </span>
                       ))}
                       {getConcernsFromActives(product.ingredientBreakdown?.actives ?? []).length === 0 && (
                         <p className="text-sm text-muted-foreground">
-                          {isMakeup ? 'General cosmetic product' : 'General skincare maintenance'}
+                          {isMakeup ? 'No specific benefit from its actives' : 'No specific concern. A general-care product.'}
                         </p>
                       )}
                     </div>
@@ -1086,26 +1109,26 @@ const ProductDetail = () => {
           <section id="ethics" className="py-12 bg-secondary/20">
             <div className="container px-4 md:px-6">
               <div className="mb-6">
-                <h2 className="font-display text-2xl font-semibold text-foreground mb-1">Ethics & Transparency</h2>
+                <h2 className="font-display text-2xl font-semibold text-foreground mb-1">Free-from and safety flags</h2>
                 <p className="text-sm text-muted-foreground max-w-2xl">
-                  Flags derived from ingredient analysis. Not all brands carry official certifications — here's what the formula tells us.
+                  Read from the ingredient list, not from brand certifications. This is what the formula shows.
                 </p>
               </div>
 
               {/* Ethics cards grid */}
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-4">
-                <EthicsCard label="Fragrance Free"   value={product.ethics.fragranceFree} />
-                <EthicsCard label="Alcohol Free"     value={product.ethics.alcoholFree} />
-                <EthicsCard label="Paraben Free"     value={product.ethics.parabenFree} />
-                <EthicsCard label="Silicone Free"    value={product.ethics.siliconeFree} />
-                <EthicsCard label="Fungal Acne Safe" value={product.ingredientBreakdown?.fungalAcneSafe ?? null} />
-                <EthicsCard label="Pregnancy Safe"   value={product.ingredientBreakdown?.pregnancySafe ?? null} />
+                <EthicsCard label="Fragrance-free"   value={product.ethics.fragranceFree} />
+                <EthicsCard label="Alcohol-free"     value={product.ethics.alcoholFree} />
+                <EthicsCard label="Paraben-free"     value={product.ethics.parabenFree} />
+                <EthicsCard label="Silicone-free"    value={product.ethics.siliconeFree} />
+                <EthicsCard label="Fungal acne safe" value={product.ingredientBreakdown?.fungalAcneSafe ?? null} />
+                <EthicsCard label="Pregnancy safe"   value={product.ingredientBreakdown?.pregnancySafe ?? null} />
               </div>
 
               {/* Available on + disclaimer row */}
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 {product.platform && (
-                  <div className="flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 self-start">
+                  <div className="flex items-center gap-2 rounded-none border border-border bg-card px-4 py-2.5 self-start">
                     <Globe className="h-4 w-4 text-muted-foreground shrink-0" />
                     <span className="text-sm text-muted-foreground">Available on</span>
                     <span className="text-sm font-semibold text-foreground capitalize">{product.platform}</span>
@@ -1113,7 +1136,7 @@ const ProductDetail = () => {
                 )}
                 <div className="flex items-start gap-2 text-xs text-muted-foreground max-w-xl">
                   <Info className="h-3.5 w-3.5 shrink-0 mt-0.5" />
-                  <p>Ethics flags are automatically derived from the ingredient list. Manual verification by Skinevora editors is ongoing. Always read the product label for the most accurate information.</p>
+                  <p>These flags are generated from the ingredient list. Our editors are still checking them by hand, so read the label on the pack too.</p>
                 </div>
               </div>
             </div>
@@ -1128,7 +1151,7 @@ const ProductDetail = () => {
             {product.reviews.total > 0 ? (
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {/* Rating summary */}
-                <div className="bg-card rounded-2xl border border-border p-6">
+                <div className="bg-card rounded-none border border-border p-6">
                   <div className="text-center mb-4">
                     <p className="text-6xl font-bold font-display text-foreground">{product.reviews.avgRating?.toFixed(1)}</p>
                     <ReviewStars rating={Math.round(product.reviews.avgRating ?? 0)} size="md" />
@@ -1149,7 +1172,7 @@ const ProductDetail = () => {
                 {/* Review list */}
                 <div className="lg:col-span-2 space-y-4">
                   {product.reviews.items.map((review) => (
-                    <div key={review.id} className="bg-card rounded-xl border border-border p-4">
+                    <div key={review.id} className="bg-card rounded-none border border-border p-4">
                       <div className="flex items-start justify-between gap-3 mb-2">
                         <div>
                           <p className="font-medium text-sm text-foreground">{review.userName}</p>
@@ -1167,10 +1190,10 @@ const ProductDetail = () => {
                 </div>
               </div>
             ) : (
-              <div className="text-center py-16 bg-muted/20 rounded-2xl border border-border">
+              <div className="text-center py-16 bg-muted/20 rounded-none border border-border">
                 <Star className="h-10 w-10 text-muted-foreground mx-auto mb-4" />
                 <p className="font-medium text-foreground mb-1">No reviews yet</p>
-                <p className="text-sm text-muted-foreground">Reviews are aggregated from dupe comparisons. Be the first to try a dupe and share your experience.</p>
+                <p className="text-sm text-muted-foreground">Reviews come from this product's dupe pages. If you have tried one of its dupes, you can review it there.</p>
               </div>
             )}
           </div>
@@ -1187,9 +1210,9 @@ const ProductDetail = () => {
                 </h3>
                 <Link
                   to={`/browse?q=${encodeURIComponent(product.brand)}`}
-                  className="inline-flex items-center gap-2 text-sm font-medium text-primary border border-primary/30 rounded-xl px-4 py-2.5 hover:bg-primary/5 transition-colors"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-primary border border-primary/30 rounded-none px-4 py-2.5 hover:bg-primary/5 transition-colors"
                 >
-                  Browse all {product.brand} dupes & products
+                  All {product.brand} products and dupes
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -1200,9 +1223,9 @@ const ProductDetail = () => {
                 </h3>
                 <Link
                   to={`/browse?category=${encodeURIComponent(product.category)}`}
-                  className="inline-flex items-center gap-2 text-sm font-medium text-primary border border-primary/30 rounded-xl px-4 py-2.5 hover:bg-primary/5 transition-colors"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-primary border border-primary/30 rounded-none px-4 py-2.5 hover:bg-primary/5 transition-colors"
                 >
-                  Explore {product.category} products
+                  More {product.category} products
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -1258,15 +1281,15 @@ function getDoNotMix(actives: string[]): string[] {
 }
 
 const CONCERN_MAP: Record<string, { concern: string; icon: string }[]> = {
-  'retinol':          [{ concern: 'Anti-Aging', icon: '⏳' }, { concern: 'Cell Renewal', icon: '🔄' }],
+  'retinol':          [{ concern: 'Fine lines', icon: '⏳' }, { concern: 'Cell turnover', icon: '🔄' }],
   'vitamin c':        [{ concern: 'Brightening', icon: '✨' }, { concern: 'Antioxidant', icon: '🛡️' }],
-  'niacinamide':      [{ concern: 'Pores', icon: '🌀' }, { concern: 'Oil Control', icon: '💧' }],
+  'niacinamide':      [{ concern: 'Pores', icon: '🌀' }, { concern: 'Oil control', icon: '💧' }],
   'salicylic acid':   [{ concern: 'Acne', icon: '💊' }, { concern: 'Exfoliation', icon: '🔬' }],
   'hyaluronic acid':  [{ concern: 'Hydration', icon: '💦' }],
   'aha':              [{ concern: 'Brightening', icon: '✨' }, { concern: 'Exfoliation', icon: '🔬' }],
   'azelaic acid':     [{ concern: 'Pigmentation', icon: '☀️' }, { concern: 'Redness', icon: '🔴' }],
-  'ceramides':        [{ concern: 'Barrier Repair', icon: '🛡️' }],
-  'peptides':         [{ concern: 'Firming', icon: '💪' }, { concern: 'Anti-Aging', icon: '⏳' }],
+  'ceramides':        [{ concern: 'Barrier repair', icon: '🛡️' }],
+  'peptides':         [{ concern: 'Firming', icon: '💪' }, { concern: 'Fine lines', icon: '⏳' }],
 };
 
 function getConcernsFromActives(actives: string[]) {

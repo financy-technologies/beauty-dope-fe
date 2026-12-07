@@ -60,7 +60,7 @@ function LabelSide({ onReveal }: { onReveal: () => void }) {
             <li key={c.claim} className="border-b border-[var(--m-line)]">
               <button type="button" onClick={() => setOpen(isOpen ? -1 : i)} aria-expanded={isOpen} className="flex w-full items-center gap-4 py-5 text-left">
                 <span className="min-w-0 flex-1 text-[clamp(1.25rem,2.2vw,1.6rem)] font-medium tracking-[-0.02em]">“{c.claim}”</span>
-                <span className="hidden rounded-full border border-[var(--m-terra)] px-3 py-1 text-xs font-medium text-[var(--m-terra-dark)] sm:inline">{c.tag}</span>
+                <span className="hidden rounded-none border border-[var(--m-terra)] px-3 py-1 text-xs font-medium text-[var(--m-terra-dark)] sm:inline">{c.tag}</span>
                 {isOpen ? <Minus className="h-5 w-5 shrink-0" /> : <Plus className="h-5 w-5 shrink-0" />}
               </button>
               {isOpen && (
@@ -68,7 +68,7 @@ function LabelSide({ onReveal }: { onReveal: () => void }) {
                   <p className="text-base leading-relaxed text-[var(--m-muted)]">{c.body}</p>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {c.tips.map((t) => (
-                      <li key={t} className="rounded-full bg-[var(--m-teal-light)] px-3 py-1.5 text-sm text-[var(--m-deep)]">{t}</li>
+                      <li key={t} className="rounded-none bg-[var(--m-teal-light)] px-3 py-1.5 text-sm text-[var(--m-deep)]">{t}</li>
                     ))}
                   </ul>
                 </div>
@@ -109,7 +109,7 @@ function ExampleMatch() {
       {actives.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-2">
           {actives.map((a) => (
-            <span key={a} className="rounded-full bg-white px-3 py-1.5 text-sm capitalize text-[var(--m-deep)]">{a}</span>
+            <span key={a} className="rounded-none bg-white px-3 py-1.5 text-sm capitalize text-[var(--m-deep)]">{a}</span>
           ))}
         </div>
       )}
@@ -178,7 +178,7 @@ const TwoSides = () => {
                 role="tab"
                 aria-selected={side === id}
                 onClick={() => go(id)}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors sm:px-6 ${side === id ? "bg-[var(--m-deep)] text-white" : "text-[var(--m-ink)] hover:text-[var(--m-teal)]"}`}
+                className={`rounded-none px-4 py-2 text-sm font-medium transition-colors sm:px-6 ${side === id ? "bg-[var(--m-deep)] text-white" : "text-[var(--m-ink)] hover:text-[var(--m-teal)]"}`}
               >
                 {text}
               </button>

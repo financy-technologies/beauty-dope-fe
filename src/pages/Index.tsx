@@ -7,7 +7,7 @@ const HOME_JSON_LD = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   "name": "Skinevora — Cheaper dupes for expensive skincare & makeup",
-  "description": "Discover affordable, ingredient-matched dupes for expensive skincare and makeup. 2,500+ verified dupe pairs on Skinevora.",
+  "description": "See what is inside any skincare or makeup product and find cheaper products with the same formula. 2,500+ ingredient-checked dupe pairs on Skinevora.",
   "url": "https://skinevora.com/",
   "breadcrumb": {
     "@type": "BreadcrumbList",
@@ -23,7 +23,7 @@ const Index = () => {
       <SEO
         title="Cheaper dupes for expensive skincare & makeup"
         canonical="/"
-        description="Discover affordable, ingredient-matched dupes for expensive skincare and makeup. Science-backed analysis, 2,500+ verified dupe pairs — free on Skinevora."
+        description="See what is inside any skincare or makeup product and find cheaper products with the same formula. 2,500+ ingredient-checked dupe pairs, free on Skinevora. Brands can't pay to rank."
         jsonLd={HOME_JSON_LD}
       />
       <Header />

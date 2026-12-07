@@ -75,7 +75,7 @@ function HeroSearch() {
   return (
     <div ref={boxRef} className="relative mx-auto w-full max-w-2xl">
       <form role="search" onSubmit={(e) => { e.preventDefault(); go(); }} className="relative">
-        <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 sm:left-5 -translate-y-1/2 text-[var(--dt-ink)]/60" />
+        <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 sm:left-5 -translate-y-1/2 text-ink/60" />
         <input
           ref={inputRef}
           type="search"
@@ -88,14 +88,14 @@ function HeroSearch() {
           onKeyDown={(e) => { if (e.key === "Escape") setOpen(false); }}
           placeholder={narrow ? "Product, ingredient or concern…" : "Search for a skin concern, ingredient or product…"}
           aria-label="Search for a skin concern, ingredient or product"
-          className={`dt-search h-14 w-full rounded border border-[var(--dt-ink)]/25 bg-white pl-12 text-base ${q ? "pr-24 sm:pr-28" : "pr-14 sm:pr-16"} shadow-[0_10px_30px_-22px_rgba(18,16,22,.45)] transition-[border-color,box-shadow] placeholder:text-[var(--dt-ink)]/55 hover:border-[var(--dt-ink)]/45 focus:border-[var(--dt-teal)] focus:shadow-[0_0_0_3px_rgba(25,92,108,0.18)] focus:outline-none sm:pl-14`}
+          className={`dt-search h-14 w-full rounded border border-ink/25 bg-white pl-12 text-base ${q ? "pr-24 sm:pr-28" : "pr-14 sm:pr-16"} shadow-[0_10px_30px_-22px_rgba(18,16,22,.45)] transition-[border-color,box-shadow] placeholder:text-ink/55 hover:border-ink/45 focus:border-[var(--dt-teal)] focus:shadow-[0_0_0_3px_rgba(25,92,108,0.18)] focus:outline-none sm:pl-14`}
         />
         {q && (
           <button
             type="button"
             aria-label="Clear search"
             onClick={() => { setQ(""); setOpen(false); inputRef.current?.focus(); }}
-            className="absolute right-14 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded text-[var(--dt-ink)]/60 hover:bg-[var(--dt-ink)]/[0.05] hover:text-[var(--dt-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--dt-teal)]"
+            className="absolute right-14 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded text-ink/60 hover:bg-ink/[0.05] hover:text-[var(--dt-ink)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--dt-teal)]"
           >
             <X aria-hidden="true" className="h-4 w-4" />
           </button>
@@ -110,14 +110,14 @@ function HeroSearch() {
       </form>
 
       {open && debounced.length >= 2 && (
-        <div className="absolute inset-x-0 top-[calc(100%+8px)] z-40 overflow-hidden rounded border border-[var(--dt-ink)]/10 bg-white text-left shadow-[0_20px_50px_-20px_rgba(18,16,22,.35)]">
-          {isLoading && <p className="px-5 py-3 text-sm text-[var(--dt-ink)]/70">Searching…</p>}
+        <div className="absolute inset-x-0 top-[calc(100%+8px)] z-40 overflow-hidden rounded border border-ink/10 bg-white text-left shadow-[0_20px_50px_-20px_rgba(18,16,22,.35)]">
+          {isLoading && <p className="px-5 py-3 text-sm text-ink/70">Searching…</p>}
           {!isLoading && groups.map(({ best: d, count }) => (
-            <button key={d.id} type="button" onClick={() => navigate(`/dupe/${d.id}`)} className="flex min-h-14 w-full items-center gap-3 border-b border-[var(--dt-ink)]/[0.06] px-5 py-2.5 text-left last:border-b-0 hover:bg-[var(--dt-ink)]/[0.04] focus-visible:bg-[var(--dt-ink)]/[0.06] focus-visible:outline-none">
+            <button key={d.id} type="button" onClick={() => navigate(`/dupe/${d.id}`)} className="flex min-h-14 w-full items-center gap-3 border-b border-ink/[0.06] px-5 py-2.5 text-left last:border-b-0 hover:bg-ink/[0.04] focus-visible:bg-ink/[0.06] focus-visible:outline-none">
               <img src={d.original.image || "/placeholder.svg"} alt="" width={36} height={36} className="h-9 w-9 shrink-0 rounded object-contain" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-semibold">{productLabel(d.original.brand, d.original.name)}</span>
-                <span className="mt-0.5 flex min-w-0 gap-1 text-xs text-[var(--dt-ink)]/75">
+                <span className="mt-0.5 flex min-w-0 gap-1 text-xs text-ink/75">
                   <span className="shrink-0">Best dupe:</span>
                   <span className="truncate font-medium text-[var(--dt-ink)]">{productLabel(d.dupe.brand, d.dupe.name)}</span>
                   {count > 1 && <span className="shrink-0">+{count - 1} more</span>}
@@ -158,7 +158,7 @@ function ExploreBy() {
 
   return (
     <div ref={wrapRef} className="mt-5 text-center">
-      <p className="text-sm text-[var(--dt-ink)]/70">or explore by</p>
+      <p className="text-sm text-ink/70">or explore by</p>
       <div className="mt-2.5 flex flex-wrap justify-center gap-2">
         {EXPLORE.map(({ mode, label, icon: Icon }) => {
           const isOpen = open === mode;
@@ -170,20 +170,20 @@ function ExploreBy() {
                 aria-expanded={isOpen}
                 aria-controls={menuId}
                 onClick={() => setOpen(isOpen ? null : mode)}
-                className={`inline-flex min-h-11 items-center gap-2 rounded border px-4 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dt-ink)] ${isOpen ? "border-[var(--dt-teal)] bg-[var(--dt-teal)] text-white" : "border-[var(--dt-ink)]/25 bg-white hover:border-[var(--dt-ink)]"}`}
+                className={`inline-flex min-h-11 items-center gap-2 rounded border px-4 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--dt-ink)] ${isOpen ? "border-[var(--dt-teal)] bg-[var(--dt-teal)] text-white" : "border-ink/25 bg-white hover:border-[var(--dt-ink)]"}`}
               >
                 <Icon aria-hidden="true" className="h-4 w-4" />
                 {label}
                 <ChevronDown aria-hidden="true" className={`h-4 w-4 transition-transform motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`} />
               </button>
               {isOpen && (
-                <ul id={menuId} className="absolute left-1/2 top-[calc(100%+8px)] z-50 max-h-[min(22rem,60vh)] w-56 -translate-x-1/2 overflow-y-auto rounded border border-[var(--dt-ink)]/10 bg-white p-1.5 text-left shadow-[0_20px_50px_-20px_rgba(18,16,22,.35)]">
+                <ul id={menuId} className="absolute left-1/2 top-[calc(100%+8px)] z-50 max-h-[min(22rem,60vh)] w-56 -translate-x-1/2 overflow-y-auto rounded border border-ink/10 bg-white p-1.5 text-left shadow-[0_20px_50px_-20px_rgba(18,16,22,.35)]">
                   {MODES[mode].picks.map((p) => (
                     <li key={p.label}>
                       <Link
                         to={p.to}
                         onClick={() => setOpen(null)}
-                        className="flex min-h-11 items-center rounded-[3px] px-3 text-sm hover:bg-[var(--dt-ink)]/[0.05] focus-visible:bg-[var(--dt-ink)]/[0.07] focus-visible:outline-none"
+                        className="flex min-h-11 items-center rounded-none px-3 text-sm hover:bg-ink/[0.05] focus-visible:bg-ink/[0.07] focus-visible:outline-none"
                       >
                         {p.label}
                       </Link>
@@ -229,8 +229,8 @@ const Hero = () => (
   <section className="relative z-10">
     {/* thin decorative arcs in the lower corners (clipped on their own, so the menus can overflow) */}
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      <span className="absolute -bottom-40 -left-40 hidden h-80 w-80 rounded-full border border-[var(--dt-ink)]/15 md:block" />
-      <span className="absolute -bottom-44 -right-36 hidden h-80 w-80 rounded-full border border-[var(--dt-ink)]/15 md:block" />
+      <span className="absolute -bottom-40 -left-40 hidden h-80 w-80 rounded-full border border-ink/15 md:block" />
+      <span className="absolute -bottom-44 -right-36 hidden h-80 w-80 rounded-full border border-ink/15 md:block" />
       <PinkStar mono className="absolute bottom-24 right-[6%] hidden w-4 md:block" />
     </div>
 
@@ -275,14 +275,14 @@ const Hero = () => (
             key={n.side}
             className={`absolute top-[42%] hidden w-[16rem] lg:block ${n.side === "left" ? "left-0 text-left xl:left-[3%]" : "right-0 text-right xl:right-[3%]"}`}
           >
-            <p className="font-['Playfair_Display',Georgia,serif] text-base italic text-[var(--dt-ink)]/70">{n.label}</p>
+            <p className="font-['Playfair_Display',Georgia,serif] text-base italic text-ink/70">{n.label}</p>
             <p className="dt-serif mt-1 whitespace-nowrap text-xl leading-tight">{n.line}</p>
-            <p className="mt-1.5 text-balance text-sm text-[var(--dt-ink)]/75">{n.note}</p>
+            <p className="mt-1.5 text-balance text-sm text-ink/75">{n.note}</p>
           </div>
         ))}
       </div>
 
-      <h1 className="mx-auto mt-4 max-w-xl text-balance text-center font-sans text-lg font-normal leading-snug tracking-normal text-[var(--dt-ink)]/85 md:text-xl">
+      <h1 className="mx-auto mt-4 max-w-xl text-balance text-center font-sans text-lg font-normal leading-snug tracking-normal text-ink/85 md:text-xl">
         Skinevora finds cheaper products with the same ingredients as the expensive ones you love.
       </h1>
 
@@ -292,7 +292,7 @@ const Hero = () => (
       </div>
 
       {/* trust strip */}
-      <ul className="mx-auto mt-8 grid max-w-3xl gap-y-2 rounded border border-[var(--dt-ink)]/10 bg-white/70 px-6 py-4 text-sm sm:grid-cols-3 sm:divide-x sm:divide-[var(--dt-ink)]/10">
+      <ul className="mx-auto mt-8 grid max-w-3xl gap-y-2 rounded border border-ink/10 bg-white/70 px-6 py-4 text-sm sm:grid-cols-3 sm:divide-x sm:divide-ink/10">
         {TRUST.map(({ icon: Icon, text }) => (
           <li key={text} className="flex items-center justify-center gap-2.5 sm:px-4">
             <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
